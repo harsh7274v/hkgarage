@@ -123,14 +123,9 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-ink tracking-wide uppercase">Officina Multimarca a Villa Landri</span>
           </div>
 
-          <h1 class="font-display font-black text-ink text-[44px] sm:text-6xl lg:text-[76px] leading-[0.95] tracking-tight">
-            La tua auto,<br />
-            nelle mani <span class="relative inline-block">
-              <span class="relative z-10 text-brand">giuste</span>
-              <svg class="absolute -bottom-2 left-0 w-full" height="14" viewBox="0 0 300 14" fill="none">
-                <path d="M2 8 C 80 2, 200 2, 298 8" stroke="#E63946" stroke-width="4" stroke-linecap="round" fill="none"/>
-              </svg>
-            </span>.
+          <h1 class="font-display font-black text-ink text-[36px] sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] leading-[0.98] tracking-tight">
+            <span class="block whitespace-nowrap">La tua auto,</span>
+            <span class="block whitespace-nowrap">nelle mani <span class="text-brand">giuste</span>.</span>
           </h1>
 
           <p class="mt-6 text-lg text-ink/70 max-w-xl leading-relaxed font-normal">
@@ -162,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
                   <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   <span class="ml-1 text-sm font-black text-ink font-display">4.9</span>
                 </div>
-                <div class="text-xs font-medium text-ink/60">+2.500 clienti soddisfatti</div>
+                <div class="text-xs font-medium text-ink/60">+2000 clienti soddisfatti</div>
               </div>
             </div>
             <div class="h-8 w-px bg-ink/10 hidden sm:block"></div>
@@ -211,15 +206,39 @@ require_once __DIR__ . '/includes/header.php';
   </section>
 
   <!-- Live Workshop Telemetry Status Bar -->
+  <?php
+    $tz = new DateTimeZone('Europe/Rome');
+    $now = new DateTime('now', $tz);
+    $dayOfWeek = (int)$now->format('w'); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+    $timeNum = (int)$now->format('Hi');   // e.g. 0830, 1415, 1900
+    
+    $isShopOpen = false;
+    if ($dayOfWeek >= 1 && $dayOfWeek <= 5) {
+      if (($timeNum >= 800 && $timeNum < 1230) || ($timeNum >= 1400 && $timeNum < 1900)) {
+        $isShopOpen = true;
+      }
+    } elseif ($dayOfWeek === 6) {
+      if ($timeNum >= 800 && $timeNum < 1200) {
+        $isShopOpen = true;
+      }
+    }
+  ?>
   <div class="bg-metallic-dark border-y border-white/10 text-white py-3.5 relative z-20 shadow-lg">
     <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold">
       <div class="flex items-center gap-3">
-        <span class="relative flex h-3 w-3">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-        </span>
-        <span class="font-display font-black tracking-wider text-white">OFFICINA ATTIVA:</span>
-        <span class="text-white/70 font-medium">Villa Landri · 4 Postazioni Operative</span>
+        <?php if ($isShopOpen): ?>
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+          </span>
+          <span class="font-display font-black tracking-wider text-emerald-400">OFFICINA APERTA:</span>
+        <?php else: ?>
+          <span class="relative flex h-3 w-3">
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
+          <span class="font-display font-black tracking-wider text-red-400">OFFICINA CHIUSA:</span>
+        <?php endif; ?>
+        <span class="text-white/70 font-medium">Villa Landri (BG)</span>
       </div>
 
       <div class="hidden md:flex items-center gap-8 text-white/75">
@@ -354,13 +373,10 @@ require_once __DIR__ . '/includes/header.php';
       <!-- Section Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 mb-3">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
-          </div>
-          <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
-            Tutto quello che serve<br />
-            alla tua auto, sotto un unico tetto.
+          <h2 class="font-display font-black text-ink text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.05] tracking-tight">
+            <span class="block whitespace-nowrap">Tutto quello che serve</span>
+            <span class="block whitespace-nowrap">alla tua auto,</span>
+            <span class="block whitespace-nowrap">sotto un unico tetto.</span>
           </h2>
         </div>
         <p class="text-ink/60 lg:max-w-sm text-base leading-relaxed">
@@ -550,7 +566,7 @@ require_once __DIR__ . '/includes/header.php';
                 />
               </div>
               <div class="aspect-square rounded-3xl bg-ink text-white p-6 flex flex-col justify-between shadow-lg">
-                <div class="text-6xl font-display font-black text-brand">15+</div>
+                <div class="text-6xl font-display font-black text-brand">10+</div>
                 <div class="text-sm font-medium text-white/80 leading-snug">Anni di esperienza sul campo, tra passione e tecnologia.</div>
               </div>
             </div>
@@ -584,8 +600,7 @@ require_once __DIR__ . '/includes/header.php';
           </h2>
           <p class="text-ink/70 text-base leading-relaxed mb-8 font-normal">
             HK Garage nasce dalla passione di Harshit e Karan per il mondo dell'auto.
-            Da oltre 15 anni ci prendiamo cura dei veicoli dei nostri clienti a Costa di
-            Mezzate, con un approccio che unisce competenza tecnica, tecnologia diagnostica
+            Dal 2024 ci prendiamo cura dei veicoli dei nostri clienti, con un approccio che unisce competenza tecnica, tecnologia diagnostica
             di ultima generazione e un rapporto umano diretto.
           </p>
 
@@ -611,11 +626,11 @@ require_once __DIR__ . '/includes/header.php';
           <!-- Stats Grid -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-ink/10">
             <div>
-              <div class="font-display font-black text-3xl text-ink">15+</div>
+              <div class="font-display font-black text-3xl text-ink">10+</div>
               <div class="text-xs font-semibold text-ink/60 mt-1">Anni esperienza</div>
             </div>
             <div>
-              <div class="font-display font-black text-3xl text-ink">2.500+</div>
+              <div class="font-display font-black text-3xl text-ink">2000+</div>
               <div class="text-xs font-semibold text-ink/60 mt-1">Clienti felici</div>
             </div>
             <div>
@@ -694,8 +709,8 @@ require_once __DIR__ . '/includes/header.php';
   <section id="recensioni" class="py-24 lg:py-32 bg-[#FDFCFA]">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       
-      <div class="grid lg:grid-cols-12 gap-12 mb-14 items-end reveal">
-        <div class="lg:col-span-7">
+      <div class="grid lg:grid-cols-12 gap-8 mb-10 items-end reveal">
+        <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2 mb-4">
             <span class="w-8 h-1 bg-brand rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">RECENSIONI VERIFICATE</span>
@@ -705,81 +720,93 @@ require_once __DIR__ . '/includes/header.php';
             torna sempre da noi.
           </h2>
         </div>
-        <div class="lg:col-span-5">
-          <div class="bg-ink text-white rounded-3xl p-6 flex items-center gap-5 shadow-xl">
-            <div class="text-6xl font-display font-black text-brand">4.9</div>
+        <div class="lg:col-span-6 flex flex-wrap items-center justify-between lg:justify-end gap-5">
+          <div class="bg-ink text-white rounded-3xl p-5 sm:p-6 flex items-center gap-4 shadow-xl">
+            <div class="text-5xl sm:text-6xl font-display font-black text-brand">4.9</div>
             <div>
               <div class="flex gap-1 text-amber-400 text-sm mb-1">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               </div>
-              <div class="text-base font-bold font-display">Recensioni Google</div>
-              <div class="text-xs text-white/60 font-medium">Basato su +380 recensioni di clienti reali</div>
+              <div class="text-sm sm:text-base font-bold font-display">Recensioni Google</div>
+              <div class="text-xs text-white/60 font-medium">Basato su +380 recensioni reali</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Testimonials Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php
-        $testimonials = [
-          [
-            'name' => 'Marco Bianchi',
-            'role' => 'Cliente da 4 anni',
-            'rating' => 5,
-            'text' => 'Sempre puntuali, prezzi chiari e nessuna sorpresa in fattura. Harshit e Karan sono meccanici seri e appassionati. Consigliatissimo.',
-            'initial' => 'MB'
-          ],
-          [
-            'name' => 'Giulia Ferrari',
-            'role' => 'BMW Serie 3',
-            'rating' => 5,
-            'text' => 'Ho provato tante officine, ma HK Garage è l\'unica dove mi sento davvero ascoltata. Mi spiegano tutto prima di intervenire.',
-            'initial' => 'GF'
-          ],
-          [
-            'name' => 'Alessandro Rossi',
-            'role' => 'Audi A4',
-            'rating' => 5,
-            'text' => 'Diagnosi elettronica precisa che due officine non erano riuscite a fare. Risolto in mezza giornata. Professionisti veri.',
-            'initial' => 'AR'
-          ],
-          [
-            'name' => 'Sara Colombo',
-            'role' => 'Fiat 500',
-            'rating' => 5,
-            'text' => 'Cordiali, veloci e onesti. Non ti fanno mai spendere più del necessario. Finalmente un\'officina di fiducia vicino casa.',
-            'initial' => 'SC'
-          ]
-        ];
-        $tDelays = ['delay-100', 'delay-200', 'delay-300', 'delay-400'];
-        foreach ($testimonials as $tIdx => $t):
-          $tDelay = isset($tDelays[$tIdx]) ? $tDelays[$tIdx] : '';
-        ?>
-          <div class="py-6 border-t border-ink/10 flex flex-col justify-between reveal <?php echo $tDelay; ?>">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <i class="fa-solid fa-quote-left text-brand text-xl"></i>
-                <div class="flex gap-0.5 text-amber-400 text-xs">
-                  <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
+      <!-- Testimonials JS Ticker -->
+      <div id="reviewsWrapper" class="overflow-hidden w-full py-4" style="cursor:default">
+        <div id="reviewsCarousel" class="flex items-stretch gap-6" style="width:max-content;will-change:transform;">
+          <?php
+          $testimonials = [
+            [
+              'name' => 'Marco Bianchi',
+              'role' => 'Cliente da 4 anni',
+              'rating' => 5,
+              'text' => 'Sempre puntuali, prezzi chiari e nessuna sorpresa in fattura. Harshit e Karan sono meccanici seri e appassionati. Consigliatissimo.',
+              'initial' => 'MB'
+            ],
+            [
+              'name' => 'Giulia Ferrari',
+              'role' => 'BMW Serie 3',
+              'rating' => 5,
+              'text' => 'Ho provato tante officine, ma HK Garage è l\'unica dove mi sento davvero ascoltata. Mi spiegano tutto prima di intervenire.',
+              'initial' => 'GF'
+            ],
+            [
+              'name' => 'Alessandro Rossi',
+              'role' => 'Audi A4',
+              'rating' => 5,
+              'text' => 'Diagnosi elettronica precisa che due officine non erano riuscite a fare. Risolto in mezza giornata. Professionisti veri.',
+              'initial' => 'AR'
+            ],
+            [
+              'name' => 'Sara Colombo',
+              'role' => 'Fiat 500',
+              'rating' => 5,
+              'text' => 'Cordiali, veloci e onesti. Non ti fanno mai spendere più del necessario. Finalmente un\'officina di fiducia vicino casa.',
+              'initial' => 'SC'
+            ]
+          ];
+          // Duplicate 3x for seamless infinite loop
+          $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
+          foreach ($loopTestimonials as $tIdx => $t):
+          ?>
+            <div class="w-[300px] flex-shrink-0 py-6 px-3 border-t border-ink/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <i class="fa-solid fa-quote-left text-brand text-xl"></i>
+                  <div class="flex gap-0.5 text-amber-400 text-xs">
+                    <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
+                  </div>
+                </div>
+                <p class="text-ink/80 text-sm leading-relaxed mb-6 italic">
+                  “<?php echo htmlspecialchars($t['text']); ?>”
+                </p>
+              </div>
+              
+              <div class="flex items-center gap-3 pt-4 border-t border-ink/5">
+                <div class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs font-display">
+                  <?php echo $t['initial']; ?>
+                </div>
+                <div>
+                  <div class="font-bold text-ink text-sm font-display"><?php echo htmlspecialchars($t['name']); ?></div>
+                  <div class="text-xs text-ink/50 font-medium"><?php echo htmlspecialchars($t['role']); ?></div>
                 </div>
               </div>
-              <p class="text-ink/80 text-sm leading-relaxed mb-6 italic">
-                “<?php echo htmlspecialchars($t['text']); ?>”
-              </p>
             </div>
-            
-            <div class="flex items-center gap-3 pt-4 border-t border-ink/5">
-              <div class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs font-display">
-                <?php echo $t['initial']; ?>
-              </div>
-              <div>
-                <div class="font-bold text-ink text-sm font-display"><?php echo htmlspecialchars($t['name']); ?></div>
-                <div class="text-xs text-ink/50 font-medium"><?php echo htmlspecialchars($t['role']); ?></div>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <!-- Carousel Controls — centered below the ticker -->
+      <div class="flex items-center justify-center gap-4 mt-8">
+        <button id="prevReviewBtn" class="w-12 h-12 rounded-full bg-white border border-ink/15 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-md active:scale-95" aria-label="Recensione precedente">
+          <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+        <button id="nextReviewBtn" class="w-12 h-12 rounded-full bg-white border border-ink/15 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-md active:scale-95" aria-label="Recensione successiva">
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
       </div>
 
     </div>
@@ -940,7 +967,7 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <div class="text-xs font-black text-ink/40 tracking-wider uppercase mb-1 font-display">INDIRIZZO</div>
           <div class="text-ink font-bold text-sm leading-relaxed">
-            via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)
+            Via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)
           </div>
         </div>
 
@@ -949,11 +976,15 @@ require_once __DIR__ . '/includes/header.php';
             <i class="fa-solid fa-phone"></i>
           </div>
           <div class="text-xs font-black text-ink/40 tracking-wider uppercase mb-1 font-display">TELEFONO & WHATSAPP</div>
-          <div class="flex flex-col gap-1">
-            <a href="tel:+393202819584" class="text-ink font-bold text-sm hover:text-brand transition-colors">320 281 9584</a>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
-              <i class="fa-brands fa-whatsapp text-sm"></i> Chat su WhatsApp
-            </a>
+          <div class="flex flex-col gap-3 mt-1">
+            <div>
+              <a href="tel:+393202819584" class="text-ink font-bold text-sm hover:text-brand transition-colors">320 281 9584</a>
+            </div>
+            <div>
+              <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Chat su WhatsApp
+              </a>
+            </div>
           </div>
         </div>
 
@@ -972,7 +1003,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="text-xs font-black text-ink/40 tracking-wider uppercase mb-2 font-display">ORARI APERTURA</div>
           <div class="text-xs text-ink/80 leading-relaxed space-y-0.5 font-medium">
             <div><strong class="text-ink">Lun - Ven:</strong> 08:00 - 12:30 / 14:00 - 19:00</div>
-            <div><strong class="text-ink">Sabato:</strong> 08:00 - 12:00 <span class="text-ink/60 text-[10px]">(oppure su appuntamento)</span></div>
+            <div><strong class="text-ink">Sabato:</strong> 08:00 - 12:00 <span class="text-ink/60 text-[10px]">(su appuntamento)</span></div>
             <div><strong class="text-brand font-bold">Domenica:</strong> Chiuso</div>
           </div>
         </div>

@@ -261,7 +261,7 @@ function generateCustomerEmailHTML(array $data): string {
                           Dove Trovarci &amp; Contatti
                         </h4>
                         <p style='margin:0 0 5px 0; font-size:13px; color:#e2e8f0;'>
-                          📍 <strong>HK Garage</strong> – via dei Livelli di Sopra, 3A - 24060 Villa Landri (BG)
+                          📍 <strong>HK Garage</strong> – Via dei Livelli di Sopra, 3A - 24060 Villa Landri (BG)
                         </p>
                         <p style='margin:0 0 5px 0; font-size:13px; color:#e2e8f0;'>
                           📞 <strong>Telefono / WhatsApp:</strong> 320 281 9584
@@ -595,7 +595,7 @@ function sendBookingStatusUpdateEmail(int $appointmentId, string $status, ?strin
                               📍 Officina HK Garage
                             </h4>
                             <p style='margin:0 0 5px 0; font-size:13px; color:#cbd5e1;'>
-                              via dei Livelli di Sopra, 3A - 24060 Villa Landri (BG)
+                              Via dei Livelli di Sopra, 3A - 24060 Villa Landri (BG)
                             </p>
                             <p style='margin:0 0 5px 0; font-size:13px; color:#cbd5e1;'>
                               📞 <strong>Tel:</strong> 320 281 9584 | ✉️ hkgarage24@gmail.com

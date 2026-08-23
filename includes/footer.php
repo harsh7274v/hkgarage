@@ -50,8 +50,8 @@
           <ul class="space-y-2.5 text-sm text-white/70 font-normal">
             <li><i class="fa-solid fa-phone text-brand mr-2 text-xs"></i> 320 281 9584</li>
             <li><i class="fa-solid fa-envelope text-brand mr-2 text-xs"></i> hkgarage24@gmail.com</li>
-            <li class="leading-relaxed"><i class="fa-solid fa-location-dot text-brand mr-2 text-xs"></i> via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)</li>
-            <li class="pt-2 text-xs text-white/50"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (oppure su appuntamento)</li>
+            <li class="leading-relaxed"><i class="fa-solid fa-location-dot text-brand mr-2 text-xs"></i> Via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)</li>
+            <li class="pt-2 text-xs text-white/50"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (su appuntamento)</li>
           </ul>
         </div>
 
@@ -99,6 +99,87 @@
         });
       });
     }
+
+    // Header Scroll Enhancement
+    const mainHeader = document.getElementById('mainHeader');
+    if (mainHeader) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          mainHeader.classList.add('bg-[#F5F5F5]/98', 'shadow-md');
+          mainHeader.classList.remove('bg-[#F5F5F5]');
+        } else {
+          mainHeader.classList.add('bg-[#F5F5F5]');
+          mainHeader.classList.remove('bg-[#F5F5F5]/98', 'shadow-md');
+        }
+      });
+    }
+
+    // Reviews JS Ticker — pixel-by-pixel, fully controllable
+    (function() {
+      const track = document.getElementById('reviewsCarousel');
+      const wrapper = document.getElementById('reviewsWrapper');
+      const prevBtn = document.getElementById('prevReviewBtn');
+      const nextBtn = document.getElementById('nextReviewBtn');
+      if (!track || !wrapper) return;
+
+      const SPEED  = 0.6;        // px per frame (auto glide)
+      const CARD_W = 300 + 24;   // card width + gap
+      let pos      = 0;          // current translateX (negative = moved left)
+      let isHovered = false;
+
+      // Total width of ONE copy of the list (track has 3 copies)
+      const getLoopWidth = () => {
+        const cards = track.querySelectorAll(':scope > div');
+        const third = Math.floor(cards.length / 3);
+        let w = 0;
+        for (let i = 0; i < third; i++) {
+          w += cards[i].offsetWidth + 24;
+        }
+        return w || (CARD_W * 4); // fallback
+      };
+
+      // Normalise pos to always stay within [-loopWidth, 0]
+      // so there is always content visible, in both directions
+      const normalise = () => {
+        const loopW = getLoopWidth();
+        if (loopW <= 0) return;
+        // Gone too far right (prev clicked too many times) → wrap backward
+        while (pos > 0) pos -= loopW;
+        // Gone too far left (next clicked too many times) → wrap forward
+        while (pos <= -loopW) pos += loopW;
+      };
+
+      const tick = () => {
+        if (!isHovered) {
+          pos -= SPEED;
+          normalise();
+        }
+        track.style.transform = `translateX(${pos}px)`;
+        requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+
+      // Hover pause
+      wrapper.addEventListener('mouseenter', () => isHovered = true);
+      wrapper.addEventListener('mouseleave', () => isHovered = false);
+      track.addEventListener('mouseenter',   () => isHovered = true);
+      track.addEventListener('mouseleave',   () => isHovered = false);
+
+      // Buttons — nudge by one card, then normalise immediately
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          pos += CARD_W;
+          normalise();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          pos -= CARD_W;
+          normalise();
+        });
+      }
+    })();
 
     // 2. Lightbox Gallery Modal
     function openLightbox(url, title) {

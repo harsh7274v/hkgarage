@@ -123,6 +123,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     .bg-metallic-dark {
       background: linear-gradient(145deg, #141416 0%, #070708 100%);
     }
+    @keyframes pulse-slow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 3.5s ease-in-out infinite;
+    }
     .btn-metallic {
       background: linear-gradient(145deg, #222226 0%, #0F0F10 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -131,6 +138,15 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     .btn-metallic:hover {
       background: linear-gradient(145deg, #2A2A30 0%, #141416 100%);
       border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-dark-grey {
+      background: linear-gradient(145deg, #3A3A44 0%, #26262E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    }
+    .btn-dark-grey:hover {
+      background: linear-gradient(145deg, #484854 0%, #30303A 100%);
+      border-color: rgba(255, 255, 255, 0.35);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -183,6 +199,9 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     .animate-fade-in {
       animation: fade-in 0.25s ease-out forwards;
     }
+    .header-metallic-grey {
+      background: linear-gradient(135deg, rgba(44, 47, 54, 0.94) 0%, rgba(22, 24, 28, 0.96) 100%);
+    }
     .animate-marquee {
       display: flex;
       width: max-content;
@@ -193,15 +212,20 @@ $currentPage = basename($_SERVER['PHP_SELF']);
       width: max-content;
       animation: marquee-reverse 40s linear infinite;
     }
-    .animate-marquee:hover, .animate-marquee-reverse:hover {
+    .animate-marquee-slow {
+      display: flex;
+      width: max-content;
+      animation: marquee 45s linear infinite;
+    }
+    .animate-marquee:hover, .animate-marquee-reverse:hover, .animate-marquee-slow:hover {
       animation-play-state: paused;
     }
   </style>
 </head>
 <body class="bg-[#FDFCFA] text-ink min-h-screen flex flex-col justify-between antialiased">
 
-  <!-- Fixed Glassmorphism Header Navigation -->
-  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/5 shadow-sm">
+  <!-- Fixed Header Navigation -->
+  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#F5F5F5] backdrop-blur-md border-b border-black/10 shadow-sm text-ink">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
@@ -218,24 +242,24 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center justify-center gap-0.5">
-          <a href="index.php#home" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Home</a>
-          <a href="index.php#servizi" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Servizi</a>
-          <a href="index.php#chi-siamo" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Chi Siamo</a>
-          <a href="index.php#galleria" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Galleria</a>
-          <a href="index.php#recensioni" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Recensioni</a>
+          <a href="index.php#home" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Home</a>
+          <a href="index.php#servizi" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Servizi</a>
+          <a href="index.php#chi-siamo" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Chi Siamo</a>
+          <a href="index.php#galleria" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Galleria</a>
+          <a href="index.php#recensioni" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Recensioni</a>
           <a href="news.php" class="px-3 py-2 text-sm font-bold text-brand hover:text-brand-dark rounded-lg hover:bg-brand/5 transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> News
           </a>
-          <a href="contact.php" class="px-3 py-2 text-sm font-semibold text-ink/70 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Contatti</a>
+          <a href="contact.php" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Contatti</a>
         </nav>
 
         <!-- Right Header Actions -->
         <div class="hidden lg:flex items-center gap-4">
-          <a href="tel:+393202819584" class="flex items-center gap-2 text-sm font-bold text-ink hover:text-brand transition-colors group">
-            <img src="assets/logos/contact.webp" alt="Telefono HK Garage" class="w-9 h-9 object-contain transition-transform group-hover:scale-105">
-            <span>320 281 9584</span>
+          <a href="tel:+393202819584" class="flex items-center gap-2.5 text-sm font-bold transition-all group animate-pulse-slow">
+            <img src="assets/logos/contact.png" alt="Telefono HK Garage" class="w-14 h-14 object-contain mix-blend-multiply transition-transform group-hover:scale-110">
+            <span class="text-[#E63946] font-black text-base tracking-wide drop-shadow-sm">320 281 9584</span>
           </a>
-          <button onclick="openBookingModal()" class="btn-metallic text-white rounded-full px-6 h-11 font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+          <button onclick="openBookingModal()" class="btn-dark-grey text-white rounded-full px-6 h-11 font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
             <i class="fa-solid fa-calendar-check text-xs text-brand"></i>
             Prenota ora
           </button>
@@ -249,8 +273,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="navMobile" class="hidden lg:hidden bg-white border-t border-ink/10 animate-fade-in shadow-xl max-h-[80vh] overflow-y-auto no-scrollbar">
-      <div class="px-5 py-4 flex flex-col gap-1">
+    <div id="navMobile" class="hidden lg:hidden bg-[#F5F5F5] border-t border-ink/10 animate-fade-in shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
+      <div class="px-5 py-4 flex flex-col gap-1 text-ink">
         <a href="index.php#home" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Home</a>
         <a href="index.php#servizi" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Servizi</a>
         <a href="index.php#chi-siamo" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Chi Siamo</a>
@@ -258,12 +282,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         <a href="index.php#recensioni" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Recensioni</a>
         <a href="news.php" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/5 rounded-lg">News & Aggiornamenti</a>
         <a href="contact.php" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Contatti</a>
-        <a href="tel:+393202819584" class="w-full bg-ink/5 hover:bg-ink/10 text-ink font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 mt-2 transition-colors">
-          <img src="assets/logos/contact.webp" alt="Telefono" class="w-5 h-5 object-contain">
-          320 281 9584
+        <a href="tel:+393202819584" class="w-full bg-ink/5 hover:bg-ink/10 text-ink font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-3 mt-2 transition-colors animate-pulse-slow">
+          <img src="assets/logos/contact.png" alt="Telefono" class="w-8 h-8 object-contain mix-blend-multiply">
+          <span class="text-[#E63946] font-black text-base">320 281 9584</span>
         </a>
-        <button onclick="openBookingModal()" class="w-full bg-brand text-white rounded-full mt-2 h-12 font-bold flex items-center justify-center gap-2 shadow-md">
-          <i class="fa-solid fa-calendar-check"></i> Prenota ora
+        <button onclick="openBookingModal()" class="w-full btn-dark-grey text-white rounded-full mt-2 h-12 font-bold flex items-center justify-center gap-2 shadow-md">
+          <i class="fa-solid fa-calendar-check text-brand"></i> Prenota ora
         </button>
         <a href="admin/login.php" class="text-center font-bold text-xs text-ink/50 uppercase tracking-wider block py-3 mt-2 border-t border-ink/10">
           <i class="fa-solid fa-user-lock mr-1"></i> Area Riservata Admin
@@ -271,4 +295,3 @@ $currentPage = basename($_SERVER['PHP_SELF']);
       </div>
     </div>
   </header>
-
