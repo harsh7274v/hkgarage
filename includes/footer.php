@@ -100,16 +100,16 @@
       });
     }
 
-    // Header Scroll Enhancement
+    // Header Scroll Enhancement (Preserves Dusky White #F0ECE5 at all scroll positions)
     const mainHeader = document.getElementById('mainHeader');
     if (mainHeader) {
       window.addEventListener('scroll', () => {
         if (window.scrollY > 20) {
-          mainHeader.classList.add('bg-[#F5F5F5]/98', 'shadow-md');
-          mainHeader.classList.remove('bg-[#F5F5F5]');
+          mainHeader.classList.add('bg-[#F0ECE5]/95', 'shadow-md');
+          mainHeader.classList.remove('bg-[#F0ECE5]');
         } else {
-          mainHeader.classList.add('bg-[#F5F5F5]');
-          mainHeader.classList.remove('bg-[#F5F5F5]/98', 'shadow-md');
+          mainHeader.classList.add('bg-[#F0ECE5]');
+          mainHeader.classList.remove('bg-[#F0ECE5]/95', 'shadow-md');
         }
       });
     }
@@ -123,9 +123,13 @@
       if (!track || !wrapper) return;
 
       const SPEED  = 0.6;        // px per frame (auto glide)
-      const CARD_W = 300 + 24;   // card width + gap
       let pos      = 0;          // current translateX (negative = moved left)
       let isHovered = false;
+
+      const getCardW = () => {
+        const first = track.querySelector(':scope > div');
+        return first ? first.offsetWidth + 24 : 384;
+      };
 
       // Total width of ONE copy of the list (track has 3 copies)
       const getLoopWidth = () => {
@@ -135,7 +139,7 @@
         for (let i = 0; i < third; i++) {
           w += cards[i].offsetWidth + 24;
         }
-        return w || (CARD_W * 4); // fallback
+        return w || (getCardW() * third); // fallback
       };
 
       // Normalise pos to always stay within [-loopWidth, 0]
@@ -169,13 +173,13 @@
       // Buttons — nudge by one card, then normalise immediately
       if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-          pos += CARD_W;
+          pos += getCardW();
           normalise();
         });
       }
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-          pos -= CARD_W;
+          pos -= getCardW();
           normalise();
         });
       }
@@ -190,12 +194,16 @@
         img.src = url;
         if (caption) caption.textContent = title || '';
         modal.classList.remove('hidden');
+        if (window.lenis) window.lenis.stop();
       }
     }
 
     function closeLightbox() {
       const modal = document.getElementById('lightboxModal');
-      if (modal) modal.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        if (window.lenis) window.lenis.start();
+      }
     }
 
     // 3. Interactive Booking Modal Logic
@@ -207,6 +215,7 @@
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
         document.documentElement.classList.add('overflow-hidden');
+        if (window.lenis) window.lenis.stop();
 
         if (preselectedService) {
           const select = document.getElementById('modalServiceSelect');
@@ -228,6 +237,7 @@
         modal.classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
         document.documentElement.classList.remove('overflow-hidden');
+        if (window.lenis) window.lenis.start();
       }
     }
   </script>
@@ -531,25 +541,246 @@
         });
       }
 
-      // Intersection Observer for Smooth Scroll Reveal Animations
-      const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+      // Intersection Observer for Smooth Scroll Reveal Animations (Re-triggers every time on scroll)
+      const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-envelope');
       if (revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
+        const revealObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('active');
-              observer.unobserve(entry.target);
+            } else {
+              // Reset so animation replays every time section is re-entered
+              entry.target.classList.remove('active');
             }
           });
         }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
+          threshold: 0.08,
+          rootMargin: '0px 0px -30px 0px'
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
       }
+
+      // Dynamic Animated Number Counters (Chi Siamo stats)
+      const statCounters = document.querySelectorAll('.stat-counter');
+      if (statCounters.length > 0) {
+        const activeAnimations = new Map();
+
+        function animateCounter(el) {
+          const target = parseFloat(el.getAttribute('data-target')) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          const decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+          const duration = 1600; // 1.6s smooth dynamic increase
+          const startTime = performance.now();
+
+          if (activeAnimations.has(el)) {
+            cancelAnimationFrame(activeAnimations.get(el));
+          }
+
+          function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic: smooth progression with gentle deceleration
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const currentVal = target * ease;
+
+            if (decimals > 0) {
+              el.textContent = currentVal.toFixed(decimals) + suffix;
+            } else {
+              el.textContent = Math.round(currentVal) + suffix;
+            }
+
+            if (progress < 1) {
+              const reqId = requestAnimationFrame(step);
+              activeAnimations.set(el, reqId);
+            } else {
+              if (decimals > 0) {
+                el.textContent = target.toFixed(decimals) + suffix;
+              } else {
+                el.textContent = Math.round(target) + suffix;
+              }
+              activeAnimations.delete(el);
+            }
+          }
+
+          const reqId = requestAnimationFrame(step);
+          activeAnimations.set(el, reqId);
+        }
+
+        function resetCounter(el) {
+          if (activeAnimations.has(el)) {
+            cancelAnimationFrame(activeAnimations.get(el));
+            activeAnimations.delete(el);
+          }
+          const suffix = el.getAttribute('data-suffix') || '';
+          const decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+          el.textContent = (0).toFixed(decimals) + suffix;
+        }
+
+        // Initialize counters to 0
+        statCounters.forEach(resetCounter);
+
+        const counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+            } else {
+              // Reset so numbers increase dynamically whenever scrolled into view
+              resetCounter(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -20px 0px'
+        });
+
+        statCounters.forEach(el => counterObserver.observe(el));
+      }
     });
+  </script>
+
+  <!-- Lenis Smooth Scroll & Scroll-Driven Effects -->
+  <script>
+    (function() {
+      // === 1. Lenis Smooth Scroll ===
+      if (typeof Lenis === 'undefined') return;
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 2,
+        infinite: false,
+      });
+
+      // rAF loop
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Expose globally so modals or buttons can call window.lenis.scrollTo(...)
+      window.lenis = lenis;
+
+      // Wire up all anchor and homepage-section links for Lenis smooth scroll
+      const isHome = window.location.pathname.endsWith('index.php') ||
+                     window.location.pathname === '/' ||
+                     window.location.pathname.endsWith('/');
+
+      document.querySelectorAll('a').forEach(anchor => {
+        const href = anchor.getAttribute('href');
+        if (!href) return;
+
+        let targetSelector = null;
+        if (href.startsWith('#') && href.length > 1) {
+          targetSelector = href;
+        } else if (isHome && href.startsWith('index.php#')) {
+          targetSelector = href.replace('index.php', '');
+        }
+
+        if (targetSelector) {
+          anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(targetSelector);
+            if (target) {
+              e.preventDefault();
+              // Close mobile nav drawer if open
+              const navMobile = document.getElementById('navMobile');
+              if (navMobile) navMobile.classList.add('hidden');
+
+              // Update URL hash without instant jump
+              history.pushState(null, '', targetSelector);
+
+              lenis.scrollTo(target, {
+                offset: -90,
+                duration: 1.3,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+              });
+            }
+          });
+        }
+      });
+
+      // Smooth scroll to hash on initial page load if present
+      if (window.location.hash) {
+        const initialTarget = document.querySelector(window.location.hash);
+        if (initialTarget) {
+          setTimeout(() => {
+            lenis.scrollTo(initialTarget, {
+              offset: -90,
+              duration: 1.2,
+            });
+          }, 350);
+        }
+      }
+
+      // === 2. Scroll Progress Bar ===
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar) {
+        lenis.on('scroll', ({ progress }) => {
+          progressBar.style.width = (progress * 100) + '%';
+        });
+      }
+
+      // === 3. Parallax Elements (data-parallax="speed") ===
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      if (parallaxEls.length > 0) {
+        lenis.on('scroll', () => {
+          parallaxEls.forEach(el => {
+            const speed = parseFloat(el.dataset.parallax) || 0.1;
+            const rect = el.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const offset = (center - window.innerHeight / 2) * speed;
+            el.style.transform = `translateY(${offset}px)`;
+          });
+        });
+      }
+
+      // === 4. Scroll-Fade Observer ===
+      const scrollFadeEls = document.querySelectorAll('.scroll-fade');
+      if (scrollFadeEls.length > 0) {
+        const fadeObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            } else {
+              entry.target.classList.remove('in-view');
+            }
+          });
+        }, {
+          threshold: 0.10,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        scrollFadeEls.forEach(el => fadeObserver.observe(el));
+      }
+
+      // === 5. Nav link smooth scroll for mobile drawer ===
+      document.querySelectorAll('#navMobile a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          const navMobile = document.getElementById('navMobile');
+          if (navMobile) navMobile.classList.add('hidden');
+        });
+      });
+
+      // === 6. Header shrink on scroll with Lenis ===
+      const mainHeader = document.getElementById('mainHeader');
+      if (mainHeader) {
+        lenis.on('scroll', ({ scroll }) => {
+          if (scroll > 20) {
+            mainHeader.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)';
+            mainHeader.style.backdropFilter = 'blur(16px)';
+          } else {
+            mainHeader.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
+            mainHeader.style.backdropFilter = 'blur(12px)';
+          }
+        });
+      }
+
+    })();
   </script>
 </body>
 </html>
-

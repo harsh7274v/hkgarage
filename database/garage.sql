@@ -62,12 +62,13 @@ ON DUPLICATE KEY UPDATE `password`='$2y$12$OanMimcBRklGTwTEHCJR4uErOfy8yC/tOaEaQ
 
 -- Seed Services
 INSERT INTO `services` (`id`, `name`, `description`, `duration`, `price`, `active`) VALUES
-(1, 'Riparazioni Meccaniche', 'Interventi su motore, freni, frizione e sospensioni con ricambi di qualità.', 60, 80.00, 1),
-(2, 'Tagliandi e Manutenzione', 'Sostituzione olio, filtri, cinghie e controlli completi di sicurezza.', 90, 120.00, 1),
-(3, 'Diagnosi Elettronica', 'Lettura centralina, individuazione spie ed errori elettrici ed elettronici.', 30, 45.00, 1),
-(4, 'Cambio Olio e Filtri', 'Sostituzione olio motore sintetico e relativi filtri olio e aria.', 30, 65.00, 1),
-(5, 'Controllo Freni e Sospensioni', 'Ispezione pastiglie, dischi freno e ammortizzatori con collaudo.', 45, 50.00, 1)
-ON DUPLICATE KEY UPDATE `name`=`name`;
+(1, 'Autoriparazioni', 'Riparazioni complete su motore, cambio, frizione e componenti meccaniche con ricambi di qualità.', 60, 80.00, 1),
+(2, 'Tagliandi e Manutenzione', 'Sostituzione olio, filtri e cinghie, oltre a controlli completi di sicurezza.', 90, 120.00, 1),
+(3, 'Elettrauto', 'Diagnosi computerizzata, azzeramento spie, centraline, batterie, alternatori e impianti elettrici.', 30, 45.00, 1),
+(4, 'Centro Revisioni', 'Revisioni ministeriali periodiche, controlli pre-revisione, test emissioni e sicurezza.', 30, 65.00, 1),
+(5, 'Gommista', 'Vendita, montaggio, equilibratura, convergenza 3D e cambio gomme stagionale.', 45, 50.00, 1),
+(6, 'Recupero Stradale', 'Assistenza rapida H24 in caso di guasto, incidente o veicolo fermo, con recupero e trasporto in sicurezza.', 60, 90.00, 1)
+ON DUPLICATE KEY UPDATE `name`=VALUES(`name`), `description`=VALUES(`description`);
 
 -- Seed Initial News
 INSERT INTO `news` (`id`, `title`, `description`, `image`, `published_date`) VALUES

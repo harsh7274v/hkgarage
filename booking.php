@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    let html = '<div class="grid grid-cols-3 sm:grid-cols-4 gap-2 w-full max-h-56 overflow-y-auto p-1">';
+    let html = '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 w-full max-h-60 overflow-y-auto p-1 text-ink">';
     data.slots.forEach(slot => {
       if (slot.available) {
         html += `
@@ -282,6 +282,8 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Error fetching slots:', err);
         slotsContainer.innerHTML = '<p class="text-xs text-brand font-bold">Errore caricamento orari.</p>';
       });
+  }
+
   // Toggle Custom Service Input Field for 'Altro'
   const serviceSelectInput = document.getElementById('service_id');
   const otherServiceGroupBooking = document.getElementById('otherServiceGroupBooking');

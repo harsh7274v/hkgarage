@@ -49,13 +49,51 @@ $currentPage = basename($_SERVER['PHP_SELF']);
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
   <!-- Custom Design System Styles -->
   <style>
     html {
       background-color: #070708;
       overscroll-behavior-y: none;
-      scroll-behavior: smooth;
       scroll-padding-top: 100px;
+    }
+    /* Lenis handles smooth scrolling via JS — disable CSS version to avoid conflict */
+    html.lenis-smooth {
+      scroll-behavior: auto;
+    }
+
+    /* === Scroll Progress Indicator === */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #E63946 0%, #FF6B6B 100%);
+      z-index: 9999;
+      transition: width 50ms linear;
+      pointer-events: none;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 0 8px rgba(230, 57, 70, 0.4);
+    }
+
+    /* === Scroll-Driven Parallax Utility Classes === */
+    [data-parallax] {
+      will-change: transform;
+    }
+
+    /* === Scroll-Triggered Section Fade === */
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-fade.in-view {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* High-End Scroll Reveal Animations */
@@ -100,12 +138,31 @@ $currentPage = basename($_SERVER['PHP_SELF']);
       transform: scale(1);
     }
 
+    /* 3D Envelope Rise & Inward-to-Forward Animation */
+    .services-perspective {
+      perspective: 1400px;
+    }
+    .reveal-envelope {
+      opacity: 0;
+      transform: translateY(70px) scale(0.92) rotateX(12deg);
+      transform-origin: 50% 100%;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s ease;
+      will-change: transform, opacity;
+    }
+    .reveal-envelope.active {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg);
+    }
+
     /* Stagger Delays */
     .delay-100 { transition-delay: 100ms; }
     .delay-200 { transition-delay: 200ms; }
     .delay-300 { transition-delay: 300ms; }
     .delay-400 { transition-delay: 400ms; }
     .delay-500 { transition-delay: 500ms; }
+    .delay-600 { transition-delay: 600ms; }
     body {
       background: #FDFCFA;
       color: #0F0F10;
@@ -220,12 +277,54 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     .animate-marquee:hover, .animate-marquee-reverse:hover, .animate-marquee-slow:hover {
       animation-play-state: paused;
     }
+
+    /* === Live Real-Time Tick Animations === */
+    @keyframes liveTickPing {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+      70%, 100% {
+        transform: scale(1.7);
+        opacity: 0;
+      }
+    }
+    @keyframes liveTickGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 8px 2px rgba(230, 57, 70, 0.35);
+      }
+    }
+    .live-tick-pulse-1 {
+      animation: liveTickPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation-delay: 0s;
+    }
+    .live-tick-pulse-2 {
+      animation: liveTickPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation-delay: 0.6s;
+    }
+    .live-tick-pulse-3 {
+      animation: liveTickPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation-delay: 1.2s;
+    }
+    .live-tick-pulse-4 {
+      animation: liveTickPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation-delay: 1.8s;
+    }
+    .live-tick-badge {
+      animation: liveTickGlow 2.4s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-[#FDFCFA] text-ink min-h-screen flex flex-col justify-between antialiased">
 
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
   <!-- Fixed Header Navigation -->
-  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#F5F5F5] backdrop-blur-md border-b border-black/10 shadow-sm text-ink">
+  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#F0ECE5] backdrop-blur-md border-b border-black/10 shadow-sm text-ink">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
@@ -273,7 +372,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="navMobile" class="hidden lg:hidden bg-[#F5F5F5] border-t border-ink/10 animate-fade-in shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
+    <div id="navMobile" class="hidden lg:hidden bg-[#F0ECE5] border-t border-ink/10 animate-fade-in shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
       <div class="px-5 py-4 flex flex-col gap-1 text-ink">
         <a href="index.php#home" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Home</a>
         <a href="index.php#servizi" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Servizi</a>
