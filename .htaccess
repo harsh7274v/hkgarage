@@ -1,18 +1,37 @@
 # Force Apache to prioritize index.php
 DirectoryIndex index.php index.html index.htm
 
-# Redirect any old html index requests directly to index.php
-Redirect 301 /index.html https://www.hkgarage.it/index.php
-Redirect 301 /index.htm https://www.hkgarage.it/index.php
-Redirect 301 /default.html https://www.hkgarage.it/index.php
-
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteBase /
 
-    # Force HTTPS
+    # 1. Force HTTPS
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 2. Strip index.php from browser address bar (e.g. /index.php -> /)
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/index\.php[/?\s] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    # 3. Strip .php extension from browser address bar (e.g. /contact.php -> /contact, /news.php -> /news)
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^.]+)\.php[\s?] [NC]
+    RewriteCond %{REQUEST_URI} !^/admin/ [NC]
+    RewriteCond %{REQUEST_URI} !^/api/ [NC]
+    RewriteRule ^ %1 [R=301,L]
+
+    # 4. Redirect old booking.php to root with booking parameter
+    RewriteRule ^booking(\.php)?$ /?booking=open [R=301,L]
+
+    # 5. Internally resolve clean extensionless URLs (e.g. /contact -> contact.php, /news -> news.php)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/]+)/?$ $1.php [L]
 </IfModule>
+
+# Redirect old html index requests directly to clean root
+Redirect 301 /index.html /
+Redirect 301 /index.htm /
+Redirect 301 /default.html /
 
 # Protect sensitive configuration files and hidden files
 <FilesMatch "^\.env|\.agents|composer\.(json|lock)|garage\.sql|\.git">

@@ -1,5 +1,5 @@
   <!-- Global Footer -->
-  <footer class="bg-metallic-dark text-white pt-16 pb-8 border-t border-white/10 mt-auto shadow-2xl">
+  <footer class="bg-metallic-dark text-white pt-16 pb-8 mt-auto shadow-2xl">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid md:grid-cols-4 gap-10 mb-12">
         
@@ -34,13 +34,13 @@
         <div>
           <div class="text-xs font-black tracking-[0.2em] uppercase text-white/50 mb-4 font-display">NAVIGAZIONE</div>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="index.php#home" class="text-white/70 hover:text-white transition-colors">Home</a></li>
-            <li><a href="index.php#servizi" class="text-white/70 hover:text-white transition-colors">Servizi</a></li>
-            <li><a href="index.php#chi-siamo" class="text-white/70 hover:text-white transition-colors">Chi Siamo</a></li>
-            <li><a href="index.php#galleria" class="text-white/70 hover:text-white transition-colors">Galleria</a></li>
-            <li><a href="index.php#recensioni" class="text-white/70 hover:text-white transition-colors">Recensioni</a></li>
-            <li><a href="news.php" class="text-brand font-bold hover:text-white transition-colors">News</a></li>
-            <li><a href="contact.php" class="text-white/70 hover:text-white transition-colors">Contatti</a></li>
+            <li><a href="/" class="text-white/70 hover:text-white transition-colors">Home</a></li>
+            <li><a href="/#servizi" class="text-white/70 hover:text-white transition-colors">Servizi</a></li>
+            <li><a href="/#chi-siamo" class="text-white/70 hover:text-white transition-colors">Chi Siamo</a></li>
+            <li><a href="/#galleria" class="text-white/70 hover:text-white transition-colors">Galleria</a></li>
+            <li><a href="/#recensioni" class="text-white/70 hover:text-white transition-colors">Recensioni</a></li>
+            <li><a href="news" class="text-brand font-bold hover:text-white transition-colors">News</a></li>
+            <li><a href="contact" class="text-white/70 hover:text-white transition-colors">Contatti</a></li>
           </ul>
         </div>
 
@@ -58,7 +58,7 @@
       </div>
 
       <!-- Bottom Credits -->
-      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="text-xs text-white/40">
           © <?php echo date('Y'); ?> HK Garage di Harshit & Karan · P.IVA IT01234567890 · Tutti i diritti riservati
         </div>
@@ -100,16 +100,16 @@
       });
     }
 
-    // Header Scroll Enhancement (Preserves Dusky White #F0ECE5 at all scroll positions)
+    // Header Scroll Enhancement (keeps navbar background transparent)
     const mainHeader = document.getElementById('mainHeader');
-    if (mainHeader) {
+    if (mainHeader && mainHeader.dataset.darkHeader) {
       window.addEventListener('scroll', () => {
         if (window.scrollY > 20) {
-          mainHeader.classList.add('bg-[#F0ECE5]/95', 'shadow-md');
-          mainHeader.classList.remove('bg-[#F0ECE5]');
+          mainHeader.classList.add('bg-[#070708]/75', 'backdrop-blur-xl');
+          mainHeader.classList.remove('bg-transparent');
         } else {
-          mainHeader.classList.add('bg-[#F0ECE5]');
-          mainHeader.classList.remove('bg-[#F0ECE5]/95', 'shadow-md');
+          mainHeader.classList.add('bg-transparent');
+          mainHeader.classList.remove('bg-[#070708]/75', 'backdrop-blur-xl');
         }
       });
     }
@@ -228,6 +228,9 @@
             }
           }
         }
+      } else {
+        const serviceParam = preselectedService ? `&service=${encodeURIComponent(preselectedService)}` : '';
+        window.location.href = `index.php?booking=open${serviceParam}#booking`;
       }
     }
 
@@ -241,6 +244,9 @@
       }
     }
   </script>
+
+  <!-- Global Interactive Booking Modal -->
+  <?php require_once __DIR__ . '/booking-modal.php'; ?>
 
   <!-- Admin-Themed Instant Thank You Confirmation Modal -->
   <div id="thankYouModal" class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-md flex items-center justify-center p-4 lg:p-6 hidden animate-fade-in" onclick="closeThankYouModal()">
@@ -671,38 +677,20 @@
                      window.location.pathname === '/' ||
                      window.location.pathname.endsWith('/');
 
-      document.querySelectorAll('a').forEach(anchor => {
-        const href = anchor.getAttribute('href');
-        if (!href) return;
-
-        let targetSelector = null;
-        if (href.startsWith('#') && href.length > 1) {
-          targetSelector = href;
-        } else if (isHome && href.startsWith('index.php#')) {
-          targetSelector = href.replace('index.php', '');
-        }
-
-        if (targetSelector) {
-          anchor.addEventListener('click', function(e) {
-            const target = document.querySelector(targetSelector);
-            if (target) {
-              e.preventDefault();
-              // Close mobile nav drawer if open
-              const navMobile = document.getElementById('navMobile');
-              if (navMobile) navMobile.classList.add('hidden');
-
-              // Update URL hash without instant jump
-              history.pushState(null, '', targetSelector);
-
-              lenis.scrollTo(target, {
-                offset: -90,
-                duration: 1.3,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-              });
+      if (isHome) {
+        document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            const hash = link.getAttribute('href').replace(/^\/#/, '#');
+            if (hash.length > 1) {
+              const target = document.querySelector(hash);
+              if (target) {
+                e.preventDefault();
+                lenis.scrollTo(target, { offset: -90, duration: 1.2 });
+              }
             }
           });
-        }
-      });
+        });
+      }
 
       // Smooth scroll to hash on initial page load if present
       if (window.location.hash) {
@@ -766,18 +754,25 @@
         });
       });
 
-      // === 6. Header shrink on scroll with Lenis ===
+      // === 6. Header transparency preserved on scroll with Lenis ===
       const mainHeader = document.getElementById('mainHeader');
       if (mainHeader) {
-        lenis.on('scroll', ({ scroll }) => {
-          if (scroll > 20) {
-            mainHeader.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)';
-            mainHeader.style.backdropFilter = 'blur(16px)';
-          } else {
-            mainHeader.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
-            mainHeader.style.backdropFilter = 'blur(12px)';
-          }
-        });
+        mainHeader.style.backgroundColor = 'transparent';
+        mainHeader.style.boxShadow = 'none';
+      }
+
+      // === 7. Auto-open booking modal if requested from URL parameter or hash ===
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldOpenBooking = urlParams.get('booking') === 'open' || 
+                                urlParams.get('booking') === 'true' || 
+                                urlParams.get('open_booking') === '1' ||
+                                window.location.hash === '#booking' ||
+                                window.location.hash === '#prenota';
+      if (shouldOpenBooking) {
+        const service = urlParams.get('service');
+        setTimeout(() => {
+          openBookingModal(service);
+        }, 350);
       }
 
     })();

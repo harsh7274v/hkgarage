@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 $currentPage = basename($_SERVER['PHP_SELF']);
+$isDarkPage = isset($isDarkPage) && $isDarkPage;
 ?>
 <!DOCTYPE html>
 <html lang="it" class="scroll-smooth">
@@ -318,77 +319,77 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     }
   </style>
 </head>
-<body class="bg-[#FDFCFA] text-ink min-h-screen flex flex-col justify-between antialiased">
+<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> min-h-screen flex flex-col justify-between antialiased">
 
   <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
 
-  <!-- Fixed Header Navigation -->
-  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#F0ECE5] backdrop-blur-md border-b border-black/10 shadow-sm text-ink">
+  <!-- Fixed Transparent Header Navigation -->
+  <header id="mainHeader" <?php echo $isDarkPage ? 'data-dark-header="true"' : 'data-transparent-header="true"'; ?> class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?>">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
         <!-- Logo -->
-        <a href="index.php#home" class="flex items-center gap-3 group">
-          <div class="relative w-[72px] h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border border-ink/20 bg-black flex-shrink-0 transition-transform group-hover:scale-105">
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="relative w-[72px] h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border <?php echo $isDarkPage ? 'border-white/20' : 'border-ink/15'; ?> bg-black flex-shrink-0 transition-transform group-hover:scale-105">
             <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
           </div>
           <div class="leading-tight">
-            <div class="font-black text-ink text-[15px] tracking-tight font-display">HK GARAGE</div>
+            <div class="font-black <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?> text-[15px] tracking-tight font-display">HK GARAGE</div>
             <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">HARSHIT & KARAN</div>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center justify-center gap-0.5">
-          <a href="index.php#home" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Home</a>
-          <a href="index.php#servizi" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Servizi</a>
-          <a href="index.php#chi-siamo" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Chi Siamo</a>
-          <a href="index.php#galleria" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Galleria</a>
-          <a href="index.php#recensioni" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Recensioni</a>
-          <a href="news.php" class="px-3 py-2 text-sm font-bold text-brand hover:text-brand-dark rounded-lg hover:bg-brand/5 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+        <nav class="hidden lg:flex items-center justify-center gap-0.5 justify-self-center <?php echo $isDarkPage ? 'bg-black/35 border-white/15' : 'bg-white/70 border-ink/10 shadow-sm'; ?> backdrop-blur-xl border rounded-full px-2.5 py-1">
+          <a href="/#home" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Home</a>
+          <a href="/#servizi" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Servizi</a>
+          <a href="/#chi-siamo" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Chi Siamo</a>
+          <a href="/#galleria" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Galleria</a>
+          <a href="/#recensioni" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Recensioni</a>
+          <a href="news" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> News
           </a>
-          <a href="contact.php" class="px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink rounded-lg hover:bg-ink/5 transition-colors whitespace-nowrap">Contatti</a>
+          <a href="contact" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
         </nav>
 
         <!-- Right Header Actions -->
-        <div class="hidden lg:flex items-center gap-4">
-          <a href="tel:+393202819584" class="flex items-center gap-2.5 text-sm font-bold transition-all group animate-pulse-slow">
-            <img src="assets/logos/contact.png" alt="Telefono HK Garage" class="w-14 h-14 object-contain mix-blend-multiply transition-transform group-hover:scale-110">
-            <span class="text-[#E63946] font-black text-base tracking-wide drop-shadow-sm">320 281 9584</span>
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="tel:+393202819584" class="flex items-center gap-2 text-sm font-bold transition-all group px-3.5 py-1.5 rounded-full <?php echo $isDarkPage ? 'bg-black/35 border-white/15' : 'bg-white/75 border-ink/10 shadow-sm'; ?> backdrop-blur-xl border">
+            <img src="assets/logos/contact.webp" alt="Telefono HK Garage" class="w-7 h-7 object-contain <?php echo $isDarkPage ? 'brightness-110' : 'mix-blend-multiply'; ?> transition-transform group-hover:scale-110">
+            <span class="text-[#E63946] font-black text-sm tracking-wide">320 281 9584</span>
           </a>
-          <button onclick="openBookingModal()" class="btn-dark-grey text-white rounded-full px-6 h-11 font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
-            <i class="fa-solid fa-calendar-check text-xs text-brand"></i>
+          <button onclick="openBookingModal()" class="<?php echo $isDarkPage ? 'bg-brand hover:bg-brand-dark shadow-lg shadow-brand/25' : 'btn-dark-grey'; ?> text-white rounded-full px-6 h-11 font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-calendar-check text-xs <?php echo $isDarkPage ? 'text-white' : 'text-brand'; ?>"></i>
             Prenota ora
           </button>
         </div>
 
         <!-- Mobile Toggle Button -->
-        <button id="menuToggle" class="lg:hidden p-2 rounded-lg text-ink hover:bg-ink/5 transition-colors" aria-label="Menu">
+        <button id="menuToggle" class="lg:hidden justify-self-end p-2.5 rounded-xl <?php echo $isDarkPage ? 'text-white bg-black/40 border-white/15 hover:bg-white/10' : 'text-ink bg-white/75 border-ink/10 hover:bg-white shadow-sm'; ?> backdrop-blur-md border transition-colors" aria-label="Menu">
           <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="navMobile" class="hidden lg:hidden bg-[#F0ECE5] border-t border-ink/10 animate-fade-in shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
-      <div class="px-5 py-4 flex flex-col gap-1 text-ink">
-        <a href="index.php#home" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Home</a>
-        <a href="index.php#servizi" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Servizi</a>
-        <a href="index.php#chi-siamo" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Chi Siamo</a>
-        <a href="index.php#galleria" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Galleria</a>
-        <a href="index.php#recensioni" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Recensioni</a>
-        <a href="news.php" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/5 rounded-lg">News & Aggiornamenti</a>
-        <a href="contact.php" class="px-3 py-3 text-base font-medium text-ink hover:bg-ink/5 rounded-lg">Contatti</a>
-        <a href="tel:+393202819584" class="w-full bg-ink/5 hover:bg-ink/10 text-ink font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-3 mt-2 transition-colors animate-pulse-slow">
-          <img src="assets/logos/contact.png" alt="Telefono" class="w-8 h-8 object-contain mix-blend-multiply">
+    <div id="navMobile" class="hidden lg:hidden <?php echo $isDarkPage ? 'bg-[#0F0F12]/95 backdrop-blur-xl border-t border-white/10 text-white' : 'bg-white/95 backdrop-blur-xl border-t border-ink/10 text-ink'; ?> animate-fade-in shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
+      <div class="px-5 py-4 flex flex-col gap-1">
+        <a href="/#home" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Home</a>
+        <a href="/#servizi" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Servizi</a>
+        <a href="/#chi-siamo" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Chi Siamo</a>
+        <a href="/#galleria" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Galleria</a>
+        <a href="/#recensioni" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Recensioni</a>
+        <a href="news" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/10 rounded-lg">News & Aggiornamenti</a>
+        <a href="contact" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Contatti</a>
+        <a href="tel:+393202819584" class="w-full <?php echo $isDarkPage ? 'bg-white/10 hover:bg-white/15 text-white' : 'bg-ink/5 hover:bg-ink/10 text-ink'; ?> font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-3 mt-2 transition-colors animate-pulse-slow">
+          <img src="assets/logos/contact.webp" alt="Telefono" class="w-8 h-8 object-contain">
           <span class="text-[#E63946] font-black text-base">320 281 9584</span>
         </a>
-        <button onclick="openBookingModal()" class="w-full btn-dark-grey text-white rounded-full mt-2 h-12 font-bold flex items-center justify-center gap-2 shadow-md">
-          <i class="fa-solid fa-calendar-check text-brand"></i> Prenota ora
+        <button onclick="openBookingModal()" class="w-full <?php echo $isDarkPage ? 'bg-brand hover:bg-brand-dark' : 'btn-dark-grey'; ?> text-white rounded-full mt-2 h-12 font-bold flex items-center justify-center gap-2 shadow-md">
+          <i class="fa-solid fa-calendar-check"></i> Prenota ora
         </button>
-        <a href="admin/login.php" class="text-center font-bold text-xs text-ink/50 uppercase tracking-wider block py-3 mt-2 border-t border-ink/10">
+        <a href="admin/login.php" class="text-center font-bold text-xs <?php echo $isDarkPage ? 'text-white/50 border-white/10' : 'text-ink/50 border-ink/10'; ?> uppercase tracking-wider block py-3 mt-2 border-t">
           <i class="fa-solid fa-user-lock mr-1"></i> Area Riservata Admin
         </a>
       </div>
