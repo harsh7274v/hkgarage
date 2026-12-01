@@ -1,30 +1,30 @@
-  <!-- Global Footer -->
-  <footer class="bg-metallic-dark text-white pt-16 pb-8 mt-auto shadow-2xl">
+  <!-- Global Footer (Modern Light Editorial) -->
+  <footer class="bg-white text-ink pt-14 pb-10 mt-auto">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid md:grid-cols-4 gap-10 mb-12">
         
         <!-- Column 1: Brand Info -->
         <div class="md:col-span-2">
           <div class="flex items-center gap-3 mb-5">
-            <div class="relative w-[72px] h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border border-white/20 bg-black flex-shrink-0">
+            <div class="relative w-[72px] h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border border-ink/10 bg-black flex-shrink-0">
               <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
             </div>
             <div class="leading-tight">
-              <div class="font-black text-white text-[15px] font-display">HK GARAGE</div>
-              <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">HARSHIT & KARAN</div>
+              <div class="font-black text-ink text-[15px] font-display">HK GARAGE</div>
+              <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">HARSHIT &amp; KARAN</div>
             </div>
           </div>
-          <p class="text-sm text-white/60 leading-relaxed max-w-sm mb-6 font-normal">
+          <p class="text-sm text-ink leading-relaxed max-w-sm mb-6 font-normal">
             La tua officina di fiducia a Villa Landri. Meccanica, diagnosi elettronica e passione per l'auto dal 2010.
           </p>
           <div class="flex items-center gap-3">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/5 hover:bg-brand transition-colors flex items-center justify-center text-white" aria-label="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-2xl bg-neutral-100/80 border border-black/5 hover:bg-brand hover:text-white transition-all hover:-translate-y-0.5 flex items-center justify-center text-ink" aria-label="Instagram">
               <i class="fa-brands fa-instagram text-sm"></i>
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/5 hover:bg-brand transition-colors flex items-center justify-center text-white" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-2xl bg-neutral-100/80 border border-black/5 hover:bg-brand hover:text-white transition-all hover:-translate-y-0.5 flex items-center justify-center text-ink" aria-label="Facebook">
               <i class="fa-brands fa-facebook-f text-sm"></i>
             </a>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white transition-all hover:scale-105 flex items-center justify-center" aria-label="WhatsApp">
+            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500 text-emerald-600 hover:text-white transition-all hover:-translate-y-0.5 flex items-center justify-center" aria-label="WhatsApp">
               <i class="fa-brands fa-whatsapp text-base"></i>
             </a>
           </div>
@@ -32,46 +32,49 @@
 
         <!-- Column 2: Navigation -->
         <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-white/50 mb-4 font-display">NAVIGAZIONE</div>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="/" class="text-white/70 hover:text-white transition-colors">Home</a></li>
-            <li><a href="/#servizi" class="text-white/70 hover:text-white transition-colors">Servizi</a></li>
-            <li><a href="/#chi-siamo" class="text-white/70 hover:text-white transition-colors">Chi Siamo</a></li>
-            <li><a href="/#galleria" class="text-white/70 hover:text-white transition-colors">Galleria</a></li>
-            <li><a href="/#recensioni" class="text-white/70 hover:text-white transition-colors">Recensioni</a></li>
-            <li><a href="news" class="text-brand font-bold hover:text-white transition-colors">News</a></li>
-            <li><a href="contact" class="text-white/70 hover:text-white transition-colors">Contatti</a></li>
+          <div class="text-[11px] font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">NAVIGAZIONE</div>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="/" class="text-ink hover:text-ink transition-colors">Home</a></li>
+            <li><a href="/#servizi" class="text-ink hover:text-ink transition-colors">Servizi</a></li>
+            <li><a href="/#chi-siamo" class="text-ink hover:text-ink transition-colors">Chi Siamo</a></li>
+            <li><a href="/#galleria" class="text-ink hover:text-ink transition-colors">Galleria</a></li>
+            <li><a href="/#recensioni" class="text-ink hover:text-ink transition-colors">Recensioni</a></li>
+            <li><a href="news.php" class="text-brand font-bold hover:text-brand-dark transition-colors">News</a></li>
+            <li><a href="contact.php" class="text-ink hover:text-ink transition-colors">Contatti</a></li>
           </ul>
         </div>
 
         <!-- Column 3: Contact Info -->
         <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-white/50 mb-4 font-display">CONTATTI & ORARI</div>
-          <ul class="space-y-2.5 text-sm text-white/70 font-normal">
-            <li><i class="fa-solid fa-phone text-brand mr-2 text-xs"></i> 320 281 9584</li>
-            <li><i class="fa-solid fa-envelope text-brand mr-2 text-xs"></i> hkgarage24@gmail.com</li>
+          <div class="text-[11px] font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">CONTATTI &amp; ORARI</div>
+          <ul class="space-y-2.5 text-sm text-ink font-normal">
+            <li><i class="fa-solid fa-phone text-brand mr-2 text-xs"></i> <a href="tel:+393202819584" class="hover:text-ink transition-colors">320 281 9584</a></li>
+            <li><i class="fa-solid fa-envelope text-brand mr-2 text-xs"></i> <a href="mailto:hkgarage24@gmail.com" class="hover:text-ink transition-colors">hkgarage24@gmail.com</a></li>
             <li class="leading-relaxed"><i class="fa-solid fa-location-dot text-brand mr-2 text-xs"></i> Via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)</li>
-            <li class="pt-2 text-xs text-white/50"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (su appuntamento)</li>
+            <li class="pt-2 text-xs text-ink"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (su appuntamento)</li>
           </ul>
         </div>
 
       </div>
 
       <!-- Bottom Credits -->
-      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-xs text-white/40">
-          © <?php echo date('Y'); ?> HK Garage di Harshit & Karan · P.IVA IT01234567890 · Tutti i diritti riservati
+      <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-ink">
+          © <?php echo date('Y'); ?> HK Garage di Harshit &amp; Karan · P.IVA IT01234567890 · Tutti i diritti riservati
         </div>
-        <div class="flex items-center gap-6 text-xs text-white/40">
+        <div class="flex items-center gap-4 text-xs text-ink">
           <a href="admin/login.php" class="hover:text-brand transition-colors font-bold"><i class="fa-solid fa-user-lock mr-1"></i> Area Admin</a>
           <span>·</span>
-          <span>Privacy Policy</span>
+          <a href="privacy.php" class="hover:text-ink transition-colors">Privacy Policy</a>
           <span>·</span>
           <span>Termini di Servizio</span>
         </div>
       </div>
     </div>
   </footer>
+
+    </div><!-- /#smooth-content -->
+  </div><!-- /#smooth-wrapper -->
 
   <!-- JavaScript Interactivity -->
   <script>
@@ -194,7 +197,7 @@
         img.src = url;
         if (caption) caption.textContent = title || '';
         modal.classList.remove('hidden');
-        if (window.lenis) window.lenis.stop();
+        if (window.smoother) window.smoother.paused(true);
       }
     }
 
@@ -202,7 +205,7 @@
       const modal = document.getElementById('lightboxModal');
       if (modal) {
         modal.classList.add('hidden');
-        if (window.lenis) window.lenis.start();
+        if (window.smoother) window.smoother.paused(false);
       }
     }
 
@@ -215,7 +218,7 @@
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
         document.documentElement.classList.add('overflow-hidden');
-        if (window.lenis) window.lenis.stop();
+        if (window.smoother) window.smoother.paused(true);
 
         if (preselectedService) {
           const select = document.getElementById('modalServiceSelect');
@@ -240,13 +243,16 @@
         modal.classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
         document.documentElement.classList.remove('overflow-hidden');
-        if (window.lenis) window.lenis.start();
+        if (window.smoother) window.smoother.paused(false);
       }
     }
   </script>
 
   <!-- Global Interactive Booking Modal -->
   <?php require_once __DIR__ . '/booking-modal.php'; ?>
+
+  <!-- Global Privacy & Cache Consent Popup -->
+  <?php require_once __DIR__ . '/cookie-banner.php'; ?>
 
   <!-- Admin-Themed Instant Thank You Confirmation Modal -->
   <div id="thankYouModal" class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-md flex items-center justify-center p-4 lg:p-6 hidden animate-fade-in" onclick="closeThankYouModal()">
@@ -274,29 +280,29 @@
       <!-- Booking Details Card (Floating White Card) -->
       <div class="bg-white rounded-2xl p-4 border border-black/5 shadow-sm space-y-2.5 mb-4 text-xs font-medium text-ink">
         <div class="flex justify-between items-center pb-2 border-b border-black/5">
-          <span class="text-ink/60 font-semibold">Cliente:</span>
+          <span class="text-ink font-semibold">Cliente:</span>
           <span id="tyCustomerName" class="font-bold text-ink text-right"></span>
         </div>
         <div class="flex justify-between items-center pb-2 border-b border-black/5">
-          <span class="text-ink/60 font-semibold">Email:</span>
+          <span class="text-ink font-semibold">Email:</span>
           <span id="tyCustomerEmail" class="font-bold text-ink text-right"></span>
         </div>
         <div class="flex justify-between items-center pb-2 border-b border-black/5">
-          <span class="text-ink/60 font-semibold">Servizio:</span>
+          <span class="text-ink font-semibold">Servizio:</span>
           <span id="tyServiceName" class="font-bold text-brand text-right"></span>
         </div>
         <div class="flex justify-between items-center pb-2 border-b border-black/5">
-          <span class="text-ink/60 font-semibold">Data & Orario:</span>
+          <span class="text-ink font-semibold">Data & Orario:</span>
           <span id="tyDateTime" class="font-bold text-ink text-right"></span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-ink/60 font-semibold">Veicolo:</span>
+          <span class="text-ink font-semibold">Veicolo:</span>
           <span id="tyVehicle" class="inline-block px-2.5 py-0.5 rounded-md bg-[#18181B] text-white font-mono font-bold text-[11px]"></span>
         </div>
       </div>
 
       <!-- Notification Helper Box -->
-      <div class="bg-white/80 rounded-2xl p-3.5 border border-black/5 text-xs text-ink/70 leading-relaxed mb-5 flex items-start gap-2.5">
+      <div class="bg-white/80 rounded-2xl p-3.5 border border-black/5 text-xs text-ink leading-relaxed mb-5 flex items-start gap-2.5">
         <i class="fa-solid fa-envelope-circle-check text-brand text-base flex-shrink-0 mt-0.5"></i>
         <div>
           Riceverai a breve un'email di conferma definitiva dal nostro team all'indirizzo indicato.
@@ -645,89 +651,121 @@
     });
   </script>
 
-  <!-- Lenis Smooth Scroll & Scroll-Driven Effects -->
+  <!-- GSAP ScrollSmoother & Scroll-Driven Effects -->
   <script>
     (function() {
-      // === 1. Lenis Smooth Scroll ===
-      if (typeof Lenis === 'undefined') return;
-
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 2,
-        infinite: false,
-      });
-
-      // rAF loop
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-
-      // Expose globally so modals or buttons can call window.lenis.scrollTo(...)
-      window.lenis = lenis;
-
-      // Wire up all anchor and homepage-section links for Lenis smooth scroll
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scrollProgress');
       const isHome = window.location.pathname.endsWith('index.php') ||
                      window.location.pathname === '/' ||
                      window.location.pathname.endsWith('/');
 
-      if (isHome) {
-        document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
-          link.addEventListener('click', (e) => {
-            const hash = link.getAttribute('href').replace(/^\/#/, '#');
-            if (hash.length > 1) {
-              const target = document.querySelector(hash);
-              if (target) {
-                e.preventDefault();
-                lenis.scrollTo(target, { offset: -90, duration: 1.2 });
-              }
+      // === 1. GSAP ScrollSmoother ===
+      const isTouchOrMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+      if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof ScrollSmoother !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        const smoother = ScrollSmoother.create({
+          wrapper: '#smooth-wrapper',
+          content: '#smooth-content',
+          smooth: isTouchOrMobile ? 0 : 2.2,
+          effects: !isTouchOrMobile,
+          smoothTouch: false,
+          normalizeScroll: !isTouchOrMobile,
+          onUpdate: (self) => {
+            if (progressBar) {
+              progressBar.style.width = (self.progress * 100) + '%';
+            }
+            window.dispatchEvent(new CustomEvent('hk:scroll'));
+          }
+        });
+
+        // GSAP ScrollTrigger animations across ALL sections (never collide with [data-lag] or [data-speed] wrappers)
+        gsap.utils.toArray('section:not(#home) h2, section:not(#home) h3').forEach((el) => {
+          gsap.from(el, {
+            y: 36,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true
             }
           });
         });
-      }
 
-      // Smooth scroll to hash on initial page load if present
-      if (window.location.hash) {
-        const initialTarget = document.querySelector(window.location.hash);
-        if (initialTarget) {
-          setTimeout(() => {
-            lenis.scrollTo(initialTarget, {
-              offset: -90,
-              duration: 1.2,
-            });
-          }, 350);
-        }
-      }
-
-      // === 2. Scroll Progress Bar ===
-      const progressBar = document.getElementById('scrollProgress');
-      if (progressBar) {
-        lenis.on('scroll', ({ progress }) => {
-          progressBar.style.width = (progress * 100) + '%';
-        });
-      }
-
-      // === 3. Parallax Elements (data-parallax="speed") ===
-      const parallaxEls = document.querySelectorAll('[data-parallax]');
-      if (parallaxEls.length > 0) {
-        lenis.on('scroll', () => {
-          parallaxEls.forEach(el => {
-            const speed = parseFloat(el.dataset.parallax) || 0.1;
-            const rect = el.getBoundingClientRect();
-            const center = rect.top + rect.height / 2;
-            const offset = (center - window.innerHeight / 2) * speed;
-            el.style.transform = `translateY(${offset}px)`;
+        gsap.utils.toArray('#servizi .macos-glass-card, #news .macos-glass-card, #contatti .macos-glass-card, #galleria button').forEach((card, i) => {
+          gsap.from(card, {
+            y: 40,
+            scale: 0.96,
+            duration: 0.8,
+            delay: (i % 3) * 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              once: true
+            }
           });
         });
+
+        gsap.utils.toArray('#chi-siamo li').forEach((item, i) => {
+          gsap.from(item, {
+            y: 24,
+            duration: 0.7,
+            delay: (i % 4) * 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 92%',
+              once: true
+            }
+          });
+        });
+
+        window.addEventListener('load', () => {
+          ScrollTrigger.refresh();
+        });
+
+        window.smoother = smoother;
+
+        // Wire up all anchor and homepage-section links for ScrollSmoother
+        if (isHome) {
+          document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+              const hash = link.getAttribute('href').replace(/^\/#/, '#');
+              if (hash.length > 1) {
+                const target = document.querySelector(hash);
+                if (target) {
+                  e.preventDefault();
+                  smoother.scrollTo(target, true, 'top 90px');
+                }
+              }
+            });
+          });
+        }
+
+        // Smooth scroll to hash on initial page load if present
+        if (window.location.hash) {
+          const initialTarget = document.querySelector(window.location.hash);
+          if (initialTarget) {
+            setTimeout(() => {
+              smoother.scrollTo(initialTarget, true, 'top 90px');
+            }, 350);
+          }
+        }
+      } else if (progressBar) {
+        window.addEventListener('scroll', () => {
+          const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.width = ((window.scrollY / docH) * 100) + '%';
+        }, { passive: true });
       }
 
-      // === 4. Scroll-Fade Observer ===
+      // === 2. Scroll-Fade Observer ===
       const scrollFadeEls = document.querySelectorAll('.scroll-fade');
       if (scrollFadeEls.length > 0) {
         const fadeObserver = new IntersectionObserver((entries) => {
@@ -746,7 +784,7 @@
         scrollFadeEls.forEach(el => fadeObserver.observe(el));
       }
 
-      // === 5. Nav link smooth scroll for mobile drawer ===
+      // === 3. Nav link smooth scroll for mobile drawer ===
       document.querySelectorAll('#navMobile a[href^="#"]').forEach(link => {
         link.addEventListener('click', () => {
           const navMobile = document.getElementById('navMobile');
@@ -754,14 +792,14 @@
         });
       });
 
-      // === 6. Header transparency preserved on scroll with Lenis ===
+      // === 4. Header transparency preserved on scroll ===
       const mainHeader = document.getElementById('mainHeader');
       if (mainHeader) {
         mainHeader.style.backgroundColor = 'transparent';
         mainHeader.style.boxShadow = 'none';
       }
 
-      // === 7. Auto-open booking modal if requested from URL parameter or hash ===
+      // === 5. Auto-open booking modal if requested from URL parameter or hash ===
       const urlParams = new URLSearchParams(window.location.search);
       const shouldOpenBooking = urlParams.get('booking') === 'open' || 
                                 urlParams.get('booking') === 'true' || 

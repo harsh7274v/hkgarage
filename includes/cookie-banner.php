@@ -1,20 +1,20 @@
-<!-- Full-Window Width Slim Cookie & Cache Consent Bar (GDPR & Italian Garante Privacy Compliant) -->
+<!-- Floating macOS Glassmorphic Cookie & Cache Consent Bar (GDPR & Italian Garante Privacy Compliant) -->
 <div
   id="hkCookieBanner"
-  class="fixed bottom-0 left-0 right-0 w-full z-[150] bg-[#F0ECE5] border-t border-black shadow-[0_-8px_30px_rgba(0,0,0,0.18)] hidden animate-fade-in"
+  class="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 max-w-5xl mx-auto z-[150] bg-white/88 backdrop-blur-2xl rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-black/10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.20),inset_0_1px_1px_rgba(255,255,255,0.95)] hidden animate-fade-in"
   role="region"
   aria-label="Informativa Cookie e Consenso"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-6">
+  <div class="px-5 sm:px-6 py-3.5 sm:py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-6">
     
     <!-- Text Content (Slim & Compact) -->
     <div class="flex-1 text-ink text-xs sm:text-[13px] leading-snug font-normal">
       <span class="inline-flex items-center gap-1.5 font-display font-black text-xs uppercase tracking-wider text-brand mr-2">
         <i class="fa-solid fa-cookie-bite"></i>
-        <span>COOKIE & CACHE:</span>
+        <span>COOKIE &amp; CACHE:</span>
       </span>
       Utilizziamo cookie tecnici essenziali e archiviazione locale (cache temporanea 5 min per verificare la disponibilità degli appuntamenti) per offrirti un servizio rapido ed efficiente. 
-      <a href="privacy" class="text-brand font-bold underline hover:text-brand-dark ml-1 whitespace-nowrap">Leggi l'Informativa</a>
+      <a href="privacy.php" class="text-brand font-bold underline hover:text-brand-dark ml-1 whitespace-nowrap">Leggi l'Informativa</a>
     </div>
 
     <!-- Buttons Row (Compact & Inline) -->

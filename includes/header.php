@@ -4,17 +4,17 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 $isDarkPage = isset($isDarkPage) && $isDarkPage;
 ?>
 <!DOCTYPE html>
-<html lang="it" class="scroll-smooth">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . SITE_NAME : SITE_NAME . ' | Officina Meccanica Villa Landri'; ?></title>
   <meta name="description" content="HK Garage di Harshit & Karan. Riparazioni, manutenzione e assistenza auto a Villa Landri (BG).">
   
-  <!-- Google Fonts: Montserrat (Industrial Automotive Headings) & Inter (Clean Readable Body) -->
+  <!-- macOS Sequoia System Font (SF Pro) with Inter fallback for non-Apple platforms -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,13 +28,13 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
           colors: {
             brand: '#E63946',
             'brand-dark': '#C1121F',
-            ink: '#0F0F10',
-            'ink-light': '#1A1A1D',
+            ink: '#000000',
+            'ink-light': '#111111',
             cream: '#F5F1EC',
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Montserrat', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'system-ui', '"Helvetica Neue"', 'Inter', 'sans-serif'],
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'system-ui', '"Helvetica Neue"', 'Inter', 'sans-serif'],
           }
         }
       }
@@ -50,8 +50,10 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <!-- Lenis Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <!-- GSAP Core + ScrollTrigger + ScrollSmoother (v3) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollSmoother.min.js"></script>
 
   <!-- Custom Design System Styles -->
   <style>
@@ -59,6 +61,16 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       background-color: #070708;
       overscroll-behavior-y: none;
       scroll-padding-top: 100px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .font-display {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Helvetica Neue", Inter, sans-serif;
+      font-feature-settings: "kern" 1, "liga" 1;
     }
     /* Lenis handles smooth scrolling via JS — disable CSS version to avoid conflict */
     html.lenis-smooth {
@@ -165,15 +177,16 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
     .delay-500 { transition-delay: 500ms; }
     .delay-600 { transition-delay: 600ms; }
     body {
-      background: #FDFCFA;
-      color: #0F0F10;
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background: #FFFFFF;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overscroll-behavior: none;
     }
-    .font-display {
-      font-family: 'Bricolage Grotesque', sans-serif;
+    #smooth-content {
+      overflow: visible;
+      width: 100%;
     }
     .bg-metallic {
       background: linear-gradient(145deg, #1F1F23 0%, #0F0F10 100%);
@@ -319,7 +332,7 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
     }
   </style>
 </head>
-<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> min-h-screen flex flex-col justify-between antialiased">
+<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> antialiased overflow-x-hidden">
 
   <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
@@ -330,8 +343,8 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="relative w-[72px] h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border <?php echo $isDarkPage ? 'border-white/20' : 'border-ink/15'; ?> bg-black flex-shrink-0 transition-transform group-hover:scale-105">
+        <a href="/" class="flex items-center gap-2.5 sm:gap-3 group">
+          <div class="relative w-[56px] h-[42px] sm:w-[72px] sm:h-[52px] flex items-center justify-center rounded-xl overflow-hidden shadow-md border <?php echo $isDarkPage ? 'border-white/20' : 'border-ink/15'; ?> bg-black flex-shrink-0 transition-transform group-hover:scale-105">
             <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
           </div>
           <div class="leading-tight">
@@ -347,10 +360,10 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
           <a href="/#chi-siamo" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Chi Siamo</a>
           <a href="/#galleria" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Galleria</a>
           <a href="/#recensioni" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Recensioni</a>
-          <a href="news" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+          <a href="news.php" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> News
           </a>
-          <a href="contact" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
+          <a href="contact.php" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
         </nav>
 
         <!-- Right Header Actions -->
@@ -380,8 +393,8 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
         <a href="/#chi-siamo" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Chi Siamo</a>
         <a href="/#galleria" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Galleria</a>
         <a href="/#recensioni" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Recensioni</a>
-        <a href="news" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/10 rounded-lg">News & Aggiornamenti</a>
-        <a href="contact" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Contatti</a>
+        <a href="news.php" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/10 rounded-lg">News & Aggiornamenti</a>
+        <a href="contact.php" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Contatti</a>
         <a href="tel:+393202819584" class="w-full <?php echo $isDarkPage ? 'bg-white/10 hover:bg-white/15 text-white' : 'bg-ink/5 hover:bg-ink/10 text-ink'; ?> font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-3 mt-2 transition-colors animate-pulse-slow">
           <img src="assets/logos/contact.webp" alt="Telefono" class="w-8 h-8 object-contain">
           <span class="text-[#E63946] font-black text-base">320 281 9584</span>
@@ -395,3 +408,12 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       </div>
     </div>
   </header>
+
+  <?php if ($currentPage === 'index.php'): ?>
+    <!-- Top-of-page soft fade veil (outside #smooth-wrapper for position:fixed) -->
+    <div id="hkTopFadeVeil" class="hk-top-fade-veil" aria-hidden="true"></div>
+  <?php endif; ?>
+
+  <!-- GSAP ScrollSmoother Viewport Wrapper -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">

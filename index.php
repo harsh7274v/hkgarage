@@ -221,15 +221,119 @@ require_once __DIR__ . '/includes/header.php';
     50% { transform: translateY(7px); opacity: 0.35; }
   }
 
-  /* ── 3D Interactive Service & Gallery Cards (Light Mode) ── */
-  .hk-tilt-card {
-    transform-style: preserve-3d;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  /* Top-of-page premium fade veil (activates below hero so hero stays 100% crisp) */
+  .hk-top-fade-veil {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 112px;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.6) 45%, transparent 100%);
+  }
+  .hk-top-fade-veil.is-visible {
+    opacity: 1;
+  }
+
+  /* ── Motion Primitives (Spotlight, Magnetic, Blur-Fade, Shimmer) ── */
+  .mp-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .mp-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      360px circle at var(--mp-x, 50%) var(--mp-y, 50%),
+      rgba(230, 57, 70, 0.10),
+      rgba(255, 255, 255, 0.45) 40%,
+      transparent 75%
+    );
+    z-index: 1;
+  }
+  .mp-spotlight:hover::after {
+    opacity: 1;
+  }
+  .mp-spotlight > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .mp-magnetic {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
 
-  .hk-tilt-card:hover {
-    box-shadow: 0 22px 45px rgba(15, 15, 16, 0.14);
+  .mp-blur-fade {
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .mp-shimmer {
+    background: linear-gradient(110deg, currentColor 35%, rgba(230, 57, 70, 0.9) 50%, currentColor 65%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: mpShimmer 4.5s linear infinite;
+  }
+  @keyframes mpShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mp-blur-fade {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    .mp-shimmer {
+      animation: none !important;
+      -webkit-text-fill-color: currentColor;
+    }
+    .mp-spotlight::after {
+      display: none;
+    }
+  }
+
+  /* ── macOS Sequoia / Sonoma Glassmorphic Cards ── */
+  .macos-glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(15, 15, 16, 0.07),
+      0 14px 36px -12px rgba(15, 15, 16, 0.10);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+
+  .macos-glass-card:hover {
+    background: rgba(255, 255, 255, 0.84);
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(15, 15, 16, 0.09),
+      0 22px 46px -14px rgba(15, 15, 16, 0.15);
+  }
+
+  /* ── 3D Interactive Service & Gallery Cards (Light Mode) ── */
+  .hk-tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    will-change: transform;
   }
 
   /* ── Modern CSS Scroll-Driven Parallax & Entry Effects ── */
@@ -293,263 +397,125 @@ require_once __DIR__ . '/includes/header.php';
   }
 
   @media (max-width: 768px) {
+    .macos-glass-card {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
     #hk-scroll-track {
-      height: 360vh;
+      height: 320vh;
     }
     .hk-chapter-rail {
-      right: 0.75rem;
+      right: 0.65rem;
+      gap: 0.55rem;
+    }
+    .hk-rail-dot {
+      width: 8px;
+      height: 8px;
+    }
+    .hk-rail-dot.active {
+      height: 22px;
     }
     .hk-stage-vignette {
       background:
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(255, 255, 255, 0.94) 100%);
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 48%, rgba(255, 255, 255, 0.94) 100%);
     }
   }
 </style>
 
   <!-- =========================================================
-       1. 3D SCROLL-DRIVEN STORE & WORKSHOP SHOWCASE (LIGHT MODE)
+       1. STATIC HERO SECTION (Editorial Full-Bleed Design)
        ========================================================= -->
-  <section id="home" aria-label="HK Garage 3D Store & Workshop Showcase">
-    <div id="hk-scroll-track">
-      <div id="hk-scroll-stage">
+  <section id="home" class="relative min-h-[90vh] lg:min-h-screen flex flex-col justify-between pt-24 pb-10 sm:pb-14 overflow-hidden bg-white">
+    <!-- Full-Bleed Clear Store Photo Background with GSAP data-speed="auto" Parallax -->
+    <img
+      src="assets/store/hero-hk-building.webp"
+      alt="Sede HK Garage a Villa Landri - Revisioni Ministeriali, Meccanico, Elettrauto, Gommista, Concessionaria"
+      data-speed="auto"
+      class="absolute inset-0 w-full h-[118%] -top-[9%] object-cover object-center select-none pointer-events-none"
+      fetchpriority="high"
+    />
 
-        <!-- Interactive 3D World Container -->
-        <div id="hk3dWorld" class="hk-3d-world">
+    <!-- Bottom-only soft contrast gradient for stats & CTA legibility (keeps sky & HK building 100% clear) -->
+    <div
+      class="absolute inset-0 z-[1] pointer-events-none"
+      style="background: linear-gradient(to top, rgba(10, 10, 14, 0.80) 0%, rgba(10, 10, 14, 0.38) 34%, transparent 64%);"
+    ></div>
 
-          <!-- CHAPTER 1: Store Exterior & Signage (Visible immediately at scroll 0) -->
-          <div class="hk-chapter-layer is-active" data-chapter="0" style="opacity:1;">
-            <img
-              src="assets/store/store-exterior-wide.jpg"
-              alt="Sede esterna HK Garage a Villa Landri con insegna ufficiale"
-              class="hk-bg-plate"
-              fetchpriority="high"
-            />
-            <div class="hk-stage-vignette"></div>
+    <!-- Giant Translucent Display Wordmark Across Upper Sky -->
+    <div class="relative z-[2] w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 text-center select-none pointer-events-none" data-speed="clamp(0.60)">
+      <div class="font-display font-black uppercase text-[14vw] sm:text-[12vw] lg:text-[152px] leading-[0.85] tracking-[-0.04em] text-white/35 drop-shadow-[0_4px_24px_rgba(0,0,0,0.12)]">
+        HK GARAGE
+      </div>
+    </div>
 
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-14 flex items-center">
-              <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+    <!-- Bottom Editorial Row: Stats + Pill CTA + Tagline (Left) & Mini Glass Preview Card (Right) -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 lg:px-8 mt-auto pt-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
 
-                <!-- Left Copy -->
-                <div class="lg:col-span-7">
-                  <div class="inline-flex items-center gap-2.5 mb-6">
-                    <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-                    <span class="text-[11px] font-extrabold text-ink tracking-[0.18em] uppercase font-display">
-                      Officina Multimarca · Villa Landri (BG)
-                    </span>
-                  </div>
-
-                  <h1 class="font-display font-black text-ink text-[38px] sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[74px] leading-[0.96] tracking-tight">
-                    <span class="block">La tua auto,</span>
-                    <span class="block">nelle mani <span class="text-brand">giuste</span></span>
-                  </h1>
-
-                  <p class="mt-5 text-base sm:text-lg text-ink/80 max-w-xl leading-relaxed font-medium">
-                    Scopri la nostra sede operativa: meccanica di precisione, diagnosi elettronica 4.0,
-                    centro revisioni e gommista sotto un unico tetto.
-                  </p>
-
-                  <div class="mt-7 flex flex-wrap items-center gap-4">
-                    <button onclick="openBookingModal()" class="h-13 sm:h-14 px-7 sm:px-8 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-xl shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-3 group cursor-pointer">
-                      <span>Prenota un intervento</span>
-                      <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-                    <a href="#servizi" class="h-13 sm:h-14 px-7 sm:px-8 rounded-full border-2 border-ink/20 bg-white/80 hover:bg-white hover:border-ink backdrop-blur-md text-ink font-bold text-sm sm:text-base inline-flex items-center transition-all shadow-sm">
-                      Scopri i servizi
-                    </a>
-                  </div>
-
-                  <!-- Trust Badges -->
-                  <div class="mt-8 flex flex-wrap items-center gap-6">
-                    <div class="flex items-center gap-3">
-                      <div class="flex -space-x-2">
-                        <div class="w-9 h-9 rounded-full border-2 border-white bg-brand text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">HK</div>
-                        <div class="w-9 h-9 rounded-full border-2 border-white bg-ink text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">BG</div>
-                        <div class="w-9 h-9 rounded-full border-2 border-white bg-amber-400 text-ink flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-star"></i></div>
-                      </div>
-                      <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs font-bold">
-                          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                          <span class="ml-1 text-sm font-black text-ink font-display">4.9</span>
-                        </div>
-                        <div class="text-xs font-semibold text-ink/70">+2000 clienti soddisfatti</div>
-                      </div>
-                    </div>
-                    <div class="h-7 w-px bg-ink/15 hidden sm:block"></div>
-                    <div class="flex items-center gap-2 text-sm text-ink font-semibold">
-                      <i class="fa-solid fa-shield-halved text-emerald-600 text-base"></i>
-                      <span>Garanzia 12 mesi</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right 3D Floating Storefront Signage Plate -->
-                <div class="lg:col-span-5 hidden lg:block" style="transform: translateZ(55px);">
-                  <div class="hk-float-plate relative rounded-[28px] overflow-hidden bg-white/15 backdrop-blur-xl p-2 border-0">
-                    <div class="relative rounded-[22px] overflow-hidden">
-                      <img
-                        src="assets/store/store-signage-corner.jpg"
-                        alt="Insegna HK Garage Revisioni Ministeriali Meccanico Elettrauto Gommista"
-                        class="w-full aspect-[4/3] object-cover"
-                      />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-                      <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-                        <div>
-                          <div class="text-[10px] font-black tracking-[0.22em] text-brand uppercase font-display">01 / LA SEDE</div>
-                          <div class="text-white font-display font-black text-lg leading-tight mt-0.5">Via dei Livelli di Sopra, 3A</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-bold shadow-sm">
-                          Villa Landri (BG)
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+        <!-- Left Block: 3 Stats + Pill CTA + Short Copy -->
+        <div class="max-w-2xl">
+          <!-- 3 Bold Stat Columns (More spacing between numbers & labels) -->
+          <div class="grid grid-cols-3 gap-8 sm:gap-14 mb-8 max-w-xl">
+            <div>
+              <div class="font-display font-black text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-none drop-shadow">2000+</div>
+              <div class="text-xs sm:text-[13px] font-medium text-white/80 mt-2.5 leading-snug">Clienti Soddisfatti</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-none drop-shadow">10+</div>
+              <div class="text-xs sm:text-[13px] font-medium text-white/80 mt-2.5 leading-snug">Anni Esperienza</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-none drop-shadow">4.9<span class="text-amber-400">★</span></div>
+              <div class="text-xs sm:text-[13px] font-medium text-white/80 mt-2.5 leading-snug">Recensioni Google</div>
             </div>
           </div>
 
-          <!-- CHAPTER 2: Front Bay & Daily Operations -->
-          <div class="hk-chapter-layer" data-chapter="1">
-            <img
-              src="assets/store/store-front-bay.jpg"
-              alt="Ingresso principale officina HK Garage con area accettazione"
-              class="hk-bg-plate"
-              loading="lazy"
-            />
-            <div class="hk-stage-vignette"></div>
-
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-14 flex items-center">
-              <div class="grid lg:grid-cols-12 gap-10 items-center w-full">
-                <div class="lg:col-span-6">
-                  <div class="text-xs font-black tracking-[0.3em] text-brand uppercase font-display mb-3">
-                    02 / ACCETTAZIONE &amp; PIAZZALE
-                  </div>
-                  <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-tight">
-                    Ogni giorno in <span class="text-brand">prima linea</span>
-                  </h2>
-                  <p class="mt-4 text-ink/80 text-base sm:text-lg max-w-lg leading-relaxed font-medium">
-                    Ampio piazzale di manovra, accesso diretto alle baie di lavoro e presa in carico immediata
-                    per tagliandi, revisioni e riparazioni rapide.
-                  </p>
-                </div>
-
-                <div class="lg:col-span-6 hidden md:block" style="transform: translateZ(60px);">
-                  <div class="hk-float-plate relative rounded-[28px] overflow-hidden bg-white/15 backdrop-blur-xl p-2 border-0">
-                    <div class="relative rounded-[22px] overflow-hidden">
-                      <img
-                        src="assets/store/store-bay-action.jpg"
-                        alt="Baia operativa HK Garage con veicoli in lavorazione"
-                        class="w-full aspect-[16/10] object-cover"
-                        loading="lazy"
-                      />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                      <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                        <span class="text-sm font-display font-bold text-white">Consegna rapida · Anche 24/48h</span>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider">● Operativi</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <!-- Bottom Pill CTA + Circular Arrow + Description -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <div class="inline-flex items-center gap-2 flex-shrink-0">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="mp-magnetic h-11 sm:h-12 px-6 rounded-full bg-white hover:bg-neutral-100 text-ink font-bold text-xs sm:text-sm shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                Prenota Ora
+              </button>
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                aria-label="Prenota un intervento"
+                class="mp-magnetic w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-brand text-ink hover:text-white shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </button>
             </div>
+
+            <p class="text-xs sm:text-[13px] text-white/85 leading-relaxed max-w-xs font-normal drop-shadow">
+              Meccanica di precisione, diagnosi elettronica 4.0 e revisioni a Villa Landri — la tua auto nelle mani giuste.
+            </p>
           </div>
-
-          <!-- CHAPTER 3: Inside the Workshop — Luxury & Everyday -->
-          <div class="hk-chapter-layer" data-chapter="2">
-            <img
-              src="assets/store/workshop-porsche-bay.jpg"
-              alt="Interno officina HK Garage con Porsche Cayenne e Audi in lavorazione"
-              class="hk-bg-plate"
-              loading="lazy"
-            />
-            <div class="hk-stage-vignette"></div>
-
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-14 flex items-center">
-              <div class="grid lg:grid-cols-12 gap-10 items-center w-full">
-                <div class="lg:col-span-6">
-                  <div class="text-xs font-black tracking-[0.3em] text-brand uppercase font-display mb-3">
-                    03 / DENTRO L'OFFICINA
-                  </div>
-                  <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-tight">
-                    Supercar, SUV e auto di <span class="text-brand">tutti i giorni</span>
-                  </h2>
-                  <p class="mt-4 text-ink/80 text-base sm:text-lg max-w-lg leading-relaxed font-medium">
-                    Dalle berline compatte ai SUV ad alte prestazioni come Porsche e Audi: ogni veicolo riceve
-                    la stessa attenzione maniacale ai dettagli.
-                  </p>
-                </div>
-
-                <div class="lg:col-span-6 hidden md:block" style="transform: translateZ(60px);">
-                  <div class="hk-float-plate relative rounded-[28px] overflow-hidden bg-white/15 backdrop-blur-xl p-2 border-0">
-                    <div class="relative rounded-[22px] overflow-hidden">
-                      <img
-                        src="assets/store/workshop-audi-porsche.jpg"
-                        alt="Postazione interna HK Garage con Audi e Porsche Cayenne"
-                        class="w-full aspect-[16/10] object-cover"
-                        loading="lazy"
-                      />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                      <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                        <span class="text-sm font-display font-bold text-white">Ricambi Originali &amp; OEM Certificati</span>
-                        <span class="px-2.5 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">Multimarca</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CHAPTER 4: Precision & Diagnostics -->
-          <div class="hk-chapter-layer" data-chapter="3">
-            <img
-              src="assets/store/workshop-lift-detail.jpg"
-              alt="Ponte sollevatore e banco diagnostico professionale HK Garage"
-              class="hk-bg-plate"
-              loading="lazy"
-            />
-            <div class="hk-stage-vignette"></div>
-
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-14 flex items-center">
-              <div class="max-w-2xl">
-                <div class="text-xs font-black tracking-[0.3em] text-brand uppercase font-display mb-3">
-                  04 / TECNOLOGIA &amp; GARANZIA
-                </div>
-                <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[62px] leading-[0.96] tracking-tight">
-                  Diagnosi 4.0<br>
-                  <span class="text-brand">Garanzia 12 Mesi</span>
-                </h2>
-                <p class="mt-5 text-ink/80 text-base sm:text-lg max-w-xl leading-relaxed font-medium">
-                  Ponti idraulici di ultima generazione, assetto 3D, diagnosi centraline ECU e preventivi
-                  sempre trasparenti prima di iniziare qualsiasi lavoro.
-                </p>
-                <div class="mt-8 flex flex-wrap items-center gap-4">
-                  <button onclick="openBookingModal()" class="h-14 px-8 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-base shadow-xl shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-3 cursor-pointer">
-                    <i class="fa-solid fa-calendar-check text-sm"></i>
-                    <span>Prenota il tuo check-up</span>
-                  </button>
-                  <a href="#galleria" class="h-14 px-7 rounded-full border-2 border-ink/20 bg-white/85 hover:bg-white text-ink font-bold text-sm inline-flex items-center gap-2 transition-all shadow-sm">
-                    <span>Vedi tutta la galleria</span>
-                    <i class="fa-solid fa-images text-xs"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /#hk3dWorld -->
-
-        <!-- Right Chapter Navigation Rail -->
-        <div class="hk-chapter-rail" aria-label="Capitoli officina">
-          <button type="button" class="hk-rail-dot active" data-jump="0" aria-label="Capitolo 1: Sede Esterna"></button>
-          <button type="button" class="hk-rail-dot" data-jump="1" aria-label="Capitolo 2: Baia Operativa"></button>
-          <button type="button" class="hk-rail-dot" data-jump="2" aria-label="Capitolo 3: Interno Officina"></button>
-          <button type="button" class="hk-rail-dot" data-jump="3" aria-label="Capitolo 4: Diagnosi e Garanzia"></button>
         </div>
 
-        <!-- Scroll Cue -->
-        <div id="hkScrollCue" class="hk-scroll-cue">Scorri per esplorare</div>
+        <!-- Bottom-Right Larger Glassmorphic Auto-Cycling Gallery Card (GSAP data-lag) -->
+        <a
+          href="#galleria"
+          data-lag="0.40"
+          class="hidden sm:block group relative w-72 md:w-80 lg:w-[400px] xl:w-[440px] rounded-2xl p-2 bg-white/15 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/25 flex-shrink-0"
+        >
+          <div class="relative rounded-xl overflow-hidden aspect-[16/11] bg-black/30">
+            <img
+              id="heroMiniImg"
+              src="assets/store/workshop-porsche-bay.webp"
+              alt="Interno officina HK Garage"
+              class="w-full h-full object-cover transition-opacity duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-bold text-white/95 font-display">
+              <span id="heroMiniLabel">01/07 · Officina</span>
+              <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </div>
+        </a>
 
       </div>
     </div>
@@ -613,7 +579,7 @@ require_once __DIR__ . '/includes/header.php';
        2. MANIFESTO & MARQUEE (Light Mode Editorial)
        ========================================================= -->
   <section class="py-20 lg:py-28 bg-white text-center px-5 lg:px-8 overflow-hidden">
-    <div class="max-w-5xl mx-auto" data-scroll-scale="true">
+    <div class="max-w-5xl mx-auto gs-text" data-lag="0.32">
       <p class="text-[11px] font-black tracking-[0.35em] text-brand uppercase font-display mb-4">HK GARAGE · PHILOSOPHY</p>
       <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-7xl leading-[0.98] tracking-tight">
         Precisione meccanica.<br>
@@ -727,10 +693,16 @@ require_once __DIR__ . '/includes/header.php';
   <!-- =========================================================
        3. SERVICES SECTION (3D Interactive Tilt Cards, Light Mode)
        ========================================================= -->
-  <section id="servizi" class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+  <section id="servizi" class="py-16 lg:py-24 bg-white relative overflow-hidden">
+    <!-- Subtle macOS Ambient Mesh behind Glass Cards -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+      <div class="absolute top-12 left-1/4 w-[420px] h-[420px] rounded-full bg-brand/10 blur-[110px]"></div>
+      <div class="absolute bottom-8 right-1/5 w-[460px] h-[460px] rounded-full bg-sky-400/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[320px] rounded-full bg-amber-400/10 blur-[120px]"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
 
-      <div class="mb-10 lg:mb-12" data-scroll-depth="-20">
+      <div class="mb-10 lg:mb-12 gs-text" data-lag="0.26">
         <div class="inline-flex items-center gap-2 mb-3">
           <span class="w-8 h-1 bg-brand rounded-full"></span>
           <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
@@ -816,10 +788,12 @@ require_once __DIR__ . '/includes/header.php';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 services-perspective">
         <?php foreach ($curatedServices as $idx => $s): 
           $delayClass = isset($delays[$idx]) ? $delays[$idx] : '';
+          $colLag = number_format(0.15 + ($idx % 3) * 0.18, 2);
         ?>
-          <div class="hk-tilt-card group bg-white hover:bg-neutral-50 rounded-[26px] p-7 sm:p-8 border border-black shadow-[0_0_22px_rgba(0,0,0,0.08)] flex flex-col justify-between <?php echo $delayClass; ?>" data-scroll-card="<?php echo $idx % 3; ?>">
+          <div data-lag="<?php echo $colLag; ?>" class="h-full">
+          <div class="hk-tilt-card macos-glass-card mp-spotlight group rounded-3xl p-7 sm:p-8 flex flex-col justify-between h-full">
             <div>
-              <div class="w-12 h-12 rounded-[16px] flex items-center justify-center text-lg mb-6 shadow-sm transition-all duration-300 group-hover:scale-110" style="background-color: <?php echo $s['bg_tint']; ?>; border: 1.5px solid <?php echo $s['border_tint']; ?>; color: <?php echo $s['hex']; ?> !important;">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg mb-6 transition-all duration-300 group-hover:scale-110" style="background: linear-gradient(135deg, <?php echo $s['bg_tint']; ?> 0%, rgba(255,255,255,0.9) 100%); box-shadow: 0 6px 16px -4px rgba(0,0,0,0.08), inset 0 1px 1px rgba(255,255,255,0.9); border: 1px solid <?php echo $s['border_tint']; ?>; color: <?php echo $s['hex']; ?> !important;">
                 <?php if ($s['type'] === 'tools'): ?>
                   <i class="fa-solid fa-screwdriver-wrench text-base" style="color: <?php echo $s['hex']; ?> !important;"></i>
                 <?php elseif ($s['type'] === 'oil'): ?>
@@ -866,6 +840,7 @@ require_once __DIR__ . '/includes/header.php';
                 &rarr;
               </span>
             </button>
+          </div>
           </div>
         <?php endforeach; ?>
       </div>
@@ -987,13 +962,13 @@ require_once __DIR__ . '/includes/header.php';
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 items-center">
 
-        <!-- Real Store Image Grid with Parallax -->
+        <!-- Real Store Image Grid with GSAP Parallax -->
         <div class="relative">
           <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-4" data-scroll-depth="-42">
+            <div class="space-y-4" data-speed="0.78">
               <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
                 <img
-                  src="assets/store/workshop-audi-porsche.jpg"
+                  src="assets/store/workshop-audi-porsche.webp"
                   alt="Interno officina HK Garage con Audi e Porsche"
                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   loading="lazy"
@@ -1004,7 +979,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="text-sm font-medium text-white/80 leading-snug">Anni di esperienza sul campo, tra passione e tecnologia.</div>
               </div>
             </div>
-            <div class="space-y-4 mt-10" data-scroll-depth="42">
+            <div class="space-y-4 mt-10" data-speed="1.22">
               <div class="aspect-square rounded-3xl bg-brand text-white p-6 flex flex-col justify-between shadow-lg">
                 <div class="text-xs font-bold uppercase tracking-wider text-white/80">Fondatori</div>
                 <div>
@@ -1014,7 +989,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
                 <img
-                  src="assets/store/store-signage-corner.jpg"
+                  src="assets/store/store-signage-corner.webp"
                   alt="Sede HK Garage Villa Landri insegna ufficiale"
                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   loading="lazy"
@@ -1025,7 +1000,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <!-- Text Side -->
-        <div data-scroll-depth="-18">
+        <div class="gs-text" data-lag="0.30">
           <div class="inline-flex items-center gap-2 mb-4">
             <span class="w-8 h-1 bg-brand rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CHI SIAMO</span>
@@ -1039,8 +1014,8 @@ require_once __DIR__ . '/includes/header.php';
             di ultima generazione e un rapporto umano diretto.
           </p>
 
-          <ul class="space-y-4 mb-10 services-perspective">
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-100">
+          <ul class="space-y-4 mb-10">
+            <li class="flex items-start gap-3.5 group/item">
               <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
                 <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-1 pointer-events-none"></span>
                 <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
@@ -1051,7 +1026,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Meccanici certificati e continuamente formati</span>
             </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-200">
+            <li class="flex items-start gap-3.5 group/item">
               <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
                 <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-2 pointer-events-none"></span>
                 <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
@@ -1062,7 +1037,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Preventivi trasparenti prima di ogni intervento</span>
             </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-300">
+            <li class="flex items-start gap-3.5 group/item">
               <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
                 <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-3 pointer-events-none"></span>
                 <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
@@ -1073,7 +1048,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Ricambi originali o equivalenti di qualità OEM</span>
             </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-400">
+            <li class="flex items-start gap-3.5 group/item">
               <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
                 <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-4 pointer-events-none"></span>
                 <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
@@ -1116,7 +1091,7 @@ require_once __DIR__ . '/includes/header.php';
   <section id="galleria" class="py-24 lg:py-32 bg-white">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
-      <div class="text-center mb-14" data-scroll-depth="-20">
+      <div class="text-center mb-14 gs-text" data-lag="0.26">
         <div class="inline-flex items-center gap-2 mb-4 justify-center">
           <span class="w-8 h-1 bg-brand rounded-full"></span>
           <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">LA NOSTRA OFFICINA</span>
@@ -1130,26 +1105,27 @@ require_once __DIR__ . '/includes/header.php';
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
         <?php
         $galleryImages = [
-          ['url' => 'assets/store/store-exterior-wide.jpg', 'title' => 'Sede Esterna HK Garage · Villa Landri', 'span' => 'lg:col-span-7 aspect-[16/10]'],
-          ['url' => 'assets/store/store-signage-corner.jpg', 'title' => 'Insegna Ufficiale & Revisioni Ministeriali', 'span' => 'lg:col-span-5 aspect-[16/10]'],
-          ['url' => 'assets/store/workshop-porsche-bay.jpg', 'title' => 'Baia Interna · Porsche Cayenne & Audi', 'span' => 'lg:col-span-4 aspect-[4/3]'],
-          ['url' => 'assets/store/store-front-bay.jpg', 'title' => 'Ingresso Principale & Piazzale Clienti', 'span' => 'lg:col-span-4 aspect-[4/3]'],
-          ['url' => 'assets/store/workshop-audi-porsche.jpg', 'title' => 'Postazione Multimarca & Ferrari Racing', 'span' => 'lg:col-span-4 aspect-[4/3]'],
-          ['url' => 'assets/store/store-bay-action.jpg', 'title' => 'Accettazione & Riparazioni Rapide', 'span' => 'lg:col-span-6 aspect-[16/10]'],
-          ['url' => 'assets/store/workshop-lift-detail.jpg', 'title' => 'Ponte Sollevatore & Stazione Diagnosi', 'span' => 'lg:col-span-6 aspect-[16/10]'],
+          ['url' => 'assets/store/store-exterior-wide.webp', 'title' => 'Sede Esterna HK Garage · Villa Landri', 'span' => 'lg:col-span-7 aspect-[16/10]'],
+          ['url' => 'assets/store/store-signage-corner.webp', 'title' => 'Insegna Ufficiale & Revisioni Ministeriali', 'span' => 'lg:col-span-5 aspect-[16/10]'],
+          ['url' => 'assets/store/workshop-porsche-bay.webp', 'title' => 'Baia Interna · Porsche Cayenne & Audi', 'span' => 'lg:col-span-4 aspect-[4/3]'],
+          ['url' => 'assets/store/store-front-bay.webp', 'title' => 'Ingresso Principale & Piazzale Clienti', 'span' => 'lg:col-span-4 aspect-[4/3]'],
+          ['url' => 'assets/store/workshop-audi-porsche.webp', 'title' => 'Postazione Multimarca & Ferrari Racing', 'span' => 'lg:col-span-4 aspect-[4/3]'],
+          ['url' => 'assets/store/store-bay-action.webp', 'title' => 'Accettazione & Riparazioni Rapide', 'span' => 'lg:col-span-6 aspect-[16/10]'],
+          ['url' => 'assets/store/workshop-lift-detail.webp', 'title' => 'Ponte Sollevatore & Stazione Diagnosi', 'span' => 'lg:col-span-6 aspect-[16/10]'],
         ];
         foreach ($galleryImages as $idx => $img):
         ?>
           <button
             type="button"
             onclick="openLightbox('<?php echo htmlspecialchars($img['url'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($img['title'], ENT_QUOTES); ?>')"
-            class="hk-tilt-card relative group overflow-hidden rounded-2xl bg-white border border-ink/10 <?php echo $img['span']; ?> text-left shadow-md focus:outline-none cursor-pointer"
+            class="hk-tilt-card relative group overflow-hidden rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 ring-1 ring-black/5 <?php echo $img['span']; ?> text-left shadow-[0_10px_30px_-10px_rgba(0,0,0,0.08)] hover:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.14)] focus:outline-none cursor-pointer"
             data-scroll-card="<?php echo $idx % 3; ?>"
           >
             <img
               src="<?php echo htmlspecialchars($img['url']); ?>"
               alt="<?php echo htmlspecialchars($img['title']); ?>"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-speed="auto"
+              class="w-full h-[118%] -mt-[9%] object-cover group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-75 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -1169,10 +1145,14 @@ require_once __DIR__ . '/includes/header.php';
   <!-- =========================================================
        6. TESTIMONIALS SECTION
        ========================================================= -->
-  <section id="recensioni" class="py-24 lg:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+  <section id="recensioni" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+      <div class="absolute top-16 right-1/4 w-[420px] h-[420px] rounded-full bg-amber-400/10 blur-[120px]"></div>
+      <div class="absolute bottom-10 left-1/5 w-[420px] h-[420px] rounded-full bg-brand/10 blur-[120px]"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
 
-      <div class="grid lg:grid-cols-12 gap-8 mb-10 items-end" data-scroll-depth="-18">
+      <div class="grid lg:grid-cols-12 gap-8 mb-10 items-end gs-text" data-lag="0.26">
         <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2 mb-4">
             <span class="w-8 h-1 bg-brand rounded-full"></span>
@@ -1180,18 +1160,31 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
             Chi ci prova,<br />
-            torna sempre da noi.
+            torna sempre da noi
           </h2>
         </div>
         <div class="lg:col-span-6 flex items-center justify-start lg:justify-end">
-          <div class="bg-ink text-white rounded-3xl p-5 sm:p-6 flex items-center gap-4 shadow-xl">
-            <div class="text-5xl sm:text-6xl font-display font-black text-brand">4.9</div>
+          <!-- Box-Free Modern Editorial Rating Display -->
+          <div class="flex items-center gap-5 sm:gap-6">
+            <div class="flex items-baseline gap-1">
+              <span class="text-6xl sm:text-7xl font-display font-black tracking-tighter text-ink leading-none tabular-nums mp-shimmer">4.9</span>
+              <span class="text-sm font-bold text-ink/35 font-display">/ 5</span>
+            </div>
+            <div class="w-px h-12 bg-ink/10"></div>
             <div>
-              <div class="flex gap-1 text-amber-400 text-sm mb-1">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand/10 text-brand text-[11px]">
+                  <i class="fa-brands fa-google"></i>
+                </span>
+                <div class="flex gap-1 text-amber-400 text-sm">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
               </div>
-              <div class="text-sm sm:text-base font-bold font-display">Recensioni Google</div>
-              <div class="text-xs text-white/60 font-medium">100% recensioni autentiche a 5 stelle</div>
+              <div class="text-sm sm:text-base font-bold text-ink font-display tracking-tight">Recensioni Google</div>
+              <div class="text-xs text-ink/60 font-medium flex items-center gap-1.5 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>100% recensioni autentiche a 5 stelle</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1326,7 +1319,7 @@ require_once __DIR__ . '/includes/header.php';
           $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
           foreach ($loopTestimonials as $tIdx => $t):
           ?>
-            <div class="w-[360px] sm:w-[400px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-black shadow-[0_0_18px_rgba(0,0,0,0.06)] flex flex-col justify-between transition-all hover:-translate-y-1">
+            <div class="w-[300px] sm:w-[390px] flex-shrink-0 p-6 rounded-3xl macos-glass-card mp-spotlight flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
                   <div class="flex items-center gap-2">
@@ -1335,7 +1328,7 @@ require_once __DIR__ . '/includes/header.php';
                       <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
                     </div>
                   </div>
-                  <span class="text-[11px] font-semibold text-ink/60 bg-black/5 px-2.5 py-1 rounded-full"><?php echo htmlspecialchars($t['date']); ?></span>
+                  <span class="text-[11px] font-semibold text-ink/70 bg-neutral-100/80 border border-black/5 px-3 py-1 rounded-full"><?php echo htmlspecialchars($t['date']); ?></span>
                 </div>
                 <p class="text-ink/85 text-[13.5px] leading-relaxed mb-6 font-normal">
                   “<?php echo htmlspecialchars($t['text']); ?>”
@@ -1384,10 +1377,14 @@ require_once __DIR__ . '/includes/header.php';
   <!-- =========================================================
        7. NEWS SECTION
        ========================================================= -->
-  <section id="news" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+  <section id="news" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+      <div class="absolute top-12 left-1/5 w-[400px] h-[400px] rounded-full bg-sky-400/10 blur-[120px]"></div>
+      <div class="absolute bottom-10 right-1/4 w-[420px] h-[420px] rounded-full bg-emerald-400/10 blur-[120px]"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
 
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14" data-scroll-depth="-18">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14 gs-text" data-lag="0.26">
         <div>
           <div class="inline-flex items-center gap-2 mb-3">
             <span class="w-8 h-1 bg-brand rounded-full"></span>
@@ -1397,7 +1394,7 @@ require_once __DIR__ . '/includes/header.php';
             Notizie dall'officina.
           </h2>
         </div>
-        <a href="news" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-black text-ink hover:text-white border border-black font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
+        <a href="news.php" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/75 backdrop-blur-xl hover:bg-black text-ink hover:text-white border border-white/80 ring-1 ring-black/5 font-bold text-sm shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06),inset_0_1px_1px_0_rgba(255,255,255,0.95)] transition-all hover:scale-105 active:scale-95 group">
           <span>Vedi tutte le notizie</span>
           <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
         </a>
@@ -1414,19 +1411,20 @@ require_once __DIR__ . '/includes/header.php';
         foreach ($latestNews as $nIdx => $item): 
           $nDelay = isset($newsDelays[$nIdx]) ? $newsDelays[$nIdx] : 'delay-100';
           $cat = isset($categories[$nIdx % count($categories)]) ? $categories[$nIdx % count($categories)] : $categories[0];
+          $newsLag = number_format(0.15 + ($nIdx % 3) * 0.18, 2);
         ?>
+          <div data-lag="<?php echo $newsLag; ?>" class="h-full">
           <div
-            class="hk-tilt-card group bg-white hover:bg-neutral-50 rounded-[26px] p-7 sm:p-8 border border-black shadow-[0_0_22px_rgba(0,0,0,0.08)] flex flex-col justify-between cursor-pointer <?php echo $nDelay; ?>"
-            data-scroll-card="<?php echo $nIdx % 3; ?>"
+            class="hk-tilt-card macos-glass-card mp-spotlight group rounded-3xl p-7 sm:p-8 flex flex-col justify-between cursor-pointer h-full"
             onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($item), ENT_QUOTES, 'UTF-8'); ?>)"
           >
             <div>
               <div class="flex items-center justify-between gap-3 mb-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/5 text-ink/75 text-xs font-bold font-display">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100/80 border border-black/5 text-ink/75 text-xs font-bold font-display">
                   <i class="fa-regular fa-calendar text-brand text-xs"></i>
                   <span><?php echo date('d/m/Y', strtotime($item['published_date'])); ?></span>
                 </div>
-                <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider <?php echo $cat['color']; ?> font-display">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100/80 border border-black/5 text-[11px] font-black uppercase tracking-wider <?php echo $cat['color']; ?> font-display">
                   <i class="fa-solid <?php echo $cat['icon']; ?> text-xs"></i>
                   <span><?php echo $cat['tag']; ?></span>
                 </div>
@@ -1449,6 +1447,7 @@ require_once __DIR__ . '/includes/header.php';
                 &rarr;
               </span>
             </div>
+          </div>
           </div>
         <?php endforeach; ?>
       </div>
@@ -1548,95 +1547,32 @@ require_once __DIR__ . '/includes/header.php';
 
     (function() {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const track = document.getElementById('hk-scroll-track');
-      const world = document.getElementById('hk3dWorld');
-      const layers = Array.from(document.querySelectorAll('.hk-chapter-layer'));
-      const dots = Array.from(document.querySelectorAll('.hk-rail-dot'));
-      const scrollCue = document.getElementById('hkScrollCue');
+      const homeEl = document.getElementById('home');
 
-      if (track && layers.length && !prefersReducedMotion) {
-        const chapterRanges = [
-          [0.00, 0.27],
-          [0.24, 0.54],
-          [0.51, 0.80],
-          [0.77, 1.00]
+      // Auto-cycle store & workshop photos in the bottom-right hero preview card
+      const heroMiniImg = document.getElementById('heroMiniImg');
+      const heroMiniLabel = document.getElementById('heroMiniLabel');
+      if (heroMiniImg && heroMiniLabel) {
+        const heroSlides = [
+          { src: 'assets/store/workshop-porsche-bay.webp', label: '01/07 · Officina' },
+          { src: 'assets/store/store-exterior-wide.webp', label: '02/07 · La Sede' },
+          { src: 'assets/store/workshop-audi-porsche.webp', label: '03/07 · Multimarca' },
+          { src: 'assets/store/store-front-bay.webp', label: '04/07 · Accettazione' },
+          { src: 'assets/store/workshop-lift-detail.webp', label: '05/07 · Diagnosi 4.0' },
+          { src: 'assets/store/store-bay-action.webp', label: '06/07 · Riparazioni' },
+          { src: 'assets/store/store-signage-corner.webp', label: '07/07 · Revisioni' }
         ];
-
-        function clamp(v, min, max) {
-          return Math.max(min, Math.min(max, v));
-        }
-
-        function updateScrollStage() {
-          const rect = track.getBoundingClientRect();
-          const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-          const p = clamp(-rect.top / maxScroll, 0, 1);
-
-          if (scrollCue) {
-            scrollCue.style.opacity = p < 0.06 ? '1' : '0';
-          }
-
-          let activeIndex = 0;
-          layers.forEach((layer, idx) => {
-            const [start, end] = chapterRanges[idx];
-            const span = end - start;
-            let op = 0;
-
-            if (idx === 0 && p < end) {
-              op = p < end - 0.08 ? 1 : clamp((end - p) / 0.08, 0, 1);
-            } else if (idx === layers.length - 1 && p >= start) {
-              op = p > start + 0.08 ? 1 : clamp((p - start) / 0.08, 0, 1);
-            } else if (p >= start && p <= end) {
-              const fadeIn = clamp((p - start) / 0.07, 0, 1);
-              const fadeOut = clamp((end - p) / 0.07, 0, 1);
-              op = Math.min(fadeIn, fadeOut);
-            }
-
-            layer.style.opacity = op.toFixed(3);
-            layer.classList.toggle('is-active', op > 0.35);
-
-            const localP = clamp((p - start) / span, 0, 1);
-            const bgPlate = layer.querySelector('.hk-bg-plate');
-            if (bgPlate) {
-              const scale = 1.0 + localP * 0.09;
-              const ty = (0.5 - localP) * 26;
-              bgPlate.style.transform = `scale(${scale.toFixed(4)}) translateY(${ty.toFixed(1)}px)`;
-            }
-
-            if (op > 0.45) activeIndex = idx;
-          });
-
-          dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
-        }
-
-        window.addEventListener('scroll', updateScrollStage, { passive: true });
-        window.addEventListener('resize', updateScrollStage, { passive: true });
-        updateScrollStage();
-
-        // Clickable chapter rail dots
-        dots.forEach((dot, idx) => {
-          dot.addEventListener('click', () => {
-            const targetFractions = [0.0, 0.36, 0.64, 0.90];
-            const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-            const destY = track.offsetTop + maxScroll * targetFractions[idx];
-            if (window.lenis) {
-              window.lenis.scrollTo(destY, { duration: 1.1 });
-            } else {
-              window.scrollTo({ top: destY, behavior: 'smooth' });
-            }
-          });
-        });
-
-        // Subtle 3D mouse perspective on desktop
-        if (world && window.matchMedia('(pointer: fine)').matches) {
-          const stage = document.getElementById('hk-scroll-stage');
-          stage.addEventListener('mousemove', (e) => {
-            const rx = ((e.clientY / window.innerHeight) - 0.5) * -3.5;
-            const ry = ((e.clientX / window.innerWidth) - 0.5) * 4.5;
-            world.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-          });
-          stage.addEventListener('mouseleave', () => {
-            world.style.transform = 'rotateX(0deg) rotateY(0deg)';
-          });
+        let slideIdx = 0;
+        if (!prefersReducedMotion) {
+          setInterval(() => {
+            slideIdx = (slideIdx + 1) % heroSlides.length;
+            heroMiniImg.style.opacity = '0.25';
+            setTimeout(() => {
+              heroMiniImg.src = heroSlides[slideIdx].src;
+              heroMiniLabel.textContent = heroSlides[slideIdx].label;
+              heroMiniImg.style.opacity = '1';
+            }, 250);
+          }, 3500);
         }
       }
 
@@ -1655,70 +1591,69 @@ require_once __DIR__ . '/includes/header.php';
         });
       }
 
-      // Whole-Page Scroll-Site 3D Engine (applies continuous scroll-linked depth & 3D motion to ALL sections)
+      // Top fade veil + Modal fixed-layer helper (all scroll parallax & animations handled by GSAP ScrollSmoother + ScrollTrigger)
       if (!prefersReducedMotion) {
-        const depthEls = Array.from(document.querySelectorAll('[data-scroll-depth]'));
-        const scaleEls = Array.from(document.querySelectorAll('[data-scroll-scale]'));
-        const cardEls = Array.from(document.querySelectorAll('[data-scroll-card]'));
-        let rafPending = false;
-
-        function clampNum(v, min, max) {
-          return Math.max(min, Math.min(max, v));
+        const topFadeVeil = document.getElementById('hkTopFadeVeil');
+        if (topFadeVeil && homeEl) {
+          const updateTopVeil = () => {
+            const vh = window.innerHeight || 800;
+            const heroBottom = homeEl.getBoundingClientRect().bottom;
+            topFadeVeil.classList.toggle('is-visible', heroBottom < vh * 0.45);
+          };
+          window.addEventListener('scroll', updateTopVeil, { passive: true });
+          window.addEventListener('hk:scroll', updateTopVeil, { passive: true });
+          updateTopVeil();
         }
 
-        function updateWholePageScroll() {
-          rafPending = false;
-          const vh = window.innerHeight || 800;
-
-          // 1. Continuous parallax depth layers across all sections
-          depthEls.forEach((el) => {
-            const maxShift = parseFloat(el.getAttribute('data-scroll-depth')) || 24;
-            const rect = el.getBoundingClientRect();
-            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / (vh * 0.75);
-            const norm = clampNum(centerOffset, -1, 1);
-            const ty = norm * maxShift;
-            el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
-          });
-
-          // 2. Manifesto / statement continuous scroll scale & opacity
-          scaleEls.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const progress = clampNum((vh - rect.top) / (vh * 0.65), 0, 1);
-            const s = 0.88 + progress * 0.12;
-            const ty = (1 - progress) * 44;
-            el.style.opacity = clampNum(progress * 1.25, 0.12, 1).toFixed(3);
-            el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-          });
-
-          // 3. 3D perspective card entry across Services, Calculator, Gallery, News
-          cardEls.forEach((el) => {
-            if (el.matches(':hover')) return; // Don't fight active pointer 3D tilt
-            const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
-            const rect = el.getBoundingClientRect();
-            const stagger = col * 0.06;
-            const raw = (vh * 0.96 - rect.top) / (vh * 0.48) - stagger;
-            const p = clampNum(raw, 0, 1);
-            const ty = (1 - p) * (34 + col * 10);
-            const rx = (1 - p) * 10;
-            const sc = 0.94 + p * 0.06;
-            el.style.opacity = clampNum(0.15 + p * 0.85, 0.15, 1).toFixed(3);
-            el.style.transform = `perspective(1100px) translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-          });
-        }
-
-        function requestScrollUpdate() {
-          if (!rafPending) {
-            rafPending = true;
-            requestAnimationFrame(updateWholePageScroll);
+        // Keep fixed modals outside #smooth-content per GSAP ScrollSmoother caveat
+        ['lightboxModal', 'newsModal'].forEach((id) => {
+          const m = document.getElementById(id);
+          if (m && m.parentElement !== document.body) {
+            document.body.appendChild(m);
           }
+        });
+      }
+
+      // Motion Primitives Controller (Spotlight, Magnetic CTA, Blur-Fade Headings)
+      if (!prefersReducedMotion) {
+        if (window.matchMedia('(pointer: fine)').matches) {
+          document.querySelectorAll('.mp-spotlight').forEach((el) => {
+            el.addEventListener('mousemove', (e) => {
+              const rect = el.getBoundingClientRect();
+              el.style.setProperty('--mp-x', `${e.clientX - rect.left}px`);
+              el.style.setProperty('--mp-y', `${e.clientY - rect.top}px`);
+            });
+          });
+
+          document.querySelectorAll('.mp-magnetic').forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+              const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+              btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.03)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+              btn.style.transform = '';
+            });
+          });
         }
 
-        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-        window.addEventListener('resize', requestScrollUpdate, { passive: true });
-        if (window.lenis) {
-          window.lenis.on('scroll', requestScrollUpdate);
+        // Blur-Fade entrance on section headings
+        const headingTargets = document.querySelectorAll('section:not(#home) h2, section:not(#home) h3');
+        if (headingTargets.length) {
+          const mpIo = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('mp-in');
+                mpIo.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          headingTargets.forEach((el) => {
+            el.classList.add('mp-blur-fade');
+            mpIo.observe(el);
+          });
         }
-        updateWholePageScroll();
       }
     })();
   </script>
