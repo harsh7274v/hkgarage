@@ -4,11 +4,11 @@ require_once __DIR__ . '/includes/database.php';
 
 $pageTitle = "Officina Meccanica & Diagnosi Elettronica Villa Landri";
 
-// Fetch 3 latest news from Database
+// Fetch latest news from Database (most recent first)
 $latestNews = [];
 try {
     $db = getDBConnection();
-    $stmt = $db->query("SELECT * FROM news ORDER BY published_date DESC, id DESC LIMIT 3");
+    $stmt = $db->query("SELECT * FROM news ORDER BY published_date DESC, id DESC LIMIT 30");
     $latestNews = $stmt->fetchAll();
 } catch (Exception $e) {
     error_log("Homepage news fetch error: " . $e->getMessage());
@@ -225,45 +225,12 @@ require_once __DIR__ . '/includes/header.php';
   /* ── 3D Interactive Service & Gallery Cards (Light Mode) ── */
   .hk-tilt-card {
     transform-style: preserve-3d;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
     will-change: transform;
   }
 
   .hk-tilt-card:hover {
     box-shadow: 0 22px 45px rgba(15, 15, 16, 0.14);
-  }
-
-  /* ── Modern CSS Scroll-Driven Parallax & Entry Effects ── */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes hkScrollParallaxSlow {
-        from { transform: translateY(44px) scale(1.04); }
-        to { transform: translateY(-44px) scale(1); }
-      }
-
-      @keyframes hkScrollEntryRise {
-        entry 0% {
-          opacity: 0;
-          transform: translateY(36px) scale(0.97);
-        }
-        entry 100%, exit 0% {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      .hk-sd-parallax {
-        animation: hkScrollParallaxSlow linear both;
-        animation-timeline: view();
-        animation-range: entry 0% exit 100%;
-      }
-
-      .hk-sd-reveal {
-        animation: hkScrollEntryRise linear both;
-        animation-timeline: view();
-        animation-range: entry 5% entry 65%;
-      }
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -315,6 +282,7 @@ require_once __DIR__ . '/includes/header.php';
       src="assets/store/store-exterior-wide.webp"
       alt="Sede esterna HK Garage a Villa Landri con insegna ufficiale"
       class="hk-bg-plate"
+      data-speed="clamp(0.75)"
       fetchpriority="high"
     />
     <div class="hk-stage-vignette"></div>
@@ -357,10 +325,10 @@ require_once __DIR__ . '/includes/header.php';
               <div class="flex -space-x-2">
                 <div class="w-9 h-9 rounded-full border-2 border-white bg-brand text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">HK</div>
                 <div class="w-9 h-9 rounded-full border-2 border-white bg-ink text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">BG</div>
-                <div class="w-9 h-9 rounded-full border-2 border-white bg-amber-400 text-ink flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-star"></i></div>
+                <div class="w-9 h-9 rounded-full border-2 border-white bg-brand text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-star"></i></div>
               </div>
               <div>
-                <div class="flex items-center gap-1 text-amber-500 text-xs font-bold">
+                <div class="flex items-center gap-1 text-brand text-xs font-bold">
                   <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   <span class="ml-1 text-sm font-black text-ink font-display">4.9</span>
                 </div>
@@ -369,26 +337,38 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div class="h-7 w-px bg-ink/15 hidden sm:block"></div>
             <div class="flex items-center gap-2 text-sm text-ink font-semibold">
-              <i class="fa-solid fa-shield-halved text-emerald-600 text-base"></i>
+              <i class="fa-solid fa-shield-halved text-brand text-base"></i>
               <span>Garanzia 12 mesi</span>
             </div>
           </div>
         </div>
 
         <!-- Right 3D Floating Storefront Signage Plate (Frosted Frame + Auto-Cycling) -->
-        <div class="lg:col-span-6 hidden lg:block" style="transform: translateZ(55px);">
+        <div class="lg:col-span-6 hidden lg:block" style="transform: translateZ(55px);" data-speed="clamp(1.1)" data-lag="0.16">
           <div class="hk-float-plate relative rounded-[28px] overflow-hidden bg-white/15 backdrop-blur-xl p-2 border-0">
-            <div class="relative rounded-[22px] overflow-hidden bg-black/10">
+            <div class="relative rounded-[22px] overflow-hidden bg-black/10 aspect-[11/10]">
               <img
-                id="heroRightImg"
+                data-hero-slide="0"
                 src="assets/store/store-signage-corner.webp"
                 alt="HK Garage Villa Landri - Sede & Officina"
-                class="w-full aspect-[11/10] object-cover transition-opacity duration-500"
+                class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out opacity-100 scale-100 z-10"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <img
+                data-hero-slide="1"
+                src="assets/store/hero_2.webp"
+                alt="HK Garage Villa Landri - Piazzale & Baia"
+                class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out opacity-0 scale-105 z-0"
+              />
+              <img
+                data-hero-slide="2"
+                src="assets/store/hero_3.webp"
+                alt="HK Garage Villa Landri - Insegna & Officina"
+                class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out opacity-0 scale-105 z-0"
+              />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
                 <div>
-                  <div id="heroRightTag" class="text-[10px] font-black tracking-[0.22em] text-brand uppercase font-display">01 / LA SEDE</div>
+                  <div id="heroRightTag" class="text-[10px] font-black tracking-[0.22em] text-brand uppercase font-display transition-opacity duration-300">01 / LA SEDE</div>
                   <div class="text-white font-display font-black text-lg leading-tight mt-0.5">Via dei Livelli di Sopra, 3A</div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -436,10 +416,10 @@ require_once __DIR__ . '/includes/header.php';
       <div class="flex items-center gap-3">
         <?php if ($isShopOpen): ?>
           <span class="relative flex h-3 w-3">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-brand"></span>
           </span>
-          <span class="font-display font-black tracking-wider text-emerald-400">OFFICINA APERTA:</span>
+          <span class="font-display font-black tracking-wider text-brand">OFFICINA APERTA:</span>
         <?php else: ?>
           <span class="relative flex h-3 w-3">
             <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
@@ -455,7 +435,7 @@ require_once __DIR__ . '/includes/header.php';
           <span>Diagnosi ECU 4.0: <strong class="text-white font-bold">Multimarca</strong></span>
         </div>
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <i class="fa-solid fa-shield-halved text-brand"></i>
           <span>Garanzia Riparazione: <strong class="text-white font-bold">12 Mesi</strong></span>
         </div>
       </div>
@@ -481,8 +461,8 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Subsection 1: Premium & Luxury Cars -->
         <div>
           <div class="flex items-center gap-2 mb-4 px-2">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span class="text-xs font-black text-amber-600 tracking-widest uppercase font-display">
+            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            <span class="text-xs font-black text-ink tracking-widest uppercase font-display">
               MARCHI DI LUSSO, SPORTIVE &amp; PREMIUM
             </span>
           </div>
@@ -508,7 +488,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="w-16 h-10 flex items-center justify-center mb-2.5">
                   <img src="<?php echo $b['logo']; ?>" alt="<?php echo $b['name']; ?> Logo" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 opacity-80 group-hover:opacity-100" loading="lazy" />
                 </div>
-                <span class="font-display font-black text-sm text-ink/70 group-hover:text-amber-600 tracking-tight transition-colors">
+                <span class="font-display font-black text-sm text-ink/70 group-hover:text-brand tracking-tight transition-colors">
                   <?php echo $b['name']; ?>
                 </span>
               </div>
@@ -575,145 +555,179 @@ require_once __DIR__ . '/includes/header.php';
   <section id="servizi" class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
-      <div class="mb-10 lg:mb-12" data-scroll-depth="-20">
-        <div class="inline-flex items-center gap-2 mb-3">
-          <span class="w-8 h-1 bg-brand rounded-full"></span>
-          <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12" data-scroll-depth="-20">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-brand rounded-full"></span>
+            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
+          </div>
+          <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight">
+            Tutto per la tua auto<br>
+            sotto un unico tetto
+          </h2>
         </div>
-        <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight">
-          Tutto per la tua auto<br>
-          sotto un unico tetto
-        </h2>
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-ink text-ink hover:text-white border border-ink/15 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group cursor-pointer self-start md:self-auto"
+        >
+          <span>Richiedi preventivo</span>
+          <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+        </button>
       </div>
 
       <?php
       $curatedServices = [
         [
+          'num' => '01',
           'name' => 'Autoriparazioni',
-          'description' => 'Riparazioni complete su motore, cambio, frizione e componenti meccaniche con ricambi di qualità.',
+          'image' => 'assets/services/service-01.webp',
           'features' => ['Motore, cambio e frizione', 'Riparazioni meccaniche complete', 'Ricambi di qualità certificata'],
-          'type' => 'tools',
-          'hex' => '#EF4444',
-          'bg_tint' => 'rgba(239, 68, 68, 0.14)',
-          'border_tint' => 'rgba(239, 68, 68, 0.45)',
-          'bullet_bg' => 'bg-[#EF4444]',
-          'arrow' => 'text-[#EF4444]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ],
         [
+          'num' => '02',
           'name' => 'Tagliandi e Manutenzione',
-          'description' => 'Sostituzione olio, filtri e cinghie, oltre a controlli completi di sicurezza.',
+          'image' => 'assets/services/service-02.webp',
           'features' => ['Cambio olio e filtri', 'Sostituzione cinghie', 'Controlli completi di sicurezza'],
-          'type' => 'oil',
-          'hex' => '#F59E0B',
-          'bg_tint' => 'rgba(245, 158, 11, 0.14)',
-          'border_tint' => 'rgba(245, 158, 11, 0.45)',
-          'bullet_bg' => 'bg-[#F59E0B]',
-          'arrow' => 'text-[#F59E0B]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ],
         [
+          'num' => '03',
           'name' => 'Elettrauto',
-          'description' => 'Diagnosi computerizzata, azzeramento spie, centraline, batterie, alternatori e impianti elettrici.',
+          'image' => 'assets/services/service-03.webp',
           'features' => ['Diagnosi computerizzata ECU', 'Azzeramento spie e anomalie', 'Batterie, alternatori e impianti'],
-          'type' => 'battery',
-          'hex' => '#0EA5E9',
-          'bg_tint' => 'rgba(14, 165, 233, 0.14)',
-          'border_tint' => 'rgba(14, 165, 233, 0.45)',
-          'bullet_bg' => 'bg-[#0EA5E9]',
-          'arrow' => 'text-[#0EA5E9]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ],
         [
+          'num' => '04',
           'name' => 'Centro Revisioni',
-          'description' => 'Revisioni ministeriali periodiche, controlli pre-revisione, test emissioni e sicurezza.',
+          'image' => 'assets/services/service-04.webp',
           'features' => ['Revisioni ministeriali periodiche', 'Controlli pre-revisione', 'Test emissioni e sicurezza'],
-          'type' => 'inspection',
-          'hex' => '#10B981',
-          'bg_tint' => 'rgba(16, 185, 129, 0.14)',
-          'border_tint' => 'rgba(16, 185, 129, 0.45)',
-          'bullet_bg' => 'bg-[#10B981]',
-          'arrow' => 'text-[#10B981]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ],
         [
+          'num' => '05',
           'name' => 'Gommista',
-          'description' => 'Vendita, montaggio, equilibratura, convergenza 3D e cambio gomme stagionale.',
+          'image' => 'assets/services/service-05.webp',
           'features' => ['Cambio gomme stagionale', 'Convergenza & assetto 3D', 'Equilibratura laser'],
-          'type' => 'tyre',
-          'hex' => '#8B5CF6',
-          'bg_tint' => 'rgba(139, 92, 246, 0.14)',
-          'border_tint' => 'rgba(139, 92, 246, 0.45)',
-          'bullet_bg' => 'bg-[#8B5CF6]',
-          'arrow' => 'text-[#8B5CF6]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ],
         [
+          'num' => '06',
           'name' => 'Recupero Stradale',
-          'description' => 'Assistenza rapida H24 in caso di guasto, incidente o veicolo fermo, con recupero e trasporto in sicurezza.',
+          'image' => 'assets/services/service-06.webp',
           'features' => ['Assistenza rapida H24', 'Recupero veicolo fermo', 'Trasporto in totale sicurezza'],
-          'type' => 'tow',
-          'hex' => '#F97316',
-          'bg_tint' => 'rgba(249, 115, 22, 0.14)',
-          'border_tint' => 'rgba(249, 115, 22, 0.45)',
-          'bullet_bg' => 'bg-[#F97316]',
-          'arrow' => 'text-[#F97316]'
+          'hex' => '#E63946',
+          'bullet_bg' => 'bg-brand',
+          'arrow' => 'text-brand'
         ]
       ];
-      $delays = ['delay-100', 'delay-200', 'delay-300', 'delay-400', 'delay-500', 'delay-600'];
+      $serviceFrames = array_chunk($curatedServices, 4);
+      $totalServiceFrames = count($serviceFrames);
       ?>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 services-perspective">
-        <?php foreach ($curatedServices as $idx => $s): 
-          $delayClass = isset($delays[$idx]) ? $delays[$idx] : '';
+      <div id="servicesViewport" class="relative w-full min-h-[380px] overflow-hidden" data-lag="0.12">
+        <?php foreach ($serviceFrames as $frameIdx => $frameItems):
+          $isActiveFrame = ($frameIdx === 0);
+          $frameClasses = $isActiveFrame
+            ? 'opacity-100 translate-y-0 pointer-events-auto z-10 relative'
+            : 'opacity-0 translate-y-3 pointer-events-none z-0 absolute inset-0';
         ?>
-          <div class="hk-tilt-card group bg-white hover:bg-neutral-50 rounded-[26px] p-7 sm:p-8 border border-black shadow-[0_0_22px_rgba(0,0,0,0.08)] flex flex-col justify-between <?php echo $delayClass; ?>" data-scroll-card="<?php echo $idx % 3; ?>">
-            <div>
-              <div class="w-12 h-12 rounded-[16px] flex items-center justify-center text-lg mb-6 shadow-sm transition-all duration-300 group-hover:scale-110" style="background-color: <?php echo $s['bg_tint']; ?>; border: 1.5px solid <?php echo $s['border_tint']; ?>; color: <?php echo $s['hex']; ?> !important;">
-                <?php if ($s['type'] === 'tools'): ?>
-                  <i class="fa-solid fa-screwdriver-wrench text-base" style="color: <?php echo $s['hex']; ?> !important;"></i>
-                <?php elseif ($s['type'] === 'oil'): ?>
-                  <i class="fa-solid fa-oil-can text-base" style="color: <?php echo $s['hex']; ?> !important;"></i>
-                <?php elseif ($s['type'] === 'battery'): ?>
-                  <i class="fa-solid fa-car-battery text-base" style="color: <?php echo $s['hex']; ?> !important;"></i>
-                <?php elseif ($s['type'] === 'inspection'): ?>
-                  <i class="fa-solid fa-clipboard-check text-base" style="color: <?php echo $s['hex']; ?> !important;"></i>
-                <?php elseif ($s['type'] === 'tyre'): ?>
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" style="color: <?php echo $s['hex']; ?> !important; fill: <?php echo $s['hex']; ?> !important;">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
-                    <circle cx="12" cy="12" r="2.4"/>
-                  </svg>
-                <?php elseif ($s['type'] === 'tow'): ?>
-                  <svg class="w-6 h-6" viewBox="0 0 24 24" style="color: <?php echo $s['hex']; ?> !important; fill: <?php echo $s['hex']; ?> !important;">
-                    <path d="M22.5 13.5l-2.2-3.3c-.4-.6-1-1-1.7-1.1L16 9V7c0-.6-.4-1-1-1H9.8l4.4-4.4c.4-.4.4-1 0-1.4s-1-.4-1.4 0L7.1 5.9C6.8 6.2 6.5 6.6 6.3 7H4c-1.1 0-2 .9-2 2v6c0 .6.4 1 1 1h.2c.4 1.2 1.5 2 2.8 2s2.4-.8 2.8-2h6.4c.4 1.2 1.5 2 2.8 2s2.4-.8 2.8-2h1.2c.6 0 1-.4 1-1v-1.5c0-.6-.4-1-1-1zM6 16.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm12 0c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm-3.5-5.5V10.5h2.8l1.4 2H14.5v-1.5z"/>
-                  </svg>
-                <?php endif; ?>
-              </div>
+          <div
+            data-service-frame="<?php echo $frameIdx; ?>"
+            aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
+            class="w-full transition-all duration-700 ease-out <?php echo $frameClasses; ?>"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 items-stretch">
 
-              <h3 class="font-display font-black text-xl lg:text-[22px] text-[#0F0F10] tracking-tight mb-3">
-                <?php echo htmlspecialchars($s['name']); ?>
-              </h3>
+              <?php foreach ($frameItems as $s): ?>
+                <div
+                  onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')"
+                  class="group bg-white rounded-[24px] p-3.5 border border-ink/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer"
+                >
+                  <!-- Compact Service Photo -->
+                  <div class="relative w-full h-44 rounded-[18px] overflow-hidden bg-neutral-100 mb-4">
+                    <img
+                      src="<?php echo htmlspecialchars($s['image']); ?>"
+                      alt="<?php echo htmlspecialchars($s['name']); ?>"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
+                    <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-ink font-display font-black text-[11px] tracking-wider shadow-sm">
+                      <?php echo $s['num']; ?>
+                    </div>
+                  </div>
 
-              <p class="text-[#555B66] text-[14px] leading-relaxed mb-4 font-normal">
-                <?php echo htmlspecialchars($s['description']); ?>
-              </p>
+                  <!-- Compact Service Content -->
+                  <div class="px-1.5 pb-1.5 flex-1 flex flex-col">
+                    <div class="text-[10px] font-black tracking-[0.18em] uppercase font-display text-brand mb-1">
+                      SERVIZIO <?php echo $s['num']; ?>
+                    </div>
+                    <h3 class="font-display font-black text-lg text-ink leading-snug tracking-tight mb-3 group-hover:text-brand transition-colors">
+                      <?php echo htmlspecialchars($s['name']); ?>
+                    </h3>
+                    <ul class="space-y-1.5 italic">
+                      <?php foreach ($s['features'] as $f): ?>
+                        <li class="flex items-center gap-2 text-xs font-medium text-ink/75">
+                          <span class="w-1.5 h-1.5 rounded-full bg-brand flex-shrink-0"></span>
+                          <span><?php echo htmlspecialchars($f); ?></span>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </div>
+                </div>
+              <?php endforeach; ?>
 
-              <div class="max-h-0 opacity-0 overflow-hidden pointer-events-none translate-y-2 group-hover:max-h-48 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 ease-out mb-0 group-hover:mb-5">
-                <ul class="space-y-2 pt-3 border-t border-black/10">
-                  <?php foreach ($s['features'] as $f): ?>
-                    <li class="flex items-center gap-2 text-xs font-bold text-ink/80">
-                      <span class="w-1.5 h-1.5 rounded-full <?php echo $s['bullet_bg']; ?> flex-shrink-0"></span>
-                      <span><?php echo htmlspecialchars($f); ?></span>
-                    </li>
-                  <?php endforeach; ?>
-                </ul>
-              </div>
             </div>
-
-            <button onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')" class="flex items-center justify-between w-full pt-4 border-t border-black/10 group/btn cursor-pointer text-left">
-              <span class="font-bold text-[13.5px] text-[#0F0F10] tracking-tight">Richiedi preventivo</span>
-              <span class="<?php echo $s['arrow']; ?> text-base font-bold transition-transform duration-200 group-hover/btn:translate-x-1.5 flex items-center">
-                &rarr;
-              </span>
-            </button>
           </div>
         <?php endforeach; ?>
       </div>
+
+      <?php if ($totalServiceFrames > 1): ?>
+        <div class="mt-10 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="servicesPrevBtn"
+            aria-label="Servizi precedenti"
+            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </button>
+
+          <div id="servicesDots" class="flex items-center gap-2 px-2" role="tablist" aria-label="Pagine servizi">
+            <?php for ($f = 0; $f < $totalServiceFrames; $f++): ?>
+              <button
+                type="button"
+                data-service-dot="<?php echo $f; ?>"
+                aria-label="Vai alla pagina servizi <?php echo $f + 1; ?>"
+                aria-selected="<?php echo $f === 0 ? 'true' : 'false'; ?>"
+                class="h-2.5 rounded-full transition-all duration-300 cursor-pointer <?php echo $f === 0 ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40'; ?>"
+              ></button>
+            <?php endfor; ?>
+          </div>
+
+          <button
+            type="button"
+            id="servicesNextBtn"
+            aria-label="Servizi successivi"
+            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </div>
+      <?php endif; ?>
 
     </div>
   </section>
@@ -728,7 +742,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CALCOLATORE SERVIZIO</span>
           </div>
           <h3 class="font-display font-black text-ink text-3xl lg:text-4xl leading-[1.06] tracking-tight mb-3">
-            Calcola tempo &amp; garanzia per la tua auto.
+            Calcola tempo &amp; garanzia per la tua auto
           </h3>
           <p class="text-ink/70 text-sm leading-relaxed font-normal">
             Seleziona la marca e il servizio desiderato per scoprire la stima di consegna e richiedere direttamente la prenotazione.
@@ -780,10 +794,10 @@ require_once __DIR__ . '/includes/header.php';
 
           <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-2 mb-1 font-display">
+              <div class="text-xs font-bold text-brand uppercase tracking-wider flex items-center gap-2 mb-1 font-display">
                 <span class="relative flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand"></span>
                 </span>
                 <span>STIMA CONSEGNA: <strong id="estimatorTime" class="text-ink">Consegna in 24 ore</strong></span>
               </div>
@@ -835,7 +849,7 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Real Store Image Grid with Parallax -->
         <div class="relative">
           <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-4" data-scroll-depth="-42">
+            <div class="space-y-4" data-speed="0.92" data-lag="0.12">
               <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
                 <img
                   src="assets/store/workshop-audi-porsche.webp"
@@ -849,7 +863,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="text-sm font-medium text-white/80 leading-snug">Anni di esperienza sul campo, tra passione e tecnologia.</div>
               </div>
             </div>
-            <div class="space-y-4 mt-10" data-scroll-depth="42">
+            <div class="space-y-4 mt-10" data-speed="1.08" data-lag="0.24">
               <div class="aspect-square rounded-3xl bg-brand text-white p-6 flex flex-col justify-between shadow-lg">
                 <div class="text-xs font-bold uppercase tracking-wider text-white/80">Fondatori</div>
                 <div>
@@ -876,7 +890,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CHI SIAMO</span>
           </div>
           <h2 class="font-display font-black text-ink text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
-            Un'officina fatta da meccanici, per automobilisti.
+            Un'officina fatta da meccanici, per automobilisti
           </h2>
           <p class="text-ink/75 text-base leading-relaxed mb-8 font-normal italic">
             HK Garage nasce dalla passione di Harshit e Karan per il mondo dell'auto.
@@ -968,7 +982,7 @@ require_once __DIR__ . '/includes/header.php';
           <span class="w-8 h-1 bg-brand rounded-full"></span>
         </div>
         <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight max-w-3xl mx-auto">
-          Uno spazio pensato per il lavoro fatto bene.
+          Uno spazio pensato per il lavoro fatto bene
         </h2>
       </div>
 
@@ -1059,7 +1073,7 @@ require_once __DIR__ . '/includes/header.php';
       ];
       ?>
 
-      <div id="galleryViewport" class="relative w-full h-[520px] sm:h-[580px] lg:h-[640px] overflow-hidden">
+      <div id="galleryViewport" class="relative w-full h-[520px] sm:h-[580px] lg:h-[640px] overflow-hidden" data-lag="0.14">
         <?php foreach ($galleryPages as $pageIdx => $pageFiles):
           $pageCount = count($pageFiles);
           if ($pageCount === 8) {
@@ -1156,14 +1170,14 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
             Chi ci prova,<br />
-            torna sempre da noi.
+            torna sempre da noi
           </h2>
         </div>
         <div class="lg:col-span-6 flex items-center justify-start lg:justify-end">
           <div class="flex items-center gap-4">
             <div class="text-5xl sm:text-6xl font-display font-black text-brand leading-none tracking-tight">4.9</div>
             <div class="border-l border-ink/10 pl-4">
-              <div class="flex gap-1 text-amber-400 text-sm mb-1">
+              <div class="flex gap-1 text-brand text-sm mb-1">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               </div>
               <div class="text-sm sm:text-base font-bold font-display text-ink">Recensioni Google</div>
@@ -1174,7 +1188,7 @@ require_once __DIR__ . '/includes/header.php';
       </div>
 
       <!-- Testimonials JS Ticker -->
-      <div id="reviewsWrapper" class="overflow-hidden w-full py-4" style="cursor:default">
+      <div id="reviewsWrapper" class="overflow-hidden w-full py-4" style="cursor:default" data-lag="0.16">
         <div id="reviewsCarousel" class="flex items-stretch gap-6" style="width:max-content;will-change:transform;">
           <?php
           $testimonials = [
@@ -1302,30 +1316,36 @@ require_once __DIR__ . '/includes/header.php';
           $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
           foreach ($loopTestimonials as $tIdx => $t):
           ?>
-            <div class="w-[360px] sm:w-[400px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-black shadow-[0_0_18px_rgba(0,0,0,0.06)] flex flex-col justify-between transition-all hover:-translate-y-1">
+            <div class="w-[340px] sm:w-[390px] flex-shrink-0 p-7 rounded-[28px] bg-white border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <div class="flex items-center gap-2">
-                    <i class="fa-brands fa-google text-brand text-base"></i>
-                    <div class="flex gap-0.5 text-amber-400 text-xs">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-50 border border-ink/10">
+                    <i class="fa-brands fa-google text-brand text-xs"></i>
+                    <div class="flex gap-0.5 text-brand text-[11px]">
                       <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
                     </div>
                   </div>
-                  <span class="text-[11px] font-semibold text-ink/60 bg-black/5 px-2.5 py-1 rounded-full"><?php echo htmlspecialchars($t['date']); ?></span>
+                  <span class="text-[11px] font-semibold text-ink/55 bg-ink/5 px-2.5 py-1 rounded-full"><?php echo htmlspecialchars($t['date']); ?></span>
                 </div>
-                <p class="text-ink/85 text-[13.5px] leading-relaxed mb-6 font-normal">
+
+                <p class="text-ink/80 text-[13.5px] leading-relaxed mb-6 font-normal relative z-10">
                   “<?php echo htmlspecialchars($t['text']); ?>”
                 </p>
               </div>
 
-              <div class="flex items-center gap-3 pt-4 border-t border-black/10">
-                <div class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs font-display flex-shrink-0 shadow-sm">
-                  <?php echo htmlspecialchars($t['initial']); ?>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-ink/10">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-brand/10 border border-brand/20 text-brand flex items-center justify-center font-black text-xs font-display flex-shrink-0">
+                    <?php echo htmlspecialchars($t['initial']); ?>
+                  </div>
+                  <div class="overflow-hidden">
+                    <div class="font-bold text-ink text-sm font-display truncate"><?php echo htmlspecialchars($t['name']); ?></div>
+                    <div class="text-[11.5px] text-ink/55 font-medium truncate"><?php echo htmlspecialchars($t['detail']); ?></div>
+                  </div>
                 </div>
-                <div class="overflow-hidden">
-                  <div class="font-bold text-ink text-sm font-display truncate"><?php echo htmlspecialchars($t['name']); ?></div>
-                  <div class="text-xs text-ink/60 font-medium truncate"><?php echo htmlspecialchars($t['detail']); ?></div>
-                </div>
+                <span class="w-7 h-7 rounded-full bg-ink/5 text-ink flex items-center justify-center flex-shrink-0 text-[11px]" title="Recensione verificata">
+                  <i class="fa-solid fa-check"></i>
+                </span>
               </div>
             </div>
           <?php endforeach; ?>
@@ -1370,64 +1390,188 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">NEWS &amp; AGGIORNAMENTI</span>
           </div>
           <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] tracking-tight">
-            Notizie dall'officina.
+            Notizie dall'officina
           </h2>
         </div>
-        <a href="news" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-black text-ink hover:text-white border border-black font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
+        <a href="news" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-ink text-ink hover:text-white border border-ink/15 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
           <span>Vedi tutte le notizie</span>
           <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-        <?php 
-        $newsDelays = ['delay-100', 'delay-200', 'delay-300'];
-        $categories = [
-          ['tag' => 'Tecnologia', 'icon' => 'fa-bolt-lightning', 'color' => 'text-amber-600', 'arrow' => 'text-[#D94E4E]'],
-          ['tag' => 'Manutenzione', 'icon' => 'fa-snowflake', 'color' => 'text-sky-600', 'arrow' => 'text-[#2E7A75]'],
-          ['tag' => 'Normative', 'icon' => 'fa-shield-halved', 'color' => 'text-emerald-600', 'arrow' => 'text-[#D94E4E]']
-        ];
-        foreach ($latestNews as $nIdx => $item): 
-          $nDelay = isset($newsDelays[$nIdx]) ? $newsDelays[$nIdx] : 'delay-100';
-          $cat = isset($categories[$nIdx % count($categories)]) ? $categories[$nIdx % count($categories)] : $categories[0];
+      <?php
+      $categories = [
+        ['tag' => 'Tecnologia', 'icon' => 'fa-bolt-lightning', 'pill' => 'bg-ink text-white border-ink', 'fallback_img' => 'assets/services/service-03.webp'],
+        ['tag' => 'Manutenzione', 'icon' => 'fa-snowflake', 'pill' => 'bg-brand/10 text-brand border-brand/20', 'fallback_img' => 'assets/services/service-02.webp'],
+        ['tag' => 'Normative', 'icon' => 'fa-shield-halved', 'pill' => 'bg-neutral-100 text-ink border-ink/15', 'fallback_img' => 'assets/services/service-04.webp']
+      ];
+      $newsFrames = !empty($latestNews) ? array_chunk($latestNews, 3) : [];
+      $totalNewsFrames = count($newsFrames);
+      ?>
+
+      <div id="newsViewport" class="relative w-full overflow-hidden" data-lag="0.12">
+        <?php foreach ($newsFrames as $frameIdx => $frameItems):
+          $isActiveFrame = ($frameIdx === 0);
+          $frameClasses = $isActiveFrame
+            ? 'opacity-100 translate-y-0 pointer-events-auto z-10 relative'
+            : 'opacity-0 translate-y-3 pointer-events-none z-0 absolute inset-0';
+          $featuredItem = $frameItems[0] ?? null;
+          $secondaryItems = array_slice($frameItems, 1, 2);
         ?>
           <div
-            class="hk-tilt-card group bg-white hover:bg-neutral-50 rounded-[26px] p-7 sm:p-8 border border-black shadow-[0_0_22px_rgba(0,0,0,0.08)] flex flex-col justify-between cursor-pointer <?php echo $nDelay; ?>"
-            data-scroll-card="<?php echo $nIdx % 3; ?>"
-            onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($item), ENT_QUOTES, 'UTF-8'); ?>)"
+            data-news-frame="<?php echo $frameIdx; ?>"
+            aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
+            class="w-full transition-all duration-700 ease-out <?php echo $frameClasses; ?>"
           >
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/5 text-ink/75 text-xs font-bold font-display">
-                  <i class="fa-regular fa-calendar text-brand text-xs"></i>
-                  <span><?php echo date('d/m/Y', strtotime($item['published_date'])); ?></span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+
+              <?php if ($featuredItem):
+                $cat0 = $categories[($frameIdx * 3) % count($categories)];
+                $img0 = !empty($featuredItem['image']) ? $featuredItem['image'] : $cat0['fallback_img'];
+              ?>
+                <!-- Featured News Article -->
+                <div
+                  class="<?php echo empty($secondaryItems) ? 'lg:col-span-12' : 'lg:col-span-6'; ?> hk-tilt-card group bg-white rounded-[28px] p-4 sm:p-5 border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col justify-between cursor-pointer transition-all duration-300"
+                  onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($featuredItem), ENT_QUOTES, 'UTF-8'); ?>)"
+                >
+                  <div>
+                    <div class="relative h-60 sm:h-72 rounded-[20px] overflow-hidden bg-neutral-100 mb-6">
+                      <img
+                        src="<?php echo htmlspecialchars($img0); ?>"
+                        alt="<?php echo htmlspecialchars($featuredItem['title']); ?>"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        decoding="async"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 pointer-events-none"></div>
+                      <div class="absolute top-4 left-4 flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-ink text-xs font-bold font-display shadow-sm">
+                          <i class="fa-regular fa-calendar text-brand text-[11px]"></i>
+                          <?php echo date('d/m/Y', strtotime($featuredItem['published_date'])); ?>
+                        </span>
+                      </div>
+                      <div class="absolute bottom-4 left-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-black uppercase tracking-wider font-display shadow-sm <?php echo $cat0['pill']; ?>">
+                          <i class="fa-solid <?php echo $cat0['icon']; ?> text-[10px]"></i>
+                          <span><?php echo $cat0['tag']; ?></span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="px-2">
+                      <h3 class="font-display font-black text-2xl sm:text-[28px] text-ink mb-3 leading-tight tracking-tight group-hover:text-brand transition-colors">
+                        <?php echo htmlspecialchars($featuredItem['title']); ?>
+                      </h3>
+                      <p class="text-ink/70 text-sm sm:text-[15px] leading-relaxed mb-6 font-normal">
+                        <?php echo htmlspecialchars($featuredItem['description']); ?>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between w-full pt-4 px-2 mt-auto border-t border-ink/10">
+                    <span class="font-bold text-sm text-ink group-hover:text-brand transition-colors">
+                      Leggi l'articolo
+                    </span>
+                    <span class="w-9 h-9 rounded-full bg-ink/5 group-hover:bg-brand text-ink group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:translate-x-1">
+                      <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </span>
+                  </div>
                 </div>
-                <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider <?php echo $cat['color']; ?> font-display">
-                  <i class="fa-solid <?php echo $cat['icon']; ?> text-xs"></i>
-                  <span><?php echo $cat['tag']; ?></span>
+              <?php endif; ?>
+
+              <?php if (!empty($secondaryItems)): ?>
+                <!-- Secondary News Stack -->
+                <div class="lg:col-span-6 flex flex-col gap-6 lg:gap-7 justify-between">
+                  <?php foreach ($secondaryItems as $sIdx => $item):
+                    $cat = $categories[(($frameIdx * 3) + $sIdx + 1) % count($categories)];
+                    $img = !empty($item['image']) ? $item['image'] : $cat['fallback_img'];
+                  ?>
+                    <div
+                      class="hk-tilt-card group bg-white rounded-[28px] p-4 sm:p-5 border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col sm:flex-row items-stretch gap-5 flex-1 cursor-pointer transition-all duration-300"
+                      onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($item), ENT_QUOTES, 'UTF-8'); ?>)"
+                    >
+                      <div class="relative w-full sm:w-44 h-48 sm:h-auto flex-shrink-0 rounded-[20px] overflow-hidden bg-neutral-100">
+                        <img
+                          src="<?php echo htmlspecialchars($img); ?>"
+                          alt="<?php echo htmlspecialchars($item['title']); ?>"
+                          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          decoding="async"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none"></div>
+                      </div>
+
+                      <div class="flex flex-col justify-between flex-1 py-1 pr-1">
+                        <div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-ink/60 text-xs font-bold font-display">
+                              <i class="fa-regular fa-calendar text-brand text-[11px]"></i>
+                              <?php echo date('d/m/Y', strtotime($item['published_date'])); ?>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider font-display <?php echo $cat['pill']; ?>">
+                              <i class="fa-solid <?php echo $cat['icon']; ?> text-[9px]"></i>
+                              <span><?php echo $cat['tag']; ?></span>
+                            </span>
+                          </div>
+
+                          <h3 class="font-display font-black text-xl text-ink mb-2 leading-snug tracking-tight group-hover:text-brand transition-colors">
+                            <?php echo htmlspecialchars($item['title']); ?>
+                          </h3>
+                          <p class="text-ink/70 text-[13.5px] leading-relaxed mb-4 font-normal">
+                            <?php echo htmlspecialchars($item['description']); ?>
+                          </p>
+                        </div>
+
+                        <div class="flex items-center justify-between w-full pt-3 mt-auto border-t border-ink/10">
+                          <span class="font-bold text-xs sm:text-[13px] text-ink group-hover:text-brand transition-colors">
+                            Leggi l'articolo
+                          </span>
+                          <span class="w-8 h-8 rounded-full bg-ink/5 group-hover:bg-brand text-ink group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:translate-x-1">
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  <?php endforeach; ?>
                 </div>
-              </div>
+              <?php endif; ?>
 
-              <h3 class="font-display font-black text-xl lg:text-[22px] text-ink mb-3 leading-snug tracking-tight group-hover:text-brand transition-colors">
-                <?php echo htmlspecialchars($item['title']); ?>
-              </h3>
-
-              <p class="text-[#555B66] text-[14px] leading-relaxed mb-6 font-normal">
-                <?php echo htmlspecialchars($item['description']); ?>
-              </p>
-            </div>
-
-            <div class="flex items-center justify-between w-full pt-4 mt-auto border-t border-black/10 group-hover:border-black/20 transition-colors">
-              <span class="font-bold text-[13.5px] text-ink group-hover:text-brand transition-colors">
-                Leggi l'articolo
-              </span>
-              <span class="<?php echo $cat['arrow']; ?> text-base font-bold transition-transform duration-200 group-hover:translate-x-1.5 flex items-center">
-                &rarr;
-              </span>
             </div>
           </div>
         <?php endforeach; ?>
       </div>
+
+      <?php if ($totalNewsFrames > 1): ?>
+        <div class="mt-10 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="newsPrevBtn"
+            aria-label="Notizie precedenti"
+            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </button>
+
+          <div id="newsDots" class="flex items-center gap-2 px-2" role="tablist" aria-label="Pagine notizie">
+            <?php for ($nf = 0; $nf < $totalNewsFrames; $nf++): ?>
+              <button
+                type="button"
+                data-news-dot="<?php echo $nf; ?>"
+                aria-label="Vai alla pagina notizie <?php echo $nf + 1; ?>"
+                aria-selected="<?php echo $nf === 0 ? 'true' : 'false'; ?>"
+                class="h-2.5 rounded-full transition-all duration-300 cursor-pointer <?php echo $nf === 0 ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40'; ?>"
+              ></button>
+            <?php endfor; ?>
+          </div>
+
+          <button
+            type="button"
+            id="newsNextBtn"
+            aria-label="Notizie successive"
+            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </div>
+      <?php endif; ?>
 
     </div>
   </section>
@@ -1594,8 +1738,8 @@ require_once __DIR__ . '/includes/header.php';
             const targetFractions = [0.0, 0.36, 0.64, 0.90];
             const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
             const destY = track.offsetTop + maxScroll * targetFractions[idx];
-            if (window.lenis) {
-              window.lenis.scrollTo(destY, { duration: 1.1 });
+            if (window.smoother) {
+              window.smoother.scrollTo(destY, true);
             } else {
               window.scrollTo({ top: destY, behavior: 'smooth' });
             }
@@ -1632,32 +1776,42 @@ require_once __DIR__ . '/includes/header.php';
       }
 
       // Auto-cycle + manual arrow button for the 3 store photos on the right side of the hero section
-      const heroRightImg = document.getElementById('heroRightImg');
+      const heroSlides = Array.from(document.querySelectorAll('[data-hero-slide]'));
       const heroRightTag = document.getElementById('heroRightTag');
       const heroRightNextBtn = document.getElementById('heroRightNextBtn');
-      if (heroRightImg && heroRightTag) {
-        const heroRightSlides = [
-          { src: 'assets/store/store-signage-corner.webp', tag: '01 / LA SEDE' },
-          { src: 'assets/store/hero_2.webp', tag: '02 / PIAZZALE & BAIA' },
-          { src: 'assets/store/hero_3.webp', tag: '03 / INSEGNA & OFFICINA' }
+      if (heroSlides.length > 0 && heroRightTag) {
+        const heroSlideTags = [
+          '01 / LA SEDE',
+          '02 / PIAZZALE & BAIA',
+          '03 / INSEGNA & OFFICINA'
         ];
         let heroSlideIndex = 0;
         let heroAutoTimer = null;
 
         function goToNextHeroSlide() {
-          heroSlideIndex = (heroSlideIndex + 1) % heroRightSlides.length;
-          heroRightImg.style.opacity = '0.2';
+          heroSlideIndex = (heroSlideIndex + 1) % heroSlides.length;
+
+          heroSlides.forEach((imgEl, idx) => {
+            const isActive = idx === heroSlideIndex;
+            imgEl.classList.remove('opacity-100', 'scale-100', 'z-10', 'opacity-0', 'scale-105', 'z-0');
+            if (isActive) {
+              imgEl.classList.add('opacity-100', 'scale-100', 'z-10');
+            } else {
+              imgEl.classList.add('opacity-0', 'scale-105', 'z-0');
+            }
+          });
+
+          heroRightTag.style.opacity = '0';
           setTimeout(() => {
-            heroRightImg.src = heroRightSlides[heroSlideIndex].src;
-            heroRightTag.textContent = heroRightSlides[heroSlideIndex].tag;
-            heroRightImg.style.opacity = '1';
-          }, 220);
+            heroRightTag.textContent = heroSlideTags[heroSlideIndex] || '';
+            heroRightTag.style.opacity = '1';
+          }, 180);
         }
 
         function startHeroAutoCycle() {
           if (prefersReducedMotion) return;
           if (heroAutoTimer) clearInterval(heroAutoTimer);
-          heroAutoTimer = setInterval(goToNextHeroSlide, 3500);
+          heroAutoTimer = setInterval(goToNextHeroSlide, 5000);
         }
 
         if (heroRightNextBtn) {
@@ -1672,73 +1826,201 @@ require_once __DIR__ . '/includes/header.php';
         startHeroAutoCycle();
       }
 
-      // Whole-Page Scroll-Site 3D Engine (applies continuous scroll-linked depth & 3D motion to ALL sections)
-      if (!prefersReducedMotion) {
-        const depthEls = Array.from(document.querySelectorAll('[data-scroll-depth]'));
-        const scaleEls = Array.from(document.querySelectorAll('[data-scroll-scale]'));
-        const cardEls = Array.from(document.querySelectorAll('[data-scroll-card]'));
-        let rafPending = false;
+      // GSAP ScrollSmoother + ScrollTrigger section effects
+      window.addEventListener('DOMContentLoaded', () => {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
 
-        function clampNum(v, min, max) {
-          return Math.max(min, Math.min(max, v));
-        }
-
-        function updateWholePageScroll() {
-          rafPending = false;
-          const vh = window.innerHeight || 800;
-
-          // 1. Continuous parallax depth layers across all sections
-          depthEls.forEach((el) => {
-            const maxShift = parseFloat(el.getAttribute('data-scroll-depth')) || 24;
-            const rect = el.getBoundingClientRect();
-            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / (vh * 0.75);
-            const norm = clampNum(centerOffset, -1, 1);
-            const ty = norm * maxShift;
-            el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
-          });
-
-          // 2. Manifesto / statement continuous scroll scale & opacity
-          scaleEls.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const progress = clampNum((vh - rect.top) / (vh * 0.65), 0, 1);
-            const s = 0.88 + progress * 0.12;
-            const ty = (1 - progress) * 44;
-            el.style.opacity = clampNum(progress * 1.25, 0.12, 1).toFixed(3);
-            el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-          });
-
-          // 3. Smooth scroll card entry across Services, Calculator, Gallery, News (no rotateX clipping on tall images)
-          cardEls.forEach((el) => {
-            if (el.matches(':hover')) return; // Don't fight active pointer 3D tilt
+        // Apply ScrollSmoother speed/lag to ALL sections & cards for consistent site-wide motion
+        if (window.smoother && typeof window.smoother.effects === 'function') {
+          window.smoother.effects('[data-scroll-depth]', { speed: 0.92, lag: 0.14 });
+          document.querySelectorAll('[data-scroll-card]').forEach((el) => {
+            if (el.closest('[data-gallery-page]')) return;
             const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
-            const rect = el.getBoundingClientRect();
-            const stagger = col * 0.05;
-            const raw = (vh * 1.05 - rect.top) / (vh * 0.45) - stagger;
-            const p = clampNum(raw, 0, 1);
-            const ty = (1 - p) * (24 + col * 6);
-            const sc = 0.96 + p * 0.04;
-            el.style.opacity = '1';
-            el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            window.smoother.effects(el, { lag: 0.08 + col * 0.1 });
           });
         }
 
-        function requestScrollUpdate() {
-          if (!rafPending) {
-            rafPending = true;
-            requestAnimationFrame(updateWholePageScroll);
-          }
+        // Smooth ScrollTrigger reveal for manifesto/scale statements
+        document.querySelectorAll('[data-scroll-scale]').forEach((el) => {
+          gsap.fromTo(el,
+            { opacity: 0.15, y: 40, scale: 0.92 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                end: 'top 40%',
+                scrub: true
+              }
+            }
+          );
+        });
+
+        // Accelerated upward glide as each section passes on scroll
+        document.querySelectorAll('#smooth-content section').forEach((sec) => {
+          gsap.fromTo(sec,
+            { y: 0 },
+            {
+              y: -90,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sec,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            }
+          );
+        });
+
+        // Smooth ScrollTrigger entry for visible cards (Services, Calculator, News)
+        document.querySelectorAll('[data-scroll-card]').forEach((el) => {
+          if (el.closest('[data-gallery-page]')) return;
+          const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
+          gsap.fromTo(el,
+            { opacity: 0, y: 36 + col * 10, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.8,
+              delay: col * 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 90%',
+                once: true
+              }
+            }
+          );
+        });
+
+        ScrollTrigger.refresh();
+      });
+
+      window.addEventListener('load', () => {
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      });
+
+      // Services Pagination (2 services per frame + bottom arrows, dots & auto-cycle)
+      const serviceFrames = Array.from(document.querySelectorAll('[data-service-frame]'));
+      if (serviceFrames.length > 1) {
+        const serviceDots = Array.from(document.querySelectorAll('[data-service-dot]'));
+        const servicesPrevBtn = document.getElementById('servicesPrevBtn');
+        const servicesNextBtn = document.getElementById('servicesNextBtn');
+        const servicesViewport = document.getElementById('servicesViewport');
+        let currentServiceFrame = 0;
+        let serviceAutoTimer = null;
+
+        function setServiceFrame(targetIdx) {
+          const total = serviceFrames.length;
+          currentServiceFrame = ((targetIdx % total) + total) % total;
+
+          serviceFrames.forEach((frameEl, idx) => {
+            const isActive = idx === currentServiceFrame;
+            frameEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            frameEl.classList.remove(
+              'opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative',
+              'opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0'
+            );
+            if (isActive) {
+              frameEl.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative');
+            } else {
+              frameEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0');
+            }
+          });
+
+          serviceDots.forEach((dotEl, idx) => {
+            const isActive = idx === currentServiceFrame;
+            dotEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            dotEl.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+              (isActive ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40');
+          });
         }
 
-        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-        window.addEventListener('resize', requestScrollUpdate, { passive: true });
-        window.addEventListener('DOMContentLoaded', () => {
-          if (window.lenis) {
-            window.lenis.on('scroll', requestScrollUpdate);
-          }
-          requestScrollUpdate();
+        function startServiceAutoCycle() {
+          if (serviceAutoTimer) clearInterval(serviceAutoTimer);
+          serviceAutoTimer = setInterval(() => {
+            setServiceFrame(currentServiceFrame + 1);
+          }, 4000);
+        }
+
+        if (servicesPrevBtn) {
+          servicesPrevBtn.addEventListener('click', () => {
+            setServiceFrame(currentServiceFrame - 1);
+            startServiceAutoCycle();
+          });
+        }
+        if (servicesNextBtn) {
+          servicesNextBtn.addEventListener('click', () => {
+            setServiceFrame(currentServiceFrame + 1);
+            startServiceAutoCycle();
+          });
+        }
+        serviceDots.forEach((dotEl) => {
+          dotEl.addEventListener('click', () => {
+            const idx = parseInt(dotEl.getAttribute('data-service-dot') || '0', 10);
+            setServiceFrame(idx);
+            startServiceAutoCycle();
+          });
         });
-        window.addEventListener('load', requestScrollUpdate);
-        updateWholePageScroll();
+
+        startServiceAutoCycle();
+      }
+
+      // News Pagination (3 news per frame + bottom arrows & dots)
+      const newsFrames = Array.from(document.querySelectorAll('[data-news-frame]'));
+      if (newsFrames.length > 1) {
+        const newsDots = Array.from(document.querySelectorAll('[data-news-dot]'));
+        const newsPrevBtn = document.getElementById('newsPrevBtn');
+        const newsNextBtn = document.getElementById('newsNextBtn');
+        let currentNewsFrame = 0;
+
+        function setNewsFrame(targetIdx) {
+          const total = newsFrames.length;
+          currentNewsFrame = ((targetIdx % total) + total) % total;
+
+          newsFrames.forEach((frameEl, idx) => {
+            const isActive = idx === currentNewsFrame;
+            frameEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            frameEl.classList.remove(
+              'opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative',
+              'opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0'
+            );
+            if (isActive) {
+              frameEl.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative');
+            } else {
+              frameEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0');
+            }
+          });
+
+          newsDots.forEach((dotEl, idx) => {
+            const isActive = idx === currentNewsFrame;
+            dotEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            dotEl.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+              (isActive ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40');
+          });
+        }
+
+        if (newsPrevBtn) {
+          newsPrevBtn.addEventListener('click', () => setNewsFrame(currentNewsFrame - 1));
+        }
+        if (newsNextBtn) {
+          newsNextBtn.addEventListener('click', () => setNewsFrame(currentNewsFrame + 1));
+        }
+        newsDots.forEach((dotEl) => {
+          dotEl.addEventListener('click', () => {
+            const idx = parseInt(dotEl.getAttribute('data-news-dot') || '0', 10);
+            setNewsFrame(idx);
+          });
+        });
       }
 
       // Gallery Pagination (8 images per page + bottom arrows, dots & auto-cycle)

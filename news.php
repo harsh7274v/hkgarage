@@ -189,7 +189,7 @@ require_once __DIR__ . '/includes/header.php';
     if (modal) {
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
-      if (window.lenis) window.lenis.stop();
+      if (window.smoother) window.smoother.paused(true);
     }
   }
 
@@ -198,7 +198,7 @@ require_once __DIR__ . '/includes/header.php';
     if (modal) {
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-      if (window.lenis) window.lenis.start();
+      if (window.smoother) window.smoother.paused(false);
     }
   }
 

@@ -26,44 +26,43 @@ if (!isset($servicesList) || empty($servicesList)) {
 }
 ?>
 
-<!-- Modern Booking Modal Styles -->
+<!-- Modern Booking Modal Styles (Synced with Light macOS Sequoia UI) -->
 <style>
   .modal-input-modern {
     width: 100%;
-    height: 44px;
+    height: 46px;
     padding: 0 14px 0 40px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(15,15,16,0.08);
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    border: 1px solid rgba(15, 15, 16, 0.14);
+    background: #FAFAFB;
     font-size: 13.5px;
+    font-weight: 500;
     color: #0F0F10;
     outline: none;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-    font-family: 'Inter', sans-serif;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .modal-input-modern::placeholder {
-    color: rgba(15,15,16,0.35);
+    color: rgba(15, 15, 16, 0.38);
     font-weight: 400;
   }
   .modal-input-modern:focus {
     border-color: #E63946;
-    box-shadow: 0 0 0 3px rgba(230,57,70,0.1), 0 4px 16px rgba(230,57,70,0.06);
-    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.10);
+    background: #FFFFFF;
   }
   .modal-input-modern:hover:not(:focus) {
-    border-color: rgba(15,15,16,0.18);
-    background: rgba(255,255,255,0.85);
+    border-color: rgba(15, 15, 16, 0.28);
+    background: #FFFFFF;
   }
   .modal-select-modern {
     width: 100%;
-    height: 44px;
-    padding: 0 14px 0 40px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(15,15,16,0.08);
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(6px);
+    height: 46px;
+    padding: 0 36px 0 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 15, 16, 0.14);
+    background-color: #FAFAFB;
     font-size: 13.5px;
+    font-weight: 500;
     color: #0F0F10;
     outline: none;
     appearance: none;
@@ -72,50 +71,52 @@ if (!isset($servicesList) || empty($servicesList)) {
     background-repeat: no-repeat;
     background-position: right 14px center;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-    font-family: 'Inter', sans-serif;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .modal-select-modern:focus {
     border-color: #E63946;
-    box-shadow: 0 0 0 3px rgba(230,57,70,0.1), 0 4px 16px rgba(230,57,70,0.06);
-    background-color: rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.10);
+    background-color: #FFFFFF;
   }
   .modal-select-modern:hover:not(:focus) {
-    border-color: rgba(15,15,16,0.18);
-    background-color: rgba(255,255,255,0.85);
+    border-color: rgba(15, 15, 16, 0.28);
+    background-color: #FFFFFF;
   }
   .modal-textarea-modern {
     width: 100%;
     padding: 12px 14px 12px 40px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(15,15,16,0.08);
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    border: 1px solid rgba(15, 15, 16, 0.14);
+    background: #FAFAFB;
     font-size: 13.5px;
+    font-weight: 500;
     color: #0F0F10;
     outline: none;
     resize: none;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-    font-family: 'Inter', sans-serif;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .modal-textarea-modern::placeholder {
-    color: rgba(15,15,16,0.35);
+    color: rgba(15, 15, 16, 0.38);
     font-weight: 400;
   }
   .modal-textarea-modern:focus {
     border-color: #E63946;
-    box-shadow: 0 0 0 3px rgba(230,57,70,0.1), 0 4px 16px rgba(230,57,70,0.06);
-    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.10);
+    background: #FFFFFF;
+  }
+  .modal-textarea-modern:hover:not(:focus) {
+    border-color: rgba(15, 15, 16, 0.28);
+    background: #FFFFFF;
   }
   .modal-field-icon {
     position: absolute;
-    left: 13px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 14px;
-    color: rgba(15,15,16,0.3);
+    font-size: 13px;
+    color: rgba(15, 15, 16, 0.38);
     pointer-events: none;
-    transition: color 0.3s ease;
+    transition: color 0.22s ease;
   }
   .modal-field-group:focus-within .modal-field-icon {
     color: #E63946;
@@ -123,56 +124,19 @@ if (!isset($servicesList) || empty($servicesList)) {
   .modal-field-label {
     display: block;
     font-size: 11px;
-    font-weight: 700;
-    color: rgba(15,15,16,0.55);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-    font-family: 'Outfit', sans-serif;
-  }
-  .modal-submit-btn {
-    width: 100%;
-    height: 48px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #E63946 0%, #c0212e 100%);
-    color: white;
     font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
-    box-shadow: 0 4px 20px rgba(230,57,70,0.3), 0 1px 3px rgba(0,0,0,0.1);
-    font-family: 'Outfit', sans-serif;
-    letter-spacing: 0.02em;
-    position: relative;
-    overflow: hidden;
-  }
-  .modal-submit-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
-    border-radius: inherit;
-  }
-  .modal-submit-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 30px rgba(230,57,70,0.4), 0 2px 6px rgba(0,0,0,0.15);
-  }
-  .modal-submit-btn:active {
-    transform: translateY(0);
+    color: rgba(15, 15, 16, 0.60);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
   }
   @keyframes modalSlideUp {
-    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   .modal-card-animate {
-    animation: modalSlideUp 0.45s cubic-bezier(0.22,1,0.36,1) forwards;
+    animation: modalSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  /* Custom thin scrollbar for modal form */
   .modal-form-scroll::-webkit-scrollbar {
     width: 5px;
   }
@@ -181,46 +145,44 @@ if (!isset($servicesList) || empty($servicesList)) {
     margin: 8px 0;
   }
   .modal-form-scroll::-webkit-scrollbar-thumb {
-    background: rgba(15,15,16,0.12);
+    background: rgba(15, 15, 16, 0.14);
     border-radius: 10px;
   }
   .modal-form-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(15,15,16,0.25);
+    background: rgba(15, 15, 16, 0.28);
   }
   .modal-form-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(15,15,16,0.12) transparent;
+    scrollbar-color: rgba(15, 15, 16, 0.14) transparent;
   }
-  /* Composite input wrapper (input with inline prefix select) */
   .modal-composite-input {
     position: relative;
     width: 100%;
-    height: 44px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(15,15,16,0.08);
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(6px);
+    height: 46px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 15, 16, 0.14);
+    background: #FAFAFB;
     display: flex;
     align-items: center;
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .modal-composite-input:focus-within {
     border-color: #E63946;
-    box-shadow: 0 0 0 3px rgba(230,57,70,0.1), 0 4px 16px rgba(230,57,70,0.06);
-    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.10);
+    background: #FFFFFF;
   }
   .modal-composite-input:hover:not(:focus-within) {
-    border-color: rgba(15,15,16,0.18);
-    background: rgba(255,255,255,0.85);
+    border-color: rgba(15, 15, 16, 0.28);
+    background: #FFFFFF;
   }
   .modal-inline-prefix {
     height: 100%;
     display: flex;
     align-items: center;
-    padding: 0 2px 0 12px;
-    border-right: 1px solid rgba(15,15,16,0.08);
-    background: rgba(15,15,16,0.025);
+    padding: 0 4px 0 12px;
+    border-right: 1px solid rgba(15, 15, 16, 0.10);
+    background: rgba(15, 15, 16, 0.025);
     flex-shrink: 0;
     cursor: pointer;
   }
@@ -231,10 +193,9 @@ if (!isset($servicesList) || empty($servicesList)) {
     background: transparent;
     outline: none;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: #0F0F10;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
     padding-right: 14px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%230F0F10' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -242,53 +203,52 @@ if (!isset($servicesList) || empty($servicesList)) {
   }
   .modal-composite-input input {
     flex: 1;
+    min-width: 0;
     height: 100%;
     border: none;
     background: transparent;
     outline: none;
     font-size: 13.5px;
+    font-weight: 500;
     color: #0F0F10;
     padding: 0 14px;
-    font-family: 'Inter', sans-serif;
   }
   .modal-composite-input input::placeholder {
-    color: rgba(15,15,16,0.35);
+    color: rgba(15, 15, 16, 0.38);
     font-weight: 400;
   }
 </style>
 
 <!-- Global Interactive Booking Modal -->
-<div id="bookingModal" class="fixed inset-0 z-[100] bg-[#070708]/80 backdrop-blur-lg flex items-center justify-center p-4 hidden animate-fade-in" onclick="closeBookingModal()" onwheel="event.stopPropagation()">
-  <div class="modal-card-animate max-w-lg w-full rounded-[28px] overflow-hidden relative max-h-[88vh] flex flex-col" style="background: #F0ECE5; box-shadow: 0 25px 80px rgba(0,0,0,0.35), 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.5);" onclick="event.stopPropagation()">
+<div id="bookingModal" class="fixed inset-0 z-[100] bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 hidden animate-fade-in" onclick="closeBookingModal()" onwheel="event.stopPropagation()">
+  <div class="modal-card-animate max-w-xl w-full rounded-[28px] bg-white border border-ink/10 shadow-[0_28px_80px_rgba(15,15,16,0.18)] overflow-hidden relative max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
     
     <!-- Close Button -->
-    <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center z-30 transition-all duration-300 hover:rotate-90" style="background: rgba(15,15,16,0.06); color: rgba(15,15,16,0.5);" onmouseover="this.style.background='rgba(230,57,70,0.1)'; this.style.color='#E63946';" onmouseout="this.style.background='rgba(15,15,16,0.06)'; this.style.color='rgba(15,15,16,0.5)';">
+    <button type="button" onclick="closeBookingModal()" aria-label="Chiudi finestra" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-ink/5 hover:bg-brand/10 text-ink/50 hover:text-brand flex items-center justify-center z-30 transition-all duration-300 hover:rotate-90 cursor-pointer">
       <i class="fa-solid fa-xmark text-sm"></i>
     </button>
 
     <!-- Modal Header -->
-    <div class="p-6 pb-4 flex-shrink-0" style="border-bottom: 1px solid rgba(15,15,16,0.06);">
-      <div class="flex items-center gap-2.5 mb-2">
-        <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #E63946, #c0212e); box-shadow: 0 3px 12px rgba(230,57,70,0.25);">
-          <i class="fa-solid fa-calendar-check text-white text-xs"></i>
-        </div>
-        <span class="text-[11px] font-black tracking-[0.2em] uppercase font-display" style="color: #E63946;">PRENOTA UN INTERVENTO</span>
+    <div class="px-6 sm:px-7 pt-6 pb-5 border-b border-ink/10 bg-white flex-shrink-0">
+      <div class="inline-flex items-center gap-2 mb-2">
+        <span class="w-6 h-1 bg-brand rounded-full"></span>
+        <span class="text-[11px] font-extrabold text-brand tracking-[0.2em] uppercase font-display">PRENOTA UN INTERVENTO</span>
       </div>
-      <h3 class="font-display font-black text-[22px] leading-tight" style="color: #0F0F10;">
+      <h3 class="font-display font-black text-2xl sm:text-[26px] text-ink leading-tight tracking-tight">
         Fissa il tuo appuntamento
       </h3>
-      <p class="text-xs mt-1 font-medium" style="color: rgba(15,15,16,0.45);">
+      <p class="text-xs sm:text-[13px] mt-1 font-medium text-ink/60">
         Ti inviamo la conferma via email e ti contattiamo per ogni dettaglio.
       </p>
     </div>
 
     <!-- Booking Form (Scrollable Container) -->
-    <form id="modalBookingForm" action="api/book-appointment.php" method="POST" class="p-6 pt-4 space-y-3.5 flex-1 overflow-y-auto modal-form-scroll" style="background: #F0ECE5;">
+    <form id="modalBookingForm" action="api/book-appointment.php" method="POST" class="p-6 sm:p-7 pt-5 space-y-4 flex-1 overflow-y-auto modal-form-scroll bg-white">
 
-      <!-- Name & Phone Row (side by side, inline prefix selects) -->
-      <div class="grid grid-cols-2 gap-3">
+      <!-- Name & Phone Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="modal-field-group">
-          <label class="modal-field-label">Nome e cognome *</label>
+          <label class="modal-field-label font-display">Nome e cognome *</label>
           <div class="modal-composite-input">
             <div class="modal-inline-prefix">
               <select name="customer_title">
@@ -301,7 +261,7 @@ if (!isset($servicesList) || empty($servicesList)) {
           </div>
         </div>
         <div class="modal-field-group">
-          <label class="modal-field-label">Telefono *</label>
+          <label class="modal-field-label font-display">Telefono *</label>
           <div class="modal-composite-input">
             <div class="modal-inline-prefix">
               <select name="phone_country_code">
@@ -341,7 +301,7 @@ if (!isset($servicesList) || empty($servicesList)) {
 
       <!-- Email -->
       <div class="modal-field-group">
-        <label class="modal-field-label">Email *</label>
+        <label class="modal-field-label font-display">Email *</label>
         <div class="relative">
           <i class="fa-solid fa-envelope modal-field-icon"></i>
           <input type="email" name="email" required placeholder="mario@email.it" class="modal-input-modern" />
@@ -350,7 +310,7 @@ if (!isset($servicesList) || empty($servicesList)) {
 
       <!-- Service Select -->
       <div class="modal-field-group">
-        <label class="modal-field-label">Servizio richiesto *</label>
+        <label class="modal-field-label font-display">Servizio richiesto *</label>
         <div class="relative">
           <i class="fa-solid fa-wrench modal-field-icon"></i>
           <select id="modalServiceSelect" name="service_id" required class="modal-select-modern">
@@ -365,49 +325,49 @@ if (!isset($servicesList) || empty($servicesList)) {
 
       <!-- Conditional Custom Service Field for 'Altro' -->
       <div id="modalOtherServiceGroup" class="hidden">
-        <label class="modal-field-label" style="color: #E63946;"><i class="fa-solid fa-pen-to-square mr-1"></i> Specificare il servizio richiesto *</label>
+        <label class="modal-field-label font-display text-brand"><i class="fa-solid fa-pen-to-square mr-1"></i> Specificare il servizio richiesto *</label>
         <div class="relative">
-          <i class="fa-solid fa-pen-fancy modal-field-icon" style="color: #E63946;"></i>
-          <input type="text" id="modalCustomService" name="custom_service" placeholder="Es. Sostituzione tergicristalli, diagnosi rumore..." class="modal-input-modern" style="border-color: rgba(230,57,70,0.25); background: rgba(230,57,70,0.04);" />
+          <i class="fa-solid fa-pen-fancy modal-field-icon text-brand"></i>
+          <input type="text" id="modalCustomService" name="custom_service" placeholder="Es. Sostituzione tergicristalli, diagnosi rumore..." class="modal-input-modern border-brand/30 bg-brand/[0.03]" />
         </div>
       </div>
 
       <!-- Vehicle Details Row -->
-      <div class="grid grid-cols-3 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="modal-field-group">
-          <label class="modal-field-label">Marca *</label>
+          <label class="modal-field-label font-display">Marca *</label>
           <div class="relative">
             <i class="fa-solid fa-car modal-field-icon"></i>
             <input type="text" name="vehicle_brand" required placeholder="Audi" class="modal-input-modern" />
           </div>
         </div>
         <div class="modal-field-group">
-          <label class="modal-field-label">Modello *</label>
+          <label class="modal-field-label font-display">Modello *</label>
           <div class="relative">
             <i class="fa-solid fa-gauge-high modal-field-icon"></i>
             <input type="text" name="vehicle_model" required placeholder="A4" class="modal-input-modern" />
           </div>
         </div>
         <div class="modal-field-group">
-          <label class="modal-field-label">Targa *</label>
+          <label class="modal-field-label font-display">Targa *</label>
           <div class="relative">
             <i class="fa-solid fa-id-card modal-field-icon"></i>
-            <input type="text" name="vehicle_registration" required placeholder="AA123BB" class="modal-input-modern" style="text-transform: uppercase;" />
+            <input type="text" name="vehicle_registration" required placeholder="AA123BB" class="modal-input-modern uppercase" />
           </div>
         </div>
       </div>
 
       <!-- Date & Time Row -->
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="modal-field-group">
-          <label class="modal-field-label">Data *</label>
+          <label class="modal-field-label font-display">Data *</label>
           <div class="relative">
             <i class="fa-solid fa-calendar modal-field-icon"></i>
             <input type="text" id="modalBookingDate" name="booking_date" required placeholder="Seleziona data" class="modal-input-modern" />
           </div>
         </div>
         <div class="modal-field-group">
-          <label class="modal-field-label">Orario *</label>
+          <label class="modal-field-label font-display">Orario *</label>
           <div class="relative">
             <i class="fa-solid fa-clock modal-field-icon"></i>
             <select id="modalBookingTime" name="booking_time" required class="modal-select-modern">
@@ -419,7 +379,7 @@ if (!isset($servicesList) || empty($servicesList)) {
 
       <!-- Notes -->
       <div class="modal-field-group">
-        <label class="modal-field-label">Note aggiuntive</label>
+        <label class="modal-field-label font-display">Note aggiuntive</label>
         <div class="relative">
           <i class="fa-solid fa-comment-dots modal-field-icon" style="top: 16px; transform: none;"></i>
           <textarea name="notes" placeholder="Descrivi brevemente il problema..." rows="2" class="modal-textarea-modern"></textarea>
@@ -427,14 +387,14 @@ if (!isset($servicesList) || empty($servicesList)) {
       </div>
 
       <!-- Submit Button -->
-      <button type="submit" id="modalSubmitBtn" class="modal-submit-btn mt-1">
+      <button type="submit" id="modalSubmitBtn" class="w-full h-12 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm shadow-lg shadow-brand/25 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer mt-2">
         <i class="fa-solid fa-paper-plane text-xs"></i>
         <span>Invia prenotazione</span>
       </button>
 
       <!-- Footer Text -->
-      <p class="text-[11px] text-center font-medium pt-0.5" style="color: rgba(15,15,16,0.35);">
-        <i class="fa-solid fa-shield-halved mr-1" style="color: rgba(15,15,16,0.2);"></i>
+      <p class="text-[11px] text-center font-medium text-ink/45 pt-0.5">
+        <i class="fa-solid fa-shield-halved mr-1 text-brand"></i>
         Riceverai un'email di conferma con tutti i dettagli dell'appuntamento.
       </p>
     </form>

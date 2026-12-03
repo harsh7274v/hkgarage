@@ -50,19 +50,18 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <!-- Lenis Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger + ScrollSmoother -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
 
   <!-- Custom Design System Styles -->
   <style>
     html {
       background-color: #070708;
       overscroll-behavior-y: none;
-      scroll-padding-top: 100px;
-    }
-    /* Lenis handles smooth scrolling via JS — disable CSS version to avoid conflict */
-    html.lenis-smooth {
       scroll-behavior: auto;
+      scroll-padding-top: 100px;
     }
 
     /* === Scroll Progress Indicator === */
@@ -319,7 +318,7 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
     }
   </style>
 </head>
-<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> min-h-screen flex flex-col justify-between antialiased">
+<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> antialiased">
 
   <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
@@ -395,3 +394,6 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       </div>
     </div>
   </header>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content" class="min-h-screen flex flex-col justify-between overflow-x-hidden">
