@@ -17,19 +17,19 @@ try {
 if (empty($latestNews)) {
     $latestNews = [
         [
-            'id' => 3,
+            'id' => 4,
             'title' => 'Auto Elettriche e Ibride',
             'description' => 'Come cambia la manutenzione periodica per i veicoli di nuova generazione. La nostra officina è aggiornata per le nuove tecnologie.',
             'published_date' => '2026-07-28'
         ],
         [
-            'id' => 2,
+            'id' => 3,
             'title' => 'Aria Condizionata: Quando ricaricare?',
             'description' => 'L\'estate è alle porte. L\'importanza di igienizzare l\'impianto e ricaricare il gas prima che inizino i veri caldi stagionali.',
             'published_date' => '2026-07-20'
         ],
         [
-            'id' => 1,
+            'id' => 2,
             'title' => 'Novità Revisioni Auto 2026',
             'description' => 'Scopri cosa cambia con le nuove normative sui controlli delle emissioni. Mettiti in regola prima della scadenza per evitare sanzioni.',
             'published_date' => '2026-07-15'
@@ -277,7 +277,7 @@ require_once __DIR__ . '/includes/header.php';
   <!-- =========================================================
        1. HERO SECTION (1st Slide Only — Store Exterior & Signage)
        ========================================================= -->
-  <section id="home" aria-label="HK Garage Store & Workshop" class="relative min-h-[88vh] lg:min-h-screen flex items-center overflow-hidden bg-white">
+  <section id="home" aria-label="HK Garage Store & Workshop" class="relative min-h-[82vh] lg:min-h-screen flex items-center overflow-hidden bg-white">
     <img
       src="assets/store/store-exterior-wide.webp"
       alt="Sede esterna HK Garage a Villa Landri con insegna ufficiale"
@@ -287,7 +287,7 @@ require_once __DIR__ . '/includes/header.php';
     />
     <div class="hk-stage-vignette"></div>
 
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 lg:px-8 pt-28 pb-16 flex items-center">
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-16 flex items-center">
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
 
         <!-- Left Copy -->
@@ -449,9 +449,6 @@ require_once __DIR__ . '/includes/header.php';
         LAVORIAMO SU TUTTE LE PRINCIPALI MARCHE
       </div>
 
-      <div class="absolute left-0 top-20 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-      <div class="absolute right-0 top-20 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
-
       <div class="w-full space-y-10">
         <!-- Subsection 1: Premium & Luxury Cars -->
         <div>
@@ -564,7 +561,7 @@ require_once __DIR__ . '/includes/header.php';
         <button
           type="button"
           onclick="openBookingModal()"
-          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-ink text-ink hover:text-white border border-ink/15 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group cursor-pointer self-start md:self-auto"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group cursor-pointer self-start md:self-auto"
         >
           <span>Richiedi preventivo</span>
           <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
@@ -642,14 +639,14 @@ require_once __DIR__ . '/includes/header.php';
           <div
             data-service-frame="<?php echo $frameIdx; ?>"
             aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
-            class="w-full transition-all duration-700 ease-out <?php echo $frameClasses; ?>"
+            class="w-full transition-all duration-1000 ease-out <?php echo $frameClasses; ?>"
           >
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 items-stretch">
 
               <?php foreach ($frameItems as $s): ?>
                 <div
                   onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')"
-                  class="group bg-white rounded-[24px] p-3.5 border border-ink/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer"
+                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-[24px] p-3.5 border border-ink/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer"
                 >
                   <!-- Compact Service Photo -->
                   <div class="relative w-full h-44 rounded-[18px] overflow-hidden bg-neutral-100 mb-4">
@@ -696,7 +693,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="servicesPrevBtn"
             aria-label="Servizi precedenti"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-left text-sm"></i>
           </button>
@@ -717,7 +714,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="servicesNextBtn"
             aria-label="Servizi successivi"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-right text-sm"></i>
           </button>
@@ -1068,7 +1065,7 @@ require_once __DIR__ . '/includes/header.php';
       ];
       ?>
 
-      <div id="galleryViewport" class="relative w-full h-[520px] sm:h-[580px] lg:h-[640px] overflow-hidden" data-lag="0.14">
+      <div id="galleryViewport" class="relative w-full h-[460px] sm:h-[560px] lg:h-[640px] overflow-hidden" data-lag="0.14">
         <?php foreach ($galleryPages as $pageIdx => $pageFiles):
           $pageCount = count($pageFiles);
           if ($pageCount === 8) {
@@ -1120,7 +1117,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="galleryPrevBtn"
             aria-label="Foto precedenti"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-left text-sm"></i>
           </button>
@@ -1141,7 +1138,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="galleryNextBtn"
             aria-label="Foto successive"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-right text-sm"></i>
           </button>
@@ -1153,14 +1150,14 @@ require_once __DIR__ . '/includes/header.php';
 
   <!-- =========================================================
        6. TESTIMONIALS SECTION
-       ========================================================= -->
+       ========================================================= -->å
   <section id="recensioni" class="py-24 lg:py-32 bg-white">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
       <div class="grid lg:grid-cols-12 gap-8 mb-10 items-end" data-scroll-depth="-18">
         <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2 mb-4">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
+            <span class="w-8 h-1 bg-brand ~rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">RECENSIONI VERIFICATE</span>
           </div>
           <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
@@ -1181,8 +1178,13 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </div>
 
-      <!-- Testimonials JS Ticker -->
-      <div id="reviewsWrapper" class="overflow-hidden w-full py-4" style="cursor:default" data-lag="0.16">
+      <!-- Testimonials JS Ticker (Smooth Left & Right Edge Fade) -->
+      <div
+        id="reviewsWrapper"
+        class="overflow-hidden w-full py-4"
+        style="cursor:default; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);"
+        data-lag="0.16"
+      >
         <div id="reviewsCarousel" class="flex items-stretch gap-6" style="width:max-content;will-change:transform;">
           <?php
           $testimonials = [
@@ -1310,10 +1312,10 @@ require_once __DIR__ . '/includes/header.php';
           $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
           foreach ($loopTestimonials as $tIdx => $t):
           ?>
-            <div class="w-[340px] sm:w-[390px] flex-shrink-0 p-7 rounded-[28px] bg-white border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
+            <div class="w-[300px] sm:w-[390px] flex-shrink-0 p-6 sm:p-7 rounded-[28px] bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-5">
-                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-50 border border-ink/10">
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-ink/10">
                     <i class="fa-brands fa-google text-brand text-xs"></i>
                     <div class="flex gap-0.5 text-amber-400 text-[11px]">
                       <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
@@ -1349,10 +1351,10 @@ require_once __DIR__ . '/includes/header.php';
       <!-- Carousel Controls & Google Review CTA -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mt-10">
         <div class="flex items-center gap-3">
-          <button id="prevReviewBtn" class="w-12 h-12 rounded-full bg-white border border-ink/15 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-md active:scale-95 cursor-pointer" aria-label="Recensione precedente">
+          <button id="prevReviewBtn" class="w-12 h-12 rounded-full bg-[#FAF9F7] border border-ink/10 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer" aria-label="Recensione precedente">
             <i class="fa-solid fa-chevron-left text-sm"></i>
           </button>
-          <button id="nextReviewBtn" class="w-12 h-12 rounded-full bg-white border border-ink/15 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-md active:scale-95 cursor-pointer" aria-label="Recensione successiva">
+          <button id="nextReviewBtn" class="w-12 h-12 rounded-full bg-[#FAF9F7] border border-ink/10 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer" aria-label="Recensione successiva">
             <i class="fa-solid fa-chevron-right text-sm"></i>
           </button>
         </div>
@@ -1387,7 +1389,7 @@ require_once __DIR__ . '/includes/header.php';
             Notizie dall'officina
           </h2>
         </div>
-        <a href="news" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-ink text-ink hover:text-white border border-ink/15 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
+        <a href="news.php" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
           <span>Vedi tutte le notizie</span>
           <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
         </a>
@@ -1395,9 +1397,9 @@ require_once __DIR__ . '/includes/header.php';
 
       <?php
       $categories = [
-        ['tag' => 'Tecnologia', 'icon' => 'fa-bolt-lightning', 'pill' => 'bg-amber-50 text-amber-600 border-amber-100', 'fallback_img' => 'assets/services/service-03.webp'],
-        ['tag' => 'Manutenzione', 'icon' => 'fa-snowflake', 'pill' => 'bg-sky-50 text-sky-600 border-sky-100', 'fallback_img' => 'assets/services/service-02.webp'],
-        ['tag' => 'Normative', 'icon' => 'fa-shield-halved', 'pill' => 'bg-emerald-50 text-emerald-600 border-emerald-100', 'fallback_img' => 'assets/services/service-04.webp']
+        ['tag' => 'Tecnologia', 'dot' => 'bg-amber-500', 'fallback_img' => 'assets/services/service-03.webp'],
+        ['tag' => 'Manutenzione', 'dot' => 'bg-sky-500', 'fallback_img' => 'assets/services/service-02.webp'],
+        ['tag' => 'Normative', 'dot' => 'bg-emerald-500', 'fallback_img' => 'assets/services/service-04.webp']
       ];
       $newsFrames = !empty($latestNews) ? array_chunk($latestNews, 3) : [];
       $totalNewsFrames = count($newsFrames);
@@ -1409,125 +1411,53 @@ require_once __DIR__ . '/includes/header.php';
           $frameClasses = $isActiveFrame
             ? 'opacity-100 translate-y-0 pointer-events-auto z-10 relative'
             : 'opacity-0 translate-y-3 pointer-events-none z-0 absolute inset-0';
-          $featuredItem = $frameItems[0] ?? null;
-          $secondaryItems = array_slice($frameItems, 1, 2);
         ?>
           <div
             data-news-frame="<?php echo $frameIdx; ?>"
             aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
             class="w-full transition-all duration-700 ease-out <?php echo $frameClasses; ?>"
           >
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-
-              <?php if ($featuredItem):
-                $cat0 = $categories[($frameIdx * 3) % count($categories)];
-                $img0 = !empty($featuredItem['image']) ? $featuredItem['image'] : $cat0['fallback_img'];
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <?php foreach ($frameItems as $cIdx => $item):
+                $globalIdx = ($frameIdx * 3) + $cIdx;
+                $cat = $categories[$globalIdx % count($categories)];
+                $img = !empty($item['image']) ? $item['image'] : $cat['fallback_img'];
               ?>
-                <!-- Featured News Article -->
-                <div
-                  class="<?php echo empty($secondaryItems) ? 'lg:col-span-12' : 'lg:col-span-6'; ?> hk-tilt-card group bg-white rounded-[28px] p-4 sm:p-5 border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col justify-between cursor-pointer transition-all duration-300"
-                  onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($featuredItem), ENT_QUOTES, 'UTF-8'); ?>)"
+                <a
+                  href="news.php?id=<?php echo (int)$item['id']; ?>"
+                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl overflow-hidden border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
                 >
-                  <div>
-                    <div class="relative h-60 sm:h-72 rounded-[20px] overflow-hidden bg-neutral-100 mb-6">
-                      <img
-                        src="<?php echo htmlspecialchars($img0); ?>"
-                        alt="<?php echo htmlspecialchars($featuredItem['title']); ?>"
-                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        decoding="async"
-                      />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 pointer-events-none"></div>
-                      <div class="absolute top-4 left-4 flex items-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-ink text-xs font-bold font-display shadow-sm">
-                          <i class="fa-regular fa-calendar text-brand text-[11px]"></i>
-                          <?php echo date('d/m/Y', strtotime($featuredItem['published_date'])); ?>
-                        </span>
-                      </div>
-                      <div class="absolute bottom-4 left-4">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-black uppercase tracking-wider font-display shadow-sm <?php echo $cat0['pill']; ?>">
-                          <i class="fa-solid <?php echo $cat0['icon']; ?> text-[10px]"></i>
-                          <span><?php echo $cat0['tag']; ?></span>
-                        </span>
-                      </div>
-                    </div>
+                  <div class="relative h-48 w-full overflow-hidden bg-neutral-100">
+                    <img
+                      src="<?php echo htmlspecialchars($img); ?>"
+                      alt="<?php echo htmlspecialchars($item['title']); ?>"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                    />
+                  </div>
 
-                    <div class="px-2">
-                      <h3 class="font-display font-black text-2xl sm:text-[28px] text-ink mb-3 leading-tight tracking-tight group-hover:text-brand transition-colors">
-                        <?php echo htmlspecialchars($featuredItem['title']); ?>
+                  <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-ink/10 text-[11px] font-semibold text-ink/80 mb-3">
+                        <span class="w-2 h-2 rounded-full <?php echo $cat['dot']; ?>"></span>
+                        <span><?php echo htmlspecialchars($cat['tag']); ?></span>
+                      </div>
+
+                      <h3 class="font-display font-bold text-[17px] text-ink mb-2 leading-snug tracking-tight group-hover:text-brand transition-colors">
+                        <?php echo htmlspecialchars($item['title']); ?>
                       </h3>
-                      <p class="text-ink/70 text-sm sm:text-[15px] leading-relaxed mb-6 font-normal">
-                        <?php echo htmlspecialchars($featuredItem['description']); ?>
+
+                      <p class="text-ink/60 text-[13px] leading-relaxed mb-4 font-normal line-clamp-3">
+                        <?php echo htmlspecialchars($item['description']); ?>
                       </p>
                     </div>
-                  </div>
 
-                  <div class="flex items-center justify-between w-full pt-4 px-2 mt-auto border-t border-ink/10">
-                    <span class="font-bold text-sm text-ink group-hover:text-brand transition-colors">
-                      Leggi l'articolo
-                    </span>
-                    <span class="w-9 h-9 rounded-full bg-ink/5 group-hover:bg-brand text-ink group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:translate-x-1">
-                      <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </span>
-                  </div>
-                </div>
-              <?php endif; ?>
-
-              <?php if (!empty($secondaryItems)): ?>
-                <!-- Secondary News Stack -->
-                <div class="lg:col-span-6 flex flex-col gap-6 lg:gap-7 justify-between">
-                  <?php foreach ($secondaryItems as $sIdx => $item):
-                    $cat = $categories[(($frameIdx * 3) + $sIdx + 1) % count($categories)];
-                    $img = !empty($item['image']) ? $item['image'] : $cat['fallback_img'];
-                  ?>
-                    <div
-                      class="hk-tilt-card group bg-white rounded-[28px] p-4 sm:p-5 border border-ink/10 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)] flex flex-col sm:flex-row items-stretch gap-5 flex-1 cursor-pointer transition-all duration-300"
-                      onclick="openNewsModal(<?php echo htmlspecialchars(json_encode($item), ENT_QUOTES, 'UTF-8'); ?>)"
-                    >
-                      <div class="relative w-full sm:w-44 h-48 sm:h-auto flex-shrink-0 rounded-[20px] overflow-hidden bg-neutral-100">
-                        <img
-                          src="<?php echo htmlspecialchars($img); ?>"
-                          alt="<?php echo htmlspecialchars($item['title']); ?>"
-                          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          decoding="async"
-                        />
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none"></div>
-                      </div>
-
-                      <div class="flex flex-col justify-between flex-1 py-1 pr-1">
-                        <div>
-                          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="inline-flex items-center gap-1.5 text-ink/60 text-xs font-bold font-display">
-                              <i class="fa-regular fa-calendar text-brand text-[11px]"></i>
-                              <?php echo date('d/m/Y', strtotime($item['published_date'])); ?>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider font-display <?php echo $cat['pill']; ?>">
-                              <i class="fa-solid <?php echo $cat['icon']; ?> text-[9px]"></i>
-                              <span><?php echo $cat['tag']; ?></span>
-                            </span>
-                          </div>
-
-                          <h3 class="font-display font-black text-xl text-ink mb-2 leading-snug tracking-tight group-hover:text-brand transition-colors">
-                            <?php echo htmlspecialchars($item['title']); ?>
-                          </h3>
-                          <p class="text-ink/70 text-[13.5px] leading-relaxed mb-4 font-normal">
-                            <?php echo htmlspecialchars($item['description']); ?>
-                          </p>
-                        </div>
-
-                        <div class="flex items-center justify-between w-full pt-3 mt-auto border-t border-ink/10">
-                          <span class="font-bold text-xs sm:text-[13px] text-ink group-hover:text-brand transition-colors">
-                            Leggi l'articolo
-                          </span>
-                          <span class="w-8 h-8 rounded-full bg-ink/5 group-hover:bg-brand text-ink group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:translate-x-1">
-                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                          </span>
-                        </div>
-                      </div>
+                    <div class="text-[11px] font-medium text-ink/45 pt-1">
+                      <?php echo date('d/m/Y', strtotime($item['published_date'])); ?> · HK Garage
                     </div>
-                  <?php endforeach; ?>
-                </div>
-              <?php endif; ?>
-
+                  </div>
+                </a>
+              <?php endforeach; ?>
             </div>
           </div>
         <?php endforeach; ?>
@@ -1539,7 +1469,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="newsPrevBtn"
             aria-label="Notizie precedenti"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-left text-sm"></i>
           </button>
@@ -1560,7 +1490,7 @@ require_once __DIR__ . '/includes/header.php';
             type="button"
             id="newsNextBtn"
             aria-label="Notizie successive"
-            class="w-11 h-11 rounded-full border border-ink/15 bg-white hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <i class="fa-solid fa-arrow-right text-sm"></i>
           </button>
@@ -1584,82 +1514,8 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <!-- News Article Reader Modal -->
-  <div id="newsModal" class="fixed inset-0 z-[110] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 lg:p-6 hidden animate-fade-in" onclick="closeNewsModal()">
-    <div class="bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border border-ink/10 relative max-h-[90vh] flex flex-col overscroll-contain" onclick="event.stopPropagation()">
-      <button type="button" onclick="closeNewsModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center z-30 transition-colors shadow-lg cursor-pointer">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-
-      <div class="overflow-y-auto custom-scrollbar">
-        <div id="newsModalImgContainer" class="w-full h-64 sm:h-72 overflow-hidden relative bg-slate-100 hidden">
-          <img id="newsModalImg" src="" alt="" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-          <div class="absolute bottom-4 left-6 right-6">
-            <span id="newsModalBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-xs font-bold font-display shadow-md">
-              <i class="fa-regular fa-calendar"></i>
-              <span id="newsModalDateBanner"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="p-6 sm:p-8">
-          <div id="newsModalDateOnly" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/5 text-ink/70 text-xs font-bold font-display mb-3">
-            <i class="fa-regular fa-calendar text-brand text-xs"></i>
-            <span id="newsModalDate"></span>
-          </div>
-
-          <h2 id="newsModalTitle" class="font-display font-black text-2xl sm:text-3xl text-ink leading-snug tracking-tight mb-6"></h2>
-          <div id="newsModalContent" class="text-ink/80 text-base leading-relaxed space-y-4 font-normal whitespace-pre-line border-t border-ink/10 pt-6"></div>
-
-          <div class="mt-8 pt-6 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button onclick="closeNewsModal(); openBookingModal();" class="w-full sm:w-auto h-12 px-7 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-calendar-check text-xs"></i>
-              <span>Prenota per questa assistenza</span>
-            </button>
-            <button onclick="closeNewsModal()" class="w-full sm:w-auto h-12 px-6 rounded-full border border-ink/15 hover:bg-ink/5 text-ink font-bold text-sm transition-colors cursor-pointer">
-              Chiudi articolo
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- 3D Scroll-Stage & Interactive Tilt Engine -->
   <script>
-    function openNewsModal(item) {
-      if (!item) return;
-      document.getElementById('newsModalTitle').textContent = item.title || '';
-      const formattedDate = item.published_date ? new Date(item.published_date).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
-      document.getElementById('newsModalDate').textContent = formattedDate;
-      document.getElementById('newsModalDateBanner').textContent = formattedDate;
-      document.getElementById('newsModalContent').textContent = item.description || '';
-
-      const imgContainer = document.getElementById('newsModalImgContainer');
-      const imgElem = document.getElementById('newsModalImg');
-      const dateOnlyBadge = document.getElementById('newsModalDateOnly');
-
-      if (item.image && item.image.trim() !== '') {
-        imgElem.src = item.image;
-        imgContainer.classList.remove('hidden');
-        dateOnlyBadge.classList.add('hidden');
-      } else {
-        imgContainer.classList.add('hidden');
-        dateOnlyBadge.classList.remove('hidden');
-      }
-
-      const modal = document.getElementById('newsModal');
-      modal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeNewsModal() {
-      const modal = document.getElementById('newsModal');
-      modal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
     (function() {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const track = document.getElementById('hk-scroll-track');
@@ -1793,7 +1649,7 @@ require_once __DIR__ . '/includes/header.php';
         function startHeroAutoCycle() {
           if (prefersReducedMotion) return;
           if (heroAutoTimer) clearInterval(heroAutoTimer);
-          heroAutoTimer = setInterval(goToNextHeroSlide, 5000);
+          heroAutoTimer = setInterval(goToNextHeroSlide, 2000);
         }
 
         if (heroRightNextBtn) {
@@ -1808,74 +1664,78 @@ require_once __DIR__ . '/includes/header.php';
         startHeroAutoCycle();
       }
 
-      // GSAP ScrollSmoother + ScrollTrigger section effects
+      // GSAP ScrollSmoother + ScrollTrigger section effects (Desktop parallax + lag-free mobile reveals)
       window.addEventListener('DOMContentLoaded', () => {
         if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
         gsap.registerPlugin(ScrollTrigger);
 
-        // Apply ScrollSmoother speed/lag to ALL sections & cards for consistent site-wide motion
-        if (window.smoother && typeof window.smoother.effects === 'function') {
-          window.smoother.effects('[data-scroll-depth]', { speed: 0.92, lag: 0.14 });
-          document.querySelectorAll('[data-scroll-card]').forEach((el) => {
-            if (el.closest('[data-gallery-page]')) return;
-            const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
-            window.smoother.effects(el, { lag: 0.08 + col * 0.1 });
+        const isDesktopFine = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+
+        if (isDesktopFine && !prefersReducedMotion) {
+          // Apply ScrollSmoother speed/lag to ALL sections & cards on desktop
+          if (window.smoother && typeof window.smoother.effects === 'function') {
+            window.smoother.effects('[data-scroll-depth]', { speed: 0.92, lag: 0.14 });
+            document.querySelectorAll('[data-scroll-card]').forEach((el) => {
+              if (el.closest('[data-gallery-page]')) return;
+              const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
+              window.smoother.effects(el, { lag: 0.08 + col * 0.1 });
+            });
+          }
+
+          // Smooth ScrollTrigger reveal for manifesto/scale statements
+          document.querySelectorAll('[data-scroll-scale]').forEach((el) => {
+            gsap.fromTo(el,
+              { opacity: 0.15, y: 40, scale: 0.92 },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 88%',
+                  end: 'top 40%',
+                  scrub: true
+                }
+              }
+            );
+          });
+
+          // Accelerated upward glide as each section passes on scroll (desktop only to avoid mobile scroll jank)
+          document.querySelectorAll('#smooth-content section').forEach((sec) => {
+            gsap.fromTo(sec,
+              { y: 0 },
+              {
+                y: -90,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: sec,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: true
+                }
+              }
+            );
           });
         }
 
-        // Smooth ScrollTrigger reveal for manifesto/scale statements
-        document.querySelectorAll('[data-scroll-scale]').forEach((el) => {
-          gsap.fromTo(el,
-            { opacity: 0.15, y: 40, scale: 0.92 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 88%',
-                end: 'top 40%',
-                scrub: true
-              }
-            }
-          );
-        });
-
-        // Accelerated upward glide as each section passes on scroll
-        document.querySelectorAll('#smooth-content section').forEach((sec) => {
-          gsap.fromTo(sec,
-            { y: 0 },
-            {
-              y: -90,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sec,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true
-              }
-            }
-          );
-        });
-
-        // Smooth ScrollTrigger entry for visible cards (Services, Calculator, News)
+        // Lightweight one-shot ScrollTrigger entry for visible cards (smooth on both mobile & desktop)
         document.querySelectorAll('[data-scroll-card]').forEach((el) => {
           if (el.closest('[data-gallery-page]')) return;
           const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
           gsap.fromTo(el,
-            { opacity: 0, y: 36 + col * 10, scale: 0.96 },
+            { opacity: 0, y: isDesktopFine ? (36 + col * 10) : 18, scale: isDesktopFine ? 0.96 : 1 },
             {
               opacity: 1,
               y: 0,
               scale: 1,
-              duration: 0.8,
-              delay: col * 0.08,
+              duration: isDesktopFine ? 0.8 : 0.45,
+              delay: isDesktopFine ? (col * 0.08) : 0,
               ease: 'power3.out',
-              clearProps: 'transform',
+              clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 90%',
+                start: 'top 92%',
                 once: true
               }
             }
@@ -1931,7 +1791,7 @@ require_once __DIR__ . '/includes/header.php';
           if (serviceAutoTimer) clearInterval(serviceAutoTimer);
           serviceAutoTimer = setInterval(() => {
             setServiceFrame(currentServiceFrame + 1);
-          }, 4000);
+          }, 7500);
         }
 
         if (servicesPrevBtn) {
@@ -2050,7 +1910,7 @@ require_once __DIR__ . '/includes/header.php';
           if (galleryAutoTimer) clearInterval(galleryAutoTimer);
           galleryAutoTimer = setInterval(() => {
             setGalleryPage(currentGalleryPage + 1);
-          }, 3500);
+          }, 2000);
         }
 
         function stopGalleryAutoCycle() {

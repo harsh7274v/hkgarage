@@ -39,8 +39,8 @@
             <li><a href="/#chi-siamo" class="text-ink/75 hover:text-ink transition-colors">Chi Siamo</a></li>
             <li><a href="/#galleria" class="text-ink/75 hover:text-ink transition-colors">Galleria</a></li>
             <li><a href="/#recensioni" class="text-ink/75 hover:text-ink transition-colors">Recensioni</a></li>
-            <li><a href="news" class="text-brand font-bold hover:text-brand-dark transition-colors">News</a></li>
-            <li><a href="contact" class="text-ink/75 hover:text-ink transition-colors">Contatti</a></li>
+            <li><a href="news.php" class="text-brand font-bold hover:text-brand-dark transition-colors">News</a></li>
+            <li><a href="contact.php" class="text-ink/75 hover:text-ink transition-colors">Contatti</a></li>
           </ul>
         </div>
 
@@ -658,9 +658,9 @@
   <!-- GSAP ScrollSmoother + ScrollTrigger Engine -->
   <script>
     (function() {
-      // Keep any fixed modals (e.g., lightboxModal, newsModal) outside #smooth-wrapper
+      // Keep fixed modals (e.g., lightboxModal) outside #smooth-wrapper
       // per GSAP ScrollSmoother requirement so position: fixed stays viewport-relative.
-      ['lightboxModal', 'newsModal'].forEach((id) => {
+      ['lightboxModal'].forEach((id) => {
         const modal = document.getElementById(id);
         if (modal && modal.parentElement !== document.body) {
           document.body.appendChild(modal);
@@ -669,17 +669,20 @@
 
       const progressBar = document.getElementById('scrollProgress');
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDesktopFine = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
 
-      // === 1. GSAP ScrollSmoother Setup ===
+      // === 1. GSAP ScrollSmoother Setup (Desktop smooth + native 60fps touch on mobile) ===
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof ScrollSmoother !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+        ScrollTrigger.config({ ignoreMobileResize: true });
 
         const smoother = ScrollSmoother.create({
           wrapper: '#smooth-wrapper',
           content: '#smooth-content',
-          smooth: 1.4,
-          effects: true,
-          smoothTouch: 0.15,
+          smooth: (isDesktopFine && !prefersReducedMotion) ? 1.3 : 0,
+          effects: isDesktopFine && !prefersReducedMotion,
+          smoothTouch: false,
+          ignoreMobileResize: true,
           onUpdate: (self) => {
             if (progressBar) {
               progressBar.style.width = (self.progress * 100) + '%';

@@ -22,7 +22,7 @@
           <i class="fa-solid fa-calendar-check text-sm"></i>
           <span>Prenota adesso</span>
         </button>
-        <a href="tel:+393202819584" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-white hover:bg-ink/5 border border-ink/15 text-ink font-bold text-sm sm:text-base shadow-sm inline-flex items-center justify-center gap-2 transition-all hover:scale-105">
+        <a href="tel:+393202819584" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/10 text-ink font-bold text-sm sm:text-base shadow-sm inline-flex items-center justify-center gap-2 transition-all hover:scale-105">
           <i class="fa-solid fa-phone text-sm text-brand"></i>
           <span>Chiamaci</span>
         </a>
