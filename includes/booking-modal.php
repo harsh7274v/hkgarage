@@ -394,7 +394,7 @@ if (!isset($servicesList) || empty($servicesList)) {
 
       <!-- Footer Text -->
       <p class="text-[11px] text-center font-medium text-ink/45 pt-0.5">
-        <i class="fa-solid fa-shield-halved mr-1 text-brand"></i>
+        <i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>
         Riceverai un'email di conferma con tutti i dettagli dell'appuntamento.
       </p>
     </form>

@@ -11,7 +11,7 @@
             </div>
             <div class="leading-tight">
               <div class="font-black text-ink text-[15px] font-display">HK GARAGE</div>
-              <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">HARSHIT &amp; KARAN</div>
+              <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">di HARSHIT &amp; KARAN</div>
             </div>
           </div>
           <p class="text-sm text-ink/65 leading-relaxed max-w-sm mb-6 font-normal">
@@ -24,7 +24,7 @@
             <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Facebook">
               <i class="fa-brands fa-facebook-f text-sm"></i>
             </a>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand text-ink/70 hover:text-white transition-colors flex items-center justify-center" aria-label="WhatsApp">
+            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-emerald-50 hover:bg-emerald-500 border border-emerald-200/70 text-emerald-600 hover:text-white transition-all hover:scale-105 flex items-center justify-center" aria-label="WhatsApp">
               <i class="fa-brands fa-whatsapp text-base"></i>
             </a>
           </div>
@@ -265,11 +265,11 @@
       <!-- Obsidian Hero Banner Header -->
       <div class="bg-[#18181B] text-white p-5 rounded-2xl relative overflow-hidden shadow-md mb-4">
         <div class="flex items-center justify-between mb-3">
-          <div class="w-10 h-10 rounded-full bg-brand/15 text-brand flex items-center justify-center text-xl font-bold border border-brand/25">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold border border-emerald-500/30">
             <i class="fa-solid fa-circle-check"></i>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-bold font-display uppercase tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             In Attesa (Pending)
           </span>
         </div>
@@ -747,14 +747,7 @@
         });
       });
 
-      // === 4. Header transparency preserved on scroll ===
-      const mainHeader = document.getElementById('mainHeader');
-      if (mainHeader) {
-        mainHeader.style.backgroundColor = 'transparent';
-        mainHeader.style.boxShadow = 'none';
-      }
-
-      // === 5. Auto-open booking modal if requested from URL parameter or hash ===
+      // === 4. Auto-open booking modal if requested from URL parameter or hash ===
       const urlParams = new URLSearchParams(window.location.search);
       const shouldOpenBooking = urlParams.get('booking') === 'open' || 
                                 urlParams.get('booking') === 'true' || 

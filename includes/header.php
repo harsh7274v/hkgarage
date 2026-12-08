@@ -323,8 +323,8 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
 
-  <!-- Fixed Transparent Header Navigation -->
-  <header id="mainHeader" <?php echo $isDarkPage ? 'data-dark-header="true"' : 'data-transparent-header="true"'; ?> class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?>">
+  <!-- Fixed Translucent Blur Header Navigation (No Border) -->
+  <header id="mainHeader" <?php echo $isDarkPage ? 'data-dark-header="true"' : 'data-transparent-header="true"'; ?> class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent backdrop-blur-md <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?>">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
@@ -335,7 +335,7 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
           </div>
           <div class="leading-tight">
             <div class="font-black <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?> text-[15px] tracking-tight font-display">HK GARAGE</div>
-            <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">HARSHIT & KARAN</div>
+            <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">di HARSHIT &amp; KARAN</div>
           </div>
         </a>
 

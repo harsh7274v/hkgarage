@@ -1,18 +1,14 @@
 <!-- Contact & CTA Section (Light Mode, Matching Footer Design) -->
 <section id="contatti" class="relative bg-white py-20 lg:py-28 overflow-hidden text-ink">
   
-  <!-- Subtle Ambient Brand Glow -->
-  <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(230,57,70,0.04),transparent_60%)]"></div>
+  <!-- Subtle Ambient Pastel Glow -->
+  <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(239,68,68,0.06),transparent_60%),radial-gradient(ellipse_at_15%_85%,rgba(59,130,246,0.05),transparent_55%)]"></div>
 
   <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
     
     <!-- CTA Content -->
     <div class="grid lg:grid-cols-2 gap-10 items-center mb-16 lg:mb-20" data-speed="0.95" data-lag="0.12">
       <div>
-        <div class="inline-flex items-center gap-2 mb-4">
-          <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-          <span class="text-xs font-black text-ink/70 tracking-[0.2em] uppercase font-display">PRONTO A PARTIRE?</span>
-        </div>
         <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight mb-4">
           Prenota il tuo<br />
           intervento <span class="text-brand">oggi</span>
@@ -38,7 +34,7 @@
       
       <!-- Address -->
       <div data-lag="0.08">
-        <div class="w-10 h-10 rounded-xl bg-neutral-50 border border-ink/10 text-brand flex items-center justify-center mb-4 text-base">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-brand flex items-center justify-center mb-4 text-base">
           <i class="fa-solid fa-location-dot"></i>
         </div>
         <div class="text-[11px] font-black text-ink tracking-[0.15em] uppercase mb-1.5 font-display">INDIRIZZO</div>
@@ -49,7 +45,7 @@
 
       <!-- Phone & WhatsApp -->
       <div data-lag="0.14">
-        <div class="w-10 h-10 rounded-xl bg-neutral-50 border border-ink/10 text-brand flex items-center justify-center mb-4 text-base">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mb-4 text-base">
           <i class="fa-solid fa-phone"></i>
         </div>
         <div class="text-[11px] font-black text-ink tracking-[0.15em] uppercase mb-1.5 font-display">TELEFONO &amp; WHATSAPP</div>
@@ -58,8 +54,8 @@
             <a href="tel:+393202819584" class="text-ink font-bold text-sm hover:text-brand transition-colors">320 281 9584</a>
           </div>
           <div>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-ink/70 hover:text-brand transition-colors">
-              <i class="fa-brands fa-whatsapp text-sm text-brand"></i> Chat su WhatsApp
+            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Chat su WhatsApp
             </a>
           </div>
         </div>
@@ -67,7 +63,7 @@
 
       <!-- Email -->
       <div data-lag="0.20">
-        <div class="w-10 h-10 rounded-xl bg-neutral-50 border border-ink/10 text-brand flex items-center justify-center mb-4 text-base">
+        <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center mb-4 text-base">
           <i class="fa-solid fa-envelope"></i>
         </div>
         <div class="text-[11px] font-black text-ink tracking-[0.15em] uppercase mb-1.5 font-display">EMAIL</div>
@@ -76,7 +72,7 @@
 
       <!-- Opening Hours -->
       <div data-lag="0.26">
-        <div class="w-10 h-10 rounded-xl bg-neutral-50 border border-ink/10 text-brand flex items-center justify-center mb-4 text-base">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-500 flex items-center justify-center mb-4 text-base">
           <i class="fa-solid fa-clock"></i>
         </div>
         <div class="text-[11px] font-black text-ink tracking-[0.15em] uppercase mb-1.5 font-display">ORARI APERTURA</div>

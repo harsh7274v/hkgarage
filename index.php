@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/database.php';
 
-$pageTitle = "Officina Meccanica & Diagnosi Elettronica Villa Landri";
+$pageTitle = "HK Garage di Harshit e Karan - Officina Meccanica";
 
 // Fetch latest news from Database (most recent first)
 $latestNews = [];
@@ -72,7 +72,7 @@ if (empty($servicesList)) {
         [
             'id' => 5,
             'name' => 'Gommista',
-            'description' => 'Vendita, montaggio, equilibratura, convergenza 3D e cambio gomme stagionale.'
+            'description' => 'Vendita, montaggio, equilibratura, convergenza e cambio gomme stagionale.'
         ],
         [
             'id' => 6,
@@ -295,7 +295,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="inline-flex items-center gap-2.5 mb-6">
             <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
             <span class="text-[11px] font-extrabold text-ink tracking-[0.18em] uppercase font-display">
-              Officina Multimarca · Villa Landri (BG)
+       HK Garage - Officina meccanica a Villa Landri (BG)
             </span>
           </div>
 
@@ -305,7 +305,7 @@ require_once __DIR__ . '/includes/header.php';
           </h1>
 
           <p class="mt-5 text-base sm:text-lg text-ink/80 max-w-xl leading-relaxed font-medium">
-            Scopri la nostra sede operativa: meccanica di precisione, diagnosi elettronica 4.0,
+             Scopri la nostra sede operativa: riparazioni meccaniche, diagnosi elettronica 4.0,
             centro revisioni e gommista sotto un unico tetto.
           </p>
 
@@ -325,10 +325,10 @@ require_once __DIR__ . '/includes/header.php';
               <div class="flex -space-x-2">
                 <div class="w-9 h-9 rounded-full border-2 border-white bg-brand text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">HK</div>
                 <div class="w-9 h-9 rounded-full border-2 border-white bg-ink text-white flex items-center justify-center font-bold text-xs font-display shadow-sm">BG</div>
-                <div class="w-9 h-9 rounded-full border-2 border-white bg-brand text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-star"></i></div>
+                <div class="w-9 h-9 rounded-full border-2 border-white bg-amber-400 text-ink flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-star"></i></div>
               </div>
               <div>
-                <div class="flex items-center gap-1 text-brand text-xs font-bold">
+                <div class="flex items-center gap-1 text-amber-500 text-xs font-bold">
                   <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   <span class="ml-1 text-sm font-black text-ink font-display">4.9</span>
                 </div>
@@ -337,8 +337,8 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div class="h-7 w-px bg-ink/15 hidden sm:block"></div>
             <div class="flex items-center gap-2 text-sm text-ink font-semibold">
-              <i class="fa-solid fa-shield-halved text-brand text-base"></i>
-              <span>Garanzia 12 mesi</span>
+              <i class="fa-solid fa-shield-halved text-emerald-600 text-base"></i>
+                  <span>Garanzia 6 mesi</span>
             </div>
           </div>
         </div>
@@ -367,14 +367,9 @@ require_once __DIR__ . '/includes/header.php';
               />
               <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
-                <div>
-                  <div id="heroRightTag" class="text-[10px] font-black tracking-[0.22em] text-brand uppercase font-display transition-opacity duration-300">01 / LA SEDE</div>
-                  <div class="text-white font-display font-black text-lg leading-tight mt-0.5">Via dei Livelli di Sopra, 3A</div>
-                </div>
+              <div class="text-white font-display font-black text-lg leading-tight mt-0.5">Via dei Livelli di Sopra 3A, Villa Landri (BG)</div>
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-bold shadow-sm">
-                    Villa Landri (BG)
-                  </span>
+                  
                   <button
                     type="button"
                     id="heroRightNextBtn"
@@ -416,10 +411,10 @@ require_once __DIR__ . '/includes/header.php';
       <div class="flex items-center gap-3">
         <?php if ($isShopOpen): ?>
           <span class="relative flex h-3 w-3">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-brand"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
           </span>
-          <span class="font-display font-black tracking-wider text-brand">OFFICINA APERTA:</span>
+          <span class="font-display font-black tracking-wider text-emerald-400">OFFICINA APERTA:</span>
         <?php else: ?>
           <span class="relative flex h-3 w-3">
             <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
@@ -435,7 +430,7 @@ require_once __DIR__ . '/includes/header.php';
           <span>Diagnosi ECU 4.0: <strong class="text-white font-bold">Multimarca</strong></span>
         </div>
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-brand"></i>
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
           <span>Garanzia Riparazione: <strong class="text-white font-bold">12 Mesi</strong></span>
         </div>
       </div>
@@ -461,8 +456,8 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Subsection 1: Premium & Luxury Cars -->
         <div>
           <div class="flex items-center gap-2 mb-4 px-2">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-            <span class="text-xs font-black text-ink tracking-widest uppercase font-display">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-xs font-black text-amber-600 tracking-widest uppercase font-display">
               MARCHI DI LUSSO, SPORTIVE &amp; PREMIUM
             </span>
           </div>
@@ -488,7 +483,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="w-16 h-10 flex items-center justify-center mb-2.5">
                   <img src="<?php echo $b['logo']; ?>" alt="<?php echo $b['name']; ?> Logo" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 opacity-80 group-hover:opacity-100" loading="lazy" />
                 </div>
-                <span class="font-display font-black text-sm text-ink/70 group-hover:text-brand tracking-tight transition-colors">
+                <span class="font-display font-black text-sm text-ink/70 group-hover:text-amber-600 tracking-tight transition-colors">
                   <?php echo $b['name']; ?>
                 </span>
               </div>
@@ -538,7 +533,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="w-16 h-10 flex items-center justify-center mb-2.5">
                   <img src="<?php echo $b['logo']; ?>" alt="<?php echo $b['name']; ?> Logo" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 opacity-75 group-hover:opacity-100" loading="lazy" />
                 </div>
-                <span class="font-display font-black text-sm text-ink/70 group-hover:text-brand tracking-tight transition-colors">
+                <span class="font-display font-black text-sm text-ink/70 group-hover:text-amber-600 tracking-tight transition-colors">
                   <?php echo $b['name']; ?>
                 </span>
               </div>
@@ -562,8 +557,8 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
           </div>
           <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight">
-            Tutto per la tua auto<br>
-            sotto un unico tetto
+            Ogni servizio per la tua auto
+
           </h2>
         </div>
         <button
@@ -583,54 +578,54 @@ require_once __DIR__ . '/includes/header.php';
           'name' => 'Autoriparazioni',
           'image' => 'assets/services/service-01.webp',
           'features' => ['Motore, cambio e frizione', 'Riparazioni meccaniche complete', 'Ricambi di qualità certificata'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#EF4444',
+          'bullet_bg' => 'bg-[#EF4444]',
+          'arrow' => 'text-[#EF4444]'
         ],
         [
           'num' => '02',
           'name' => 'Tagliandi e Manutenzione',
           'image' => 'assets/services/service-02.webp',
           'features' => ['Cambio olio e filtri', 'Sostituzione cinghie', 'Controlli completi di sicurezza'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#F59E0B',
+          'bullet_bg' => 'bg-[#F59E0B]',
+          'arrow' => 'text-[#F59E0B]'
         ],
         [
           'num' => '03',
           'name' => 'Elettrauto',
           'image' => 'assets/services/service-03.webp',
           'features' => ['Diagnosi computerizzata ECU', 'Azzeramento spie e anomalie', 'Batterie, alternatori e impianti'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#0EA5E9',
+          'bullet_bg' => 'bg-[#0EA5E9]',
+          'arrow' => 'text-[#0EA5E9]'
         ],
         [
           'num' => '04',
           'name' => 'Centro Revisioni',
           'image' => 'assets/services/service-04.webp',
           'features' => ['Revisioni ministeriali periodiche', 'Controlli pre-revisione', 'Test emissioni e sicurezza'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#10B981',
+          'bullet_bg' => 'bg-[#10B981]',
+          'arrow' => 'text-[#10B981]'
         ],
         [
           'num' => '05',
           'name' => 'Gommista',
           'image' => 'assets/services/service-05.webp',
           'features' => ['Cambio gomme stagionale', 'Convergenza & assetto 3D', 'Equilibratura laser'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#8B5CF6',
+          'bullet_bg' => 'bg-[#8B5CF6]',
+          'arrow' => 'text-[#8B5CF6]'
         ],
         [
           'num' => '06',
           'name' => 'Recupero Stradale',
           'image' => 'assets/services/service-06.webp',
           'features' => ['Assistenza rapida H24', 'Recupero veicolo fermo', 'Trasporto in totale sicurezza'],
-          'hex' => '#E63946',
-          'bullet_bg' => 'bg-brand',
-          'arrow' => 'text-brand'
+          'hex' => '#F97316',
+          'bullet_bg' => 'bg-[#F97316]',
+          'arrow' => 'text-[#F97316]'
         ]
       ];
       $serviceFrames = array_chunk($curatedServices, 4);
@@ -672,7 +667,7 @@ require_once __DIR__ . '/includes/header.php';
 
                   <!-- Compact Service Content -->
                   <div class="px-1.5 pb-1.5 flex-1 flex flex-col">
-                    <div class="text-[10px] font-black tracking-[0.18em] uppercase font-display text-brand mb-1">
+                    <div class="text-[10px] font-black tracking-[0.18em] uppercase font-display mb-1" style="color: <?php echo $s['hex']; ?>;">
                       SERVIZIO <?php echo $s['num']; ?>
                     </div>
                     <h3 class="font-display font-black text-lg text-ink leading-snug tracking-tight mb-3 group-hover:text-brand transition-colors">
@@ -681,7 +676,7 @@ require_once __DIR__ . '/includes/header.php';
                     <ul class="space-y-1.5 italic">
                       <?php foreach ($s['features'] as $f): ?>
                         <li class="flex items-center gap-2 text-xs font-medium text-ink/75">
-                          <span class="w-1.5 h-1.5 rounded-full bg-brand flex-shrink-0"></span>
+                          <span class="w-1.5 h-1.5 rounded-full <?php echo $s['bullet_bg']; ?> flex-shrink-0"></span>
                           <span><?php echo htmlspecialchars($f); ?></span>
                         </li>
                       <?php endforeach; ?>
@@ -742,7 +737,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CALCOLATORE SERVIZIO</span>
           </div>
           <h3 class="font-display font-black text-ink text-3xl lg:text-4xl leading-[1.06] tracking-tight mb-3">
-            Calcola tempo &amp; garanzia per la tua auto
+           Il tuo appuntamento in pochi click
           </h3>
           <p class="text-ink/70 text-sm leading-relaxed font-normal">
             Seleziona la marca e il servizio desiderato per scoprire la stima di consegna e richiedere direttamente la prenotazione.
@@ -794,10 +789,10 @@ require_once __DIR__ . '/includes/header.php';
 
           <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="text-xs font-bold text-brand uppercase tracking-wider flex items-center gap-2 mb-1 font-display">
+              <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-2 mb-1 font-display">
                 <span class="relative flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand"></span>
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
                 <span>STIMA CONSEGNA: <strong id="estimatorTime" class="text-ink">Consegna in 24 ore</strong></span>
               </div>
@@ -982,7 +977,7 @@ require_once __DIR__ . '/includes/header.php';
           <span class="w-8 h-1 bg-brand rounded-full"></span>
         </div>
         <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight max-w-3xl mx-auto">
-          Uno spazio pensato per il lavoro fatto bene
+           La nostra officina da vicino
         </h2>
       </div>
 
@@ -1169,15 +1164,14 @@ require_once __DIR__ . '/includes/header.php';
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">RECENSIONI VERIFICATE</span>
           </div>
           <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
-            Chi ci prova,<br />
-            torna sempre da noi
+          I clienti tornano, e portano anche gli amici
           </h2>
         </div>
         <div class="lg:col-span-6 flex items-center justify-start lg:justify-end">
           <div class="flex items-center gap-4">
             <div class="text-5xl sm:text-6xl font-display font-black text-brand leading-none tracking-tight">4.9</div>
             <div class="border-l border-ink/10 pl-4">
-              <div class="flex gap-1 text-brand text-sm mb-1">
+              <div class="flex gap-1 text-amber-400 text-sm mb-1">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               </div>
               <div class="text-sm sm:text-base font-bold font-display text-ink">Recensioni Google</div>
@@ -1321,7 +1315,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="flex items-center justify-between gap-2 mb-5">
                   <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-50 border border-ink/10">
                     <i class="fa-brands fa-google text-brand text-xs"></i>
-                    <div class="flex gap-0.5 text-brand text-[11px]">
+                    <div class="flex gap-0.5 text-amber-400 text-[11px]">
                       <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
                     </div>
                   </div>
@@ -1343,7 +1337,7 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="text-[11.5px] text-ink/55 font-medium truncate"><?php echo htmlspecialchars($t['detail']); ?></div>
                   </div>
                 </div>
-                <span class="w-7 h-7 rounded-full bg-ink/5 text-ink flex items-center justify-center flex-shrink-0 text-[11px]" title="Recensione verificata">
+                <span class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 text-[11px]" title="Recensione verificata">
                   <i class="fa-solid fa-check"></i>
                 </span>
               </div>
@@ -1401,9 +1395,9 @@ require_once __DIR__ . '/includes/header.php';
 
       <?php
       $categories = [
-        ['tag' => 'Tecnologia', 'icon' => 'fa-bolt-lightning', 'pill' => 'bg-ink text-white border-ink', 'fallback_img' => 'assets/services/service-03.webp'],
-        ['tag' => 'Manutenzione', 'icon' => 'fa-snowflake', 'pill' => 'bg-brand/10 text-brand border-brand/20', 'fallback_img' => 'assets/services/service-02.webp'],
-        ['tag' => 'Normative', 'icon' => 'fa-shield-halved', 'pill' => 'bg-neutral-100 text-ink border-ink/15', 'fallback_img' => 'assets/services/service-04.webp']
+        ['tag' => 'Tecnologia', 'icon' => 'fa-bolt-lightning', 'pill' => 'bg-amber-50 text-amber-600 border-amber-100', 'fallback_img' => 'assets/services/service-03.webp'],
+        ['tag' => 'Manutenzione', 'icon' => 'fa-snowflake', 'pill' => 'bg-sky-50 text-sky-600 border-sky-100', 'fallback_img' => 'assets/services/service-02.webp'],
+        ['tag' => 'Normative', 'icon' => 'fa-shield-halved', 'pill' => 'bg-emerald-50 text-emerald-600 border-emerald-100', 'fallback_img' => 'assets/services/service-04.webp']
       ];
       $newsFrames = !empty($latestNews) ? array_chunk($latestNews, 3) : [];
       $totalNewsFrames = count($newsFrames);
@@ -1777,14 +1771,8 @@ require_once __DIR__ . '/includes/header.php';
 
       // Auto-cycle + manual arrow button for the 3 store photos on the right side of the hero section
       const heroSlides = Array.from(document.querySelectorAll('[data-hero-slide]'));
-      const heroRightTag = document.getElementById('heroRightTag');
       const heroRightNextBtn = document.getElementById('heroRightNextBtn');
-      if (heroSlides.length > 0 && heroRightTag) {
-        const heroSlideTags = [
-          '01 / LA SEDE',
-          '02 / PIAZZALE & BAIA',
-          '03 / INSEGNA & OFFICINA'
-        ];
+      if (heroSlides.length > 0) {
         let heroSlideIndex = 0;
         let heroAutoTimer = null;
 
@@ -1800,12 +1788,6 @@ require_once __DIR__ . '/includes/header.php';
               imgEl.classList.add('opacity-0', 'scale-105', 'z-0');
             }
           });
-
-          heroRightTag.style.opacity = '0';
-          setTimeout(() => {
-            heroRightTag.textContent = heroSlideTags[heroSlideIndex] || '';
-            heroRightTag.style.opacity = '1';
-          }, 180);
         }
 
         function startHeroAutoCycle() {
