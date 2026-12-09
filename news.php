@@ -111,7 +111,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- News Page Container (Synced with Homepage Pure White Theme) -->
-<div class="bg-white min-h-screen">
+<div class="bg-paper min-h-screen">
 
 <?php if ($activeArticle):
   $activeCat = getNewsCategoryMeta($activeArticle, $activeArticleIdx);
@@ -203,7 +203,7 @@ require_once __DIR__ . '/includes/header.php';
             ?>
               <a
                 href="news.php?id=<?php echo (int)$oItem['id']; ?>"
-                class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl overflow-hidden border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
+                class="group bg-papercard/60 hover:bg-papercard rounded-none overflow-hidden border border-techline hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
               >
                 <div class="relative h-44 w-full overflow-hidden bg-neutral-100">
                   <img
@@ -251,7 +251,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 mb-3.5">
           <span class="w-8 h-1 bg-brand rounded-full"></span>
-          <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">NEWS &amp; AGGIORNAMENTI</span>
+          <span class="mono-label text-[11px] font-bold text-brand">01 / NEWS &amp; AGGIORNAMENTI</span>
         </div>
 
         <h1 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight mb-4">
@@ -401,7 +401,7 @@ require_once __DIR__ . '/includes/header.php';
                     <a
                       id="news-<?php echo $item['id']; ?>"
                       href="news.php?id=<?php echo (int)$item['id']; ?>"
-                      class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl overflow-hidden border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
+                      class="group bg-papercard/60 hover:bg-papercard rounded-none overflow-hidden border border-techline hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
                     >
                       <div class="relative h-44 w-full overflow-hidden bg-neutral-100">
                         <img

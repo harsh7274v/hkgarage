@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Contact Page Container (Synced with Homepage & News Pure White Theme) -->
-<div class="bg-white min-h-screen">
+<div class="bg-paper min-h-screen">
 
   <!-- Hero Header Section -->
   <section class="pt-32 sm:pt-36 lg:pt-40 pb-8 lg:pb-10">
@@ -14,7 +14,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 mb-3.5">
           <span class="w-8 h-1 bg-brand rounded-full"></span>
-          <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CONTATTI &amp; INFORMAZIONI</span>
+          <span class="mono-label text-[11px] font-bold text-brand">01 / CONTATTI &amp; INFORMAZIONI</span>
         </div>
 
         <h1 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight mb-4">
@@ -157,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
           <div>
             <div class="inline-flex items-center gap-2 mb-2">
               <span class="w-6 h-1 bg-brand rounded-full"></span>
-              <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">COME RAGGIUNGERCI</span>
+              <span class="mono-label text-[11px] font-bold text-brand">02 / COME RAGGIUNGERCI</span>
             </div>
             <h2 class="font-display font-black text-2xl sm:text-3xl text-ink tracking-tight">
               Mappa &amp; Indicazioni Stradali
@@ -194,7 +194,7 @@ require_once __DIR__ . '/includes/header.php';
       <!-- Quick FAQs Grid (3 Matching #FAF9F7 Cards) -->
       <div class="pt-4">
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display block mb-2">SUPPORTO RAPIDO</span>
+          <span class="mono-label text-[11px] font-bold text-brand block mb-2">03 / SUPPORTO RAPIDO</span>
           <h3 class="font-display font-black text-2xl sm:text-3xl text-ink tracking-tight">
             Domande Frequenti sui Contatti
           </h3>
@@ -202,8 +202,8 @@ require_once __DIR__ . '/includes/header.php';
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-          <div class="bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl p-6 border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300">
-            <div class="w-10 h-10 rounded-xl bg-white border border-ink/10 text-brand flex items-center justify-center text-base font-bold mb-4">
+          <div class="bg-papercard/60 hover:bg-papercard rounded-none p-6 border border-techline hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-none bg-paper border border-techline text-brand flex items-center justify-center text-base font-bold mb-4">
               <i class="fa-solid fa-calendar-day"></i>
             </div>
             <h4 class="font-display font-bold text-ink text-[17px] mb-2">È obbligatorio prenotare?</h4>
@@ -212,8 +212,8 @@ require_once __DIR__ . '/includes/header.php';
             </p>
           </div>
 
-          <div class="bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl p-6 border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300">
-            <div class="w-10 h-10 rounded-xl bg-white border border-ink/10 text-brand flex items-center justify-center text-base font-bold mb-4">
+          <div class="bg-papercard/60 hover:bg-papercard rounded-none p-6 border border-techline hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-none bg-paper border border-techline text-brand flex items-center justify-center text-base font-bold mb-4">
               <i class="fa-solid fa-file-invoice-dollar"></i>
             </div>
             <h4 class="font-display font-bold text-ink text-[17px] mb-2">Il preventivo è gratuito?</h4>
@@ -222,8 +222,8 @@ require_once __DIR__ . '/includes/header.php';
             </p>
           </div>
 
-          <div class="bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl p-6 border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300">
-            <div class="w-10 h-10 rounded-xl bg-white border border-ink/10 text-brand flex items-center justify-center text-base font-bold mb-4">
+          <div class="bg-papercard/60 hover:bg-papercard rounded-none p-6 border border-techline hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-none bg-paper border border-techline text-brand flex items-center justify-center text-base font-bold mb-4">
               <i class="fa-solid fa-car-burst"></i>
             </div>
             <h4 class="font-display font-bold text-ink text-[17px] mb-2">Offrite soccorso stradale?</h4>

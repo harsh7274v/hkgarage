@@ -277,7 +277,7 @@ require_once __DIR__ . '/includes/header.php';
   <!-- =========================================================
        1. HERO SECTION (1st Slide Only — Store Exterior & Signage)
        ========================================================= -->
-  <section id="home" aria-label="HK Garage Store & Workshop" class="relative min-h-[82vh] lg:min-h-screen flex items-center overflow-hidden bg-white">
+  <section id="home" aria-label="HK Garage Store & Workshop" class="relative min-h-[82vh] lg:min-h-screen flex items-center overflow-hidden bg-paper">
     <img
       src="assets/store/store-exterior-wide.webp"
       alt="Sede esterna HK Garage a Villa Landri con insegna ufficiale"
@@ -299,7 +299,7 @@ require_once __DIR__ . '/includes/header.php';
             </span>
           </div>
 
-          <h1 class="font-display font-black text-ink text-[38px] sm:text-5xl md:text-6xl lg:text-[60px] xl:text-[68px] leading-[0.96] tracking-tight">
+          <h1 class="font-display font-black uppercase text-ink text-[42px] sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[74px] leading-[0.94] tracking-tight">
             <span class="block">La tua auto,</span>
             <span class="block">nelle mani <span class="text-brand">giuste</span></span>
           </h1>
@@ -310,11 +310,11 @@ require_once __DIR__ . '/includes/header.php';
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-4">
-            <button onclick="openBookingModal()" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-xl shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-3 group cursor-pointer">
+            <button onclick="openBookingModal()" class="h-12 sm:h-14 px-7 sm:px-8 rounded-none bg-brand hover:bg-brand-dark text-white mono-label font-bold text-xs sm:text-sm shadow-xl shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-3 group cursor-pointer">
               <span>Prenota un intervento</span>
               <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
             </button>
-            <a href="#servizi" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full border-2 border-ink/20 bg-white/80 hover:bg-white hover:border-ink backdrop-blur-md text-ink font-bold text-sm sm:text-base inline-flex items-center transition-all shadow-sm">
+            <a href="#servizi" class="h-12 sm:h-14 px-7 sm:px-8 rounded-none border border-ink/25 bg-paper/90 hover:bg-white hover:border-ink text-ink mono-label font-bold text-xs sm:text-sm inline-flex items-center transition-all">
               Scopri i servizi
             </a>
           </div>
@@ -343,10 +343,12 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
 
-        <!-- Right 3D Floating Storefront Signage Plate (Frosted Frame + Auto-Cycling) -->
+        <!-- Right 3D Floating Storefront Signage Plate (Blueprint Frame + Auto-Cycling) -->
         <div class="lg:col-span-6 hidden lg:block" style="transform: translateZ(55px);" data-speed="clamp(1.1)" data-lag="0.16">
-          <div class="hk-float-plate relative rounded-[28px] overflow-hidden bg-white/15 backdrop-blur-xl p-2 border-0">
-            <div class="relative rounded-[22px] overflow-hidden bg-black/10 aspect-[11/10]">
+          <div class="hk-float-plate relative rounded-none overflow-hidden bg-paper/90 backdrop-blur-xl p-2 border border-techline shadow-2xl">
+            <span class="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-brand z-30 pointer-events-none"></span>
+            <span class="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-brand z-30 pointer-events-none"></span>
+            <div class="relative rounded-none overflow-hidden bg-black/10 aspect-[11/10]">
               <img
                 data-hero-slide="0"
                 src="assets/store/store-signage-corner.webp"
@@ -374,7 +376,7 @@ require_once __DIR__ . '/includes/header.php';
                     type="button"
                     id="heroRightNextBtn"
                     aria-label="Cambia foto sede"
-                    class="w-8 h-8 rounded-full bg-white/90 hover:bg-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    class="w-8 h-8 rounded-none bg-paper hover:bg-brand text-ink hover:text-white border border-techline flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <i class="fa-solid fa-arrow-right text-[11px]"></i>
                   </button>
@@ -442,367 +444,296 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <!-- Brand Logos Marquee Section -->
-  <section class="py-12 bg-white overflow-hidden relative">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8" data-scroll-card="0">
-      <div class="text-center text-xs font-black text-brand tracking-[0.2em] uppercase mb-10 font-display">
-        LAVORIAMO SU TUTTE LE PRINCIPALI MARCHE
-      </div>
-
-      <div class="w-full space-y-10">
-        <!-- Subsection 1: Premium & Luxury Cars -->
-        <div>
-          <div class="flex items-center gap-2 mb-4 px-2">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span class="text-xs font-black text-amber-600 tracking-widest uppercase font-display">
-              MARCHI DI LUSSO, SPORTIVE &amp; PREMIUM
-            </span>
-          </div>
-
-          <div class="animate-marquee flex items-center gap-16 py-2">
-            <?php 
-            $premiumLuxuryBrands = [
-              ['name' => 'Ferrari', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/ferrari.svg'],
-              ['name' => 'Lamborghini', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/lamborghini.svg'],
-              ['name' => 'Maserati', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/maserati.svg'],
-              ['name' => 'Porsche', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/porsche.svg'],
-              ['name' => 'Alfa Romeo', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/alfa-romeo.svg'],
-              ['name' => 'Audi', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/audi.svg'],
-              ['name' => 'BMW', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/bmw.svg'],
-              ['name' => 'Mercedes', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/mercedes-benz.svg'],
-              ['name' => 'Bentley', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/bentley.svg'],
-              ['name' => 'Aston Martin', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/aston-martin.svg']
-            ];
-            $premiumLoop = array_merge($premiumLuxuryBrands, $premiumLuxuryBrands, $premiumLuxuryBrands);
-            foreach ($premiumLoop as $b):
-            ?>
-              <div class="group flex flex-col items-center justify-center text-center cursor-pointer flex-shrink-0 transition-transform hover:-translate-y-1">
-                <div class="w-16 h-10 flex items-center justify-center mb-2.5">
-                  <img src="<?php echo $b['logo']; ?>" alt="<?php echo $b['name']; ?> Logo" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 opacity-80 group-hover:opacity-100" loading="lazy" />
-                </div>
-                <span class="font-display font-black text-sm text-ink/70 group-hover:text-amber-600 tracking-tight transition-colors">
-                  <?php echo $b['name']; ?>
+  <!-- =========================================================
+       1. BRAND MARQUEE (Exact Provided Industrial Typography)
+       ========================================================= -->
+  <section data-testid="brands-marquee-section" class="relative py-10 sm:py-14 bg-paper border-b border-ink/10">
+    <?php
+    $brandsLuxury = ["Ferrari", "Lamborghini", "Maserati", "Porsche", "Alfa Romeo", "Audi", "BMW", "Mercedes", "Bentley", "Aston Martin"];
+    $brandsDaily = ["Fiat", "Volkswagen", "Peugeot", "Renault", "Ford", "Toyota", "BYD", "Omoda", "Jaecoo", "XPeng", "MG", "DR", "Citroën", "Opel", "SEAT", "Škoda", "Volvo", "Hyundai", "Kia", "Nissan", "Jeep", "MINI"];
+    ?>
+    <div class="py-6 sm:py-8">
+      <p class="mono-label text-[10px] text-inkmut px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-4">
+        Lavoriamo su tutte le principali marche — marchi di lusso, sportive &amp; premium
+      </p>
+      <div class="hk-marquee overflow-hidden border-y border-ink/10 py-4 sm:py-5">
+        <div class="hk-marquee-track items-center" style="--dur: 44s;">
+          <?php for ($rep = 0; $rep < 2; $rep++): ?>
+            <?php foreach ($brandsLuxury as $b): ?>
+              <span class="flex items-center shrink-0">
+                <span class="font-display font-extrabold uppercase text-ink/80 hover:text-orange transition-colors px-6 sm:px-8 text-3xl sm:text-5xl tracking-tight">
+                  <?php echo htmlspecialchars($b); ?>
                 </span>
-              </div>
+                <span class="bg-orange w-2 h-2"></span>
+              </span>
             <?php endforeach; ?>
-          </div>
+          <?php endfor; ?>
         </div>
+      </div>
+    </div>
 
-        <!-- Subsection 2: Commercial & Everyday Cars -->
-        <div class="pt-6 border-t border-ink/5">
-          <div class="flex items-center gap-2 mb-4 px-2">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-            <span class="text-xs font-black text-brand tracking-widest uppercase font-display">
-              MARCHI COMMERCIALI &amp; AUTO DI TUTTI I GIORNI
-            </span>
-          </div>
-
-          <div class="animate-marquee-reverse flex items-center gap-16 py-2">
-            <?php 
-            $everydayBrands = [
-              ['name' => 'Fiat', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/fiat.svg'],
-              ['name' => 'Volkswagen', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/volkswagen.svg'],
-              ['name' => 'Peugeot', 'logo' => 'https://cdn.simpleicons.org/peugeot/0B1B2B'],
-              ['name' => 'Renault', 'logo' => 'https://cdn.simpleicons.org/renault/0B1B2B'],
-              ['name' => 'Ford', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/ford.svg'],
-              ['name' => 'Toyota', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/toyota.svg'],
-              ['name' => 'BYD', 'logo' => 'assets/logos/byd.svg'],
-              ['name' => 'Omoda', 'logo' => 'assets/logos/omoda.svg'],
-              ['name' => 'Jaecoo', 'logo' => 'assets/logos/jaecoo.svg'],
-              ['name' => 'XPeng', 'logo' => 'assets/logos/xpeng.svg'],
-              ['name' => 'MG', 'logo' => 'assets/logos/mg.svg'],
-              ['name' => 'DR', 'logo' => 'assets/logos/dr.webp'],
-              ['name' => 'Citroën', 'logo' => 'https://cdn.simpleicons.org/citroen/0B1B2B'],
-              ['name' => 'Opel', 'logo' => 'https://cdn.simpleicons.org/opel/0B1B2B'],
-              ['name' => 'SEAT', 'logo' => 'https://cdn.simpleicons.org/seat/0B1B2B'],
-              ['name' => 'Škoda', 'logo' => 'https://cdn.simpleicons.org/skoda/0B1B2B'],
-              ['name' => 'Volvo', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/volvo.svg'],
-              ['name' => 'Hyundai', 'logo' => 'https://cdn.simpleicons.org/hyundai/0B1B2B'],
-              ['name' => 'Kia', 'logo' => 'https://cdn.simpleicons.org/kia/0B1B2B'],
-              ['name' => 'Nissan', 'logo' => 'https://cdn.simpleicons.org/nissan/0B1B2B'],
-              ['name' => 'Jeep', 'logo' => 'https://cdn.jsdelivr.net/gh/diegojasso/car-logos-SVG/logos/jeep.svg'],
-              ['name' => 'MINI', 'logo' => 'https://cdn.simpleicons.org/mini/0B1B2B']
-            ];
-            $everydayLoop = array_merge($everydayBrands, $everydayBrands, $everydayBrands);
-            foreach ($everydayLoop as $b):
-            ?>
-              <div class="group flex flex-col items-center justify-center text-center cursor-pointer flex-shrink-0 transition-transform hover:-translate-y-1">
-                <div class="w-16 h-10 flex items-center justify-center mb-2.5">
-                  <img src="<?php echo $b['logo']; ?>" alt="<?php echo $b['name']; ?> Logo" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 opacity-75 group-hover:opacity-100" loading="lazy" />
-                </div>
-                <span class="font-display font-black text-sm text-ink/70 group-hover:text-amber-600 tracking-tight transition-colors">
-                  <?php echo $b['name']; ?>
+    <div class="py-6 sm:py-8">
+      <p class="mono-label text-[10px] text-inkmut px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-4">
+        Marchi commerciali &amp; auto di tutti i giorni
+      </p>
+      <div class="hk-marquee overflow-hidden border-y border-ink/10 py-4 sm:py-5">
+        <div class="hk-marquee-track reverse items-center" style="--dur: 52s;">
+          <?php for ($rep = 0; $rep < 2; $rep++): ?>
+            <?php foreach ($brandsDaily as $b): ?>
+              <span class="flex items-center shrink-0">
+                <span class="font-display font-extrabold uppercase text-ink/80 hover:text-orange transition-colors px-6 sm:px-8 text-xl sm:text-2xl tracking-wide">
+                  <?php echo htmlspecialchars($b); ?>
                 </span>
-              </div>
+                <span class="bg-orange w-1.5 h-1.5"></span>
+              </span>
             <?php endforeach; ?>
-          </div>
+          <?php endfor; ?>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       3. SERVICES SECTION (3D Interactive Tilt Cards, Light Mode)
+       2. SERVICES SECTION (01 / I NOSTRI SERVIZI)
        ========================================================= -->
-  <section id="servizi" class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12" data-scroll-depth="-20">
-        <div>
-          <div class="inline-flex items-center gap-2 mb-3">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
-          </div>
-          <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight">
-            Ogni servizio per la tua auto
-
+  <section id="servizi" data-testid="services-section" class="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 sm:mb-16">
+        <div class="mb-4 flex items-center gap-4">
+          <span class="mono-label text-[11px] text-orange">01 / I nostri servizi</span>
+          <span class="h-px flex-1 bg-ink/15"></span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+            Ogni servizio<br />per la tua auto
           </h2>
+          <a
+            href="#contatti"
+            data-testid="services-general-cta"
+            class="mono-label text-[10px] text-orange hover:text-orange-deep transition-colors whitespace-nowrap"
+          >
+            Richiedi preventivo →
+          </a>
         </div>
-        <button
-          type="button"
-          onclick="openBookingModal()"
-          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group cursor-pointer self-start md:self-auto"
+      </div>
+    </div>
+
+    <?php
+    $curatedServices = [
+      [
+        'id' => 'autoriparazioni',
+        'num' => '01',
+        'name' => 'Autoriparazioni',
+        'estimate' => 'Consegna in 24-48 ore',
+        'image' => 'assets/services/service-01.webp',
+        'features' => ['Motore, cambio e frizione', 'Riparazioni meccaniche complete', 'Ricambi di qualità certificata'],
+      ],
+      [
+        'id' => 'tagliandi',
+        'num' => '02',
+        'name' => 'Tagliandi e Manutenzione',
+        'estimate' => 'Consegna in 24 ore',
+        'image' => 'assets/services/service-02.webp',
+        'features' => ['Cambio olio e filtri', 'Sostituzione cinghie', 'Controlli completi di sicurezza'],
+      ],
+      [
+        'id' => 'elettrauto',
+        'num' => '03',
+        'name' => 'Elettrauto',
+        'estimate' => 'Esito in giornata (30 min)',
+        'image' => 'assets/services/service-03.webp',
+        'features' => ['Diagnosi computerizzata ECU', 'Azzeramento spie e anomalie', 'Batterie, alternatori e impianti'],
+      ],
+      [
+        'id' => 'revisioni',
+        'num' => '04',
+        'name' => 'Centro Revisioni',
+        'estimate' => 'Appuntamento rapido',
+        'image' => 'assets/services/service-04.webp',
+        'features' => ['Revisioni ministeriali periodiche', 'Controlli pre-revisione', 'Test emissioni e sicurezza'],
+      ],
+      [
+        'id' => 'gommista',
+        'num' => '05',
+        'name' => 'Gommista',
+        'estimate' => 'Intervento in 1 ora',
+        'image' => 'assets/services/service-05.webp',
+        'features' => ['Cambio gomme stagionale', 'Convergenza & assetto 3D', 'Equilibratura laser'],
+      ],
+      [
+        'id' => 'recupero',
+        'num' => '06',
+        'name' => 'Recupero Stradale',
+        'estimate' => 'Assistenza H24',
+        'image' => 'assets/services/service-06.webp',
+        'features' => ['Assistenza rapida H24', 'Recupero veicolo fermo', 'Trasporto in totale sicurezza'],
+      ]
+    ];
+    ?>
+
+    <div>
+      <?php foreach ($curatedServices as $s): ?>
+        <article
+          data-testid="service-card-<?php echo htmlspecialchars($s['id']); ?>"
+          onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')"
+          class="group relative border-t border-ink/15 last:border-b overflow-hidden cursor-pointer"
         >
-          <span>Richiedi preventivo</span>
-          <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-        </button>
-      </div>
+          <!-- Hover Sweep -->
+          <div class="absolute inset-0 bg-ink origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out pointer-events-none"></div>
 
-      <?php
-      $curatedServices = [
-        [
-          'num' => '01',
-          'name' => 'Autoriparazioni',
-          'image' => 'assets/services/service-01.webp',
-          'features' => ['Motore, cambio e frizione', 'Riparazioni meccaniche complete', 'Ricambi di qualità certificata'],
-          'hex' => '#EF4444',
-          'bullet_bg' => 'bg-[#EF4444]',
-          'arrow' => 'text-[#EF4444]'
-        ],
-        [
-          'num' => '02',
-          'name' => 'Tagliandi e Manutenzione',
-          'image' => 'assets/services/service-02.webp',
-          'features' => ['Cambio olio e filtri', 'Sostituzione cinghie', 'Controlli completi di sicurezza'],
-          'hex' => '#F59E0B',
-          'bullet_bg' => 'bg-[#F59E0B]',
-          'arrow' => 'text-[#F59E0B]'
-        ],
-        [
-          'num' => '03',
-          'name' => 'Elettrauto',
-          'image' => 'assets/services/service-03.webp',
-          'features' => ['Diagnosi computerizzata ECU', 'Azzeramento spie e anomalie', 'Batterie, alternatori e impianti'],
-          'hex' => '#0EA5E9',
-          'bullet_bg' => 'bg-[#0EA5E9]',
-          'arrow' => 'text-[#0EA5E9]'
-        ],
-        [
-          'num' => '04',
-          'name' => 'Centro Revisioni',
-          'image' => 'assets/services/service-04.webp',
-          'features' => ['Revisioni ministeriali periodiche', 'Controlli pre-revisione', 'Test emissioni e sicurezza'],
-          'hex' => '#10B981',
-          'bullet_bg' => 'bg-[#10B981]',
-          'arrow' => 'text-[#10B981]'
-        ],
-        [
-          'num' => '05',
-          'name' => 'Gommista',
-          'image' => 'assets/services/service-05.webp',
-          'features' => ['Cambio gomme stagionale', 'Convergenza & assetto 3D', 'Equilibratura laser'],
-          'hex' => '#8B5CF6',
-          'bullet_bg' => 'bg-[#8B5CF6]',
-          'arrow' => 'text-[#8B5CF6]'
-        ],
-        [
-          'num' => '06',
-          'name' => 'Recupero Stradale',
-          'image' => 'assets/services/service-06.webp',
-          'features' => ['Assistenza rapida H24', 'Recupero veicolo fermo', 'Trasporto in totale sicurezza'],
-          'hex' => '#F97316',
-          'bullet_bg' => 'bg-[#F97316]',
-          'arrow' => 'text-[#F97316]'
-        ]
-      ];
-      $serviceFrames = array_chunk($curatedServices, 4);
-      $totalServiceFrames = count($serviceFrames);
-      ?>
-
-      <div id="servicesViewport" class="relative w-full min-h-[380px] overflow-hidden" data-lag="0.12">
-        <?php foreach ($serviceFrames as $frameIdx => $frameItems):
-          $isActiveFrame = ($frameIdx === 0);
-          $frameClasses = $isActiveFrame
-            ? 'opacity-100 translate-y-0 pointer-events-auto z-10 relative'
-            : 'opacity-0 translate-y-3 pointer-events-none z-0 absolute inset-0';
-        ?>
-          <div
-            data-service-frame="<?php echo $frameIdx; ?>"
-            aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
-            class="w-full transition-all duration-1000 ease-out <?php echo $frameClasses; ?>"
-          >
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 items-stretch">
-
-              <?php foreach ($frameItems as $s): ?>
-                <div
-                  onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')"
-                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-[24px] p-3.5 border border-ink/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer"
-                >
-                  <!-- Compact Service Photo -->
-                  <div class="relative w-full h-44 rounded-[18px] overflow-hidden bg-neutral-100 mb-4">
-                    <img
-                      src="<?php echo htmlspecialchars($s['image']); ?>"
-                      alt="<?php echo htmlspecialchars($s['name']); ?>"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      decoding="async"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
-                    <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-ink font-display font-black text-[11px] tracking-wider shadow-sm">
-                      <?php echo $s['num']; ?>
-                    </div>
-                  </div>
-
-                  <!-- Compact Service Content -->
-                  <div class="px-1.5 pb-1.5 flex-1 flex flex-col">
-                    <div class="text-[10px] font-black tracking-[0.18em] uppercase font-display mb-1" style="color: <?php echo $s['hex']; ?>;">
-                      SERVIZIO <?php echo $s['num']; ?>
-                    </div>
-                    <h3 class="font-display font-black text-lg text-ink leading-snug tracking-tight mb-3 group-hover:text-brand transition-colors">
-                      <?php echo htmlspecialchars($s['name']); ?>
-                    </h3>
-                    <ul class="space-y-1.5 italic">
-                      <?php foreach ($s['features'] as $f): ?>
-                        <li class="flex items-center gap-2 text-xs font-medium text-ink/75">
-                          <span class="w-1.5 h-1.5 rounded-full <?php echo $s['bullet_bg']; ?> flex-shrink-0"></span>
-                          <span><?php echo htmlspecialchars($f); ?></span>
-                        </li>
-                      <?php endforeach; ?>
-                    </ul>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-
+          <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-[64px_1fr_auto] md:grid-cols-[110px_1.1fr_1.4fr_64px] items-start gap-4 md:gap-8 group-hover:text-paper transition-colors duration-300">
+            <span class="font-mono text-orange text-sm pt-2"><?php echo $s['num']; ?></span>
+            <div>
+              <h3 class="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-4xl leading-none">
+                <?php echo htmlspecialchars($s['name']); ?>
+              </h3>
+              <p class="md:hidden mt-3 text-xs mono-label text-inkmut group-hover:text-paper/60">
+                <?php echo htmlspecialchars($s['estimate']); ?>
+              </p>
             </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-
-      <?php if ($totalServiceFrames > 1): ?>
-        <div class="mt-10 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            id="servicesPrevBtn"
-            aria-label="Servizi precedenti"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-left text-sm"></i>
-          </button>
-
-          <div id="servicesDots" class="flex items-center gap-2 px-2" role="tablist" aria-label="Pagine servizi">
-            <?php for ($f = 0; $f < $totalServiceFrames; $f++): ?>
-              <button
-                type="button"
-                data-service-dot="<?php echo $f; ?>"
-                aria-label="Vai alla pagina servizi <?php echo $f + 1; ?>"
-                aria-selected="<?php echo $f === 0 ? 'true' : 'false'; ?>"
-                class="h-2.5 rounded-full transition-all duration-300 cursor-pointer <?php echo $f === 0 ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40'; ?>"
-              ></button>
-            <?php endfor; ?>
+            <ul class="hidden md:flex flex-col gap-2 pt-1">
+              <?php foreach ($s['features'] as $f): ?>
+                <li class="flex items-center gap-3 text-sm text-inkmut group-hover:text-paper/75 transition-colors">
+                  <span class="w-1.5 h-1.5 bg-orange shrink-0"></span>
+                  <span><?php echo htmlspecialchars($f); ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+            <span class="hidden md:flex w-12 h-12 border border-ink/20 group-hover:border-orange items-center justify-center text-xl transition-colors group-hover:text-orange">
+              →
+            </span>
           </div>
 
-          <button
-            type="button"
-            id="servicesNextBtn"
-            aria-label="Servizi successivi"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </div>
-      <?php endif; ?>
+          <!-- Hover Floating Image -->
+          <img
+            src="<?php echo htmlspecialchars($s['image']); ?>"
+            alt="<?php echo htmlspecialchars($s['name']); ?>"
+            loading="lazy"
+            decoding="async"
+            class="hidden md:block absolute right-40 bottom-4 w-52 xl:w-60 aspect-[4/3] object-cover border-4 border-paper shadow-2xl pointer-events-none opacity-0 translate-y-5 -rotate-4 group-hover:opacity-100 group-hover:translate-y-0 group-hover:-rotate-3 transition-all duration-500 ease-out"
+          />
 
+          <!-- Mobile Bullets -->
+          <div class="md:hidden relative px-4 sm:px-6 pb-8 -mt-2">
+            <ul class="flex flex-col gap-1.5">
+              <?php foreach ($s['features'] as $f): ?>
+                <li class="flex items-center gap-3 text-sm text-inkmut group-hover:text-paper/75 transition-colors">
+                  <span class="w-1.5 h-1.5 bg-orange shrink-0"></span>
+                  <span><?php echo htmlspecialchars($f); ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
   </section>
 
-  <!-- Interactive Diagnostic & Service Calculator Widget -->
-  <section class="py-16 lg:py-20 bg-white text-ink relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10" data-scroll-card="0">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-        <div class="lg:col-span-5">
-          <div class="inline-flex items-center gap-2 mb-3">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CALCOLATORE SERVIZIO</span>
+  <!-- =========================================================
+       3. SERVICE CALCULATOR (02 / CALCOLATORE SERVIZIO)
+       ========================================================= -->
+  <section id="calcolatore" data-testid="service-calculator-section" class="scroll-mt-20 py-20 sm:py-28 bg-papercard/60 border-y border-ink/10 bg-blueprint">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 sm:mb-16">
+        <div class="mb-4 flex items-center gap-4">
+          <span class="mono-label text-[11px] text-orange">02 / Calcolatore servizio</span>
+          <span class="h-px flex-1 bg-ink/15"></span>
+        </div>
+        <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+          Il tuo appuntamento<br />in pochi click
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-inkmid max-w-xl">
+          Seleziona la marca e il servizio desiderato per scoprire la stima di consegna e richiedere direttamente la prenotazione.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        <div class="bg-white border border-techline p-6 sm:p-10 h-full flex flex-col justify-between gap-10">
+          <div class="space-y-8">
+            <div>
+              <label for="estimatorBrand" class="mono-label text-[11px] text-ink flex items-center gap-3 mb-3">
+                <span class="text-orange">1.</span> Marca veicolo
+              </label>
+              <select
+                id="estimatorBrand"
+                data-testid="calc-brand-select"
+                onchange="updateEstimatorResult()"
+                class="hk-select w-full h-14 border border-ink/25 bg-white px-4 pr-12 text-base font-semibold text-ink focus:outline-none focus:border-orange transition-colors cursor-pointer"
+              >
+                <option value="">Seleziona una marca…</option>
+                <optgroup label="Lusso, sportive &amp; premium">
+                  <?php foreach ($brandsLuxury as $b): ?>
+                    <option value="<?php echo htmlspecialchars($b); ?>"><?php echo htmlspecialchars($b); ?></option>
+                  <?php endforeach; ?>
+                </optgroup>
+                <optgroup label="Commerciali &amp; auto di tutti i giorni">
+                  <?php foreach ($brandsDaily as $b): ?>
+                    <option value="<?php echo htmlspecialchars($b); ?>"><?php echo htmlspecialchars($b); ?></option>
+                  <?php endforeach; ?>
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label for="estimatorService" class="mono-label text-[11px] text-ink flex items-center gap-3 mb-3">
+                <span class="text-orange">2.</span> Tipo di intervento
+              </label>
+              <select
+                id="estimatorService"
+                data-testid="calc-service-select"
+                onchange="updateEstimatorResult()"
+                class="hk-select w-full h-14 border border-ink/25 bg-white px-4 pr-12 text-base font-semibold text-ink focus:outline-none focus:border-orange transition-colors cursor-pointer"
+              >
+                <option value="tagliando">Tagliando &amp; Cambio Olio</option>
+                <option value="diagnosi">Diagnosi Spia / Centralina ECU</option>
+                <option value="freni">Controllo Freni &amp; Sospensioni</option>
+                <option value="meccanica">Riparazione Meccanica / Motore</option>
+                <option value="clima">Ricarica Clima &amp; Filtri</option>
+              </select>
+            </div>
           </div>
-          <h3 class="font-display font-black text-ink text-3xl lg:text-4xl leading-[1.06] tracking-tight mb-3">
-           Il tuo appuntamento in pochi click
-          </h3>
-          <p class="text-ink/70 text-sm leading-relaxed font-normal">
-            Seleziona la marca e il servizio desiderato per scoprire la stima di consegna e richiedere direttamente la prenotazione.
-          </p>
+
+          <figure class="relative">
+            <img
+              src="assets/store/workshop-audi-porsche.webp"
+              alt="Interno officina HK Garage con Audi e Porsche"
+              loading="lazy"
+              class="w-full h-44 sm:h-56 object-cover border border-techline"
+            />
+            <figcaption class="mono-label text-[9px] text-inkmut mt-3">
+              Interno officina HK Garage con Audi e Porsche
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="lg:col-span-7 space-y-6">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="estimatorBrand" class="text-[11px] font-black uppercase tracking-[0.16em] text-ink/60 mb-2 block font-display">1. Marca Veicolo</label>
-              <div class="relative group">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand text-sm pointer-events-none">
-                  <i class="fa-solid fa-car-side"></i>
-                </span>
-                <select id="estimatorBrand" onchange="updateEstimatorResult()" class="w-full h-14 pl-11 pr-10 rounded-2xl bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 shadow-sm transition-all appearance-none cursor-pointer">
-                  <option value="Audi">Audi</option>
-                  <option value="BMW">BMW</option>
-                  <option value="Mercedes">Mercedes-Benz</option>
-                  <option value="Volkswagen">Volkswagen</option>
-                  <option value="Fiat">Fiat / Alfa Romeo</option>
-                  <option value="Porsche">Porsche / Ferrari / Maserati</option>
-                  <option value="Altro">Altra Marca Multimarca</option>
-                </select>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
-                  <i class="fa-solid fa-chevron-down"></i>
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <label for="estimatorService" class="text-[11px] font-black uppercase tracking-[0.16em] text-ink/60 mb-2 block font-display">2. Tipo di Intervento</label>
-              <div class="relative group">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand text-sm pointer-events-none">
-                  <i class="fa-solid fa-screwdriver-wrench"></i>
-                </span>
-                <select id="estimatorService" onchange="updateEstimatorResult()" class="w-full h-14 pl-11 pr-10 rounded-2xl bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 shadow-sm transition-all appearance-none cursor-pointer">
-                  <option value="tagliando">Tagliando &amp; Cambio Olio</option>
-                  <option value="diagnosi">Diagnosi Spia / Centralina ECU</option>
-                  <option value="freni">Controllo Freni &amp; Sospensioni</option>
-                  <option value="meccanica">Riparazione Meccanica / Motore</option>
-                  <option value="clima">Ricarica Clima &amp; Filtri</option>
-                </select>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
-                  <i class="fa-solid fa-chevron-down"></i>
-                </span>
-              </div>
+        <div data-testid="calc-estimate-result-box" class="relative bg-ink text-paper p-6 sm:p-10 h-full flex flex-col justify-between gap-10 overflow-hidden">
+          <span class="absolute top-0 right-0 w-16 h-16 border-l border-b border-orange/60 pointer-events-none"></span>
+          <span class="absolute bottom-0 left-0 w-16 h-16 border-r border-t border-orange/60 pointer-events-none"></span>
+          <div>
+            <p class="mono-label text-[11px] text-orange mb-4" id="estimatorBrandLabel">
+              Stima consegna
+            </p>
+            <p id="estimatorTime" class="font-display font-black uppercase tracking-tight leading-none text-4xl sm:text-6xl">
+              Consegna in 24 ore
+            </p>
+            <p id="estimatorSub" class="mt-6 text-sm text-paper/70">
+              Seleziona marca e intervento per una stima dedicata alla tua auto.
+            </p>
+            <div class="mt-8 border-t border-paper/15 pt-6 flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 bg-orange flex items-center justify-center text-white text-[11px] font-black">✓</span>
+              <p class="text-sm text-paper/85">
+                <span class="font-bold text-paper">Incluso:</span> Diagnosi OBD2 + Garanzia 12 Mesi
+              </p>
             </div>
           </div>
-
-          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-2 mb-1 font-display">
-                <span class="relative flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-                <span>STIMA CONSEGNA: <strong id="estimatorTime" class="text-ink">Consegna in 24 ore</strong></span>
-              </div>
-              <div class="text-xs text-ink/65 font-medium">
-                Incluso: <span class="text-ink font-semibold">Diagnosi OBD2 + Garanzia 12 Mesi</span>
-              </div>
-            </div>
-
-            <button onclick="triggerEstimatedBooking()" class="h-12 px-7 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-xs shadow-lg shadow-brand/20 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer">
-              <span>Prenota questo intervento</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
-          </div>
+          <button
+            data-testid="calc-book-action-button"
+            onclick="triggerEstimatedBooking()"
+            class="group w-full bg-orange hover:bg-orange-deep text-white font-bold px-7 py-5 text-sm uppercase tracking-widest transition-colors flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <span>Prenota questo intervento</span>
+            <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -810,8 +741,16 @@ require_once __DIR__ . '/includes/header.php';
 
   <script>
     function updateEstimatorResult() {
-      const service = document.getElementById('estimatorService').value;
+      const brand = document.getElementById('estimatorBrand').value;
+      const serviceEl = document.getElementById('estimatorService');
+      const service = serviceEl.value;
+      const serviceText = serviceEl.options[serviceEl.selectedIndex].text;
       const timeElem = document.getElementById('estimatorTime');
+      const brandLabel = document.getElementById('estimatorBrandLabel');
+      const subElem = document.getElementById('estimatorSub');
+
+      brandLabel.textContent = brand ? 'Stima consegna · ' + brand : 'Stima consegna';
+
       if (service === 'tagliando') {
         timeElem.textContent = 'Consegna in 24 ore';
       } else if (service === 'diagnosi') {
@@ -823,6 +762,10 @@ require_once __DIR__ . '/includes/header.php';
       } else {
         timeElem.textContent = 'Consegna in 24-48 ore';
       }
+
+      subElem.textContent = brand
+        ? 'Per la tua ' + brand + ': ' + serviceText.toLowerCase() + '.'
+        : 'Seleziona marca e intervento per una stima dedicata alla tua auto.';
     }
     function triggerEstimatedBooking() {
       const sel = document.getElementById('estimatorService');
@@ -832,151 +775,118 @@ require_once __DIR__ . '/includes/header.php';
   </script>
 
   <!-- =========================================================
-       4. ABOUT SECTION (Real Store Photos + Parallax Depth)
+       4. ABOUT SECTION (03 / CHI SIAMO)
        ========================================================= -->
-  <section id="chi-siamo" class="py-24 lg:py-32 bg-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
+  <section id="chi-siamo" data-testid="about-us-section" class="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 relative">
+          <div class="relative">
+            <img
+              src="assets/store/workshop-audi-porsche.webp"
+              alt="Interno officina HK Garage con Audi e Porsche"
+              loading="lazy"
+              class="w-full h-[340px] sm:h-[460px] object-cover border border-techline"
+            />
+            <img
+              src="assets/store/store-signage-corner.webp"
+              alt="Sede HK Garage Villa Landri insegna ufficiale"
+              loading="lazy"
+              class="absolute -bottom-10 -right-4 sm:-right-8 w-40 sm:w-56 aspect-[4/3] object-cover border-4 border-paper shadow-xl"
+            />
+            <span class="absolute top-3 left-3 w-5 h-5 border-l border-t border-orange pointer-events-none"></span>
+            <span class="absolute top-3 right-3 w-5 h-5 border-r border-t border-orange pointer-events-none"></span>
+          </div>
 
-        <!-- Real Store Image Grid with Parallax -->
-        <div class="relative">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-4" data-speed="0.92" data-lag="0.12">
-              <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
-                <img
-                  src="assets/store/workshop-audi-porsche.webp"
-                  alt="Interno officina HK Garage con Audi e Porsche"
-                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  decoding="async"
-                />
-              </div>
-              <div class="aspect-square rounded-3xl bg-ink text-white p-6 flex flex-col justify-between shadow-lg">
-                <div class="text-6xl font-display font-black text-brand tabular-nums stat-counter" data-target="10" data-suffix="+" data-decimals="0">10+</div>
-                <div class="text-sm font-medium text-white/80 leading-snug">Anni di esperienza sul campo, tra passione e tecnologia.</div>
+          <div class="mt-16 flex gap-6 sm:gap-10">
+            <div class="flex items-center gap-4">
+              <span class="w-14 h-14 bg-ink text-orange font-display font-black text-2xl flex items-center justify-center">H</span>
+              <div>
+                <p class="font-display font-extrabold uppercase text-xl leading-none">Harshit</p>
+                <p class="mono-label text-[9px] text-inkmut mt-1.5">Meccanico certificato</p>
               </div>
             </div>
-            <div class="space-y-4 mt-10" data-speed="1.08" data-lag="0.24">
-              <div class="aspect-square rounded-3xl bg-brand text-white p-6 flex flex-col justify-between shadow-lg">
-                <div class="text-xs font-bold uppercase tracking-wider text-white/80">Fondatori</div>
-                <div>
-                  <div class="text-2xl font-display font-black leading-tight">Harshit<br />&amp; Karan</div>
-                  <div class="text-xs font-semibold text-white/80 mt-1">Meccanici certificati</div>
-                </div>
-              </div>
-              <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
-                <img
-                  src="assets/store/store-signage-corner.webp"
-                  alt="Sede HK Garage Villa Landri insegna ufficiale"
-                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  decoding="async"
-                />
+            <div class="flex items-center gap-4">
+              <span class="w-14 h-14 bg-ink text-orange font-display font-black text-2xl flex items-center justify-center">K</span>
+              <div>
+                <p class="font-display font-extrabold uppercase text-xl leading-none">Karan</p>
+                <p class="mono-label text-[9px] text-inkmut mt-1.5">Meccanico certificato</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Text Side -->
-        <div data-scroll-depth="-18">
-          <div class="inline-flex items-center gap-2 mb-4">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CHI SIAMO</span>
+        <div class="lg:col-span-7">
+          <div class="mb-8">
+            <div class="mb-4 flex items-center gap-4">
+              <span class="mono-label text-[11px] text-orange">03 / Chi siamo</span>
+              <span class="h-px flex-1 bg-ink/15"></span>
+            </div>
+            <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+              Un'officina fatta da meccanici, per automobilisti
+            </h2>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
-            Un'officina fatta da meccanici, per automobilisti
-          </h2>
-          <p class="text-ink/75 text-base leading-relaxed mb-8 font-normal italic">
-            HK Garage nasce dalla passione di Harshit e Karan per il mondo dell'auto.
-            Dal 2024 ci prendiamo cura dei veicoli dei nostri clienti, con un approccio che unisce competenza tecnica, tecnologia diagnostica
-            di ultima generazione e un rapporto umano diretto.
+
+          <p class="text-base sm:text-lg leading-relaxed text-inkmid max-w-2xl">
+            HK Garage nasce dalla passione di Harshit e Karan per il mondo dell'auto. Dal 2024 ci
+            prendiamo cura dei veicoli dei nostri clienti, con un approccio che unisce competenza
+            tecnica, tecnologia diagnostica di ultima generazione e un rapporto umano diretto.
           </p>
 
-          <ul class="space-y-4 mb-10 services-perspective">
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-100">
-              <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-1 pointer-events-none"></span>
-                <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
-                  <svg class="w-3.5 h-3.5 stroke-white fill-none stroke-[3]" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </div>
-              </div>
-              <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Meccanici certificati e continuamente formati</span>
-            </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-200">
-              <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-2 pointer-events-none"></span>
-                <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
-                  <svg class="w-3.5 h-3.5 stroke-white fill-none stroke-[3]" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </div>
-              </div>
-              <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Preventivi trasparenti prima di ogni intervento</span>
-            </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-300">
-              <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-3 pointer-events-none"></span>
-                <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
-                  <svg class="w-3.5 h-3.5 stroke-white fill-none stroke-[3]" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </div>
-              </div>
-              <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Ricambi originali o equivalenti di qualità OEM</span>
-            </li>
-            <li class="flex items-start gap-3.5 group/item reveal-envelope delay-400">
-              <div class="relative flex items-center justify-center w-6 h-6 flex-shrink-0 mt-0.5">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-brand/35 live-tick-pulse-4 pointer-events-none"></span>
-                <div class="relative w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shadow-sm live-tick-badge transition-transform duration-200 group-hover/item:scale-110">
-                  <svg class="w-3.5 h-3.5 stroke-white fill-none stroke-[3]" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </div>
-              </div>
-              <span class="text-ink font-semibold text-base italic leading-tight mt-0.5 group-hover/item:text-brand transition-colors">Garanzia scritta 12 mesi su ogni riparazione</span>
-            </li>
-          </ul>
-
-          <div id="chiSiamoStats" class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-ink/10">
-            <div>
-              <div class="font-display font-black text-3xl text-ink tabular-nums stat-counter" data-target="10" data-suffix="+" data-decimals="0">10+</div>
-              <div class="text-xs font-semibold text-ink/60 mt-1">Anni esperienza</div>
+          <div class="mt-10 grid sm:grid-cols-2 gap-5">
+            <div class="flex items-start gap-4 bg-white border border-techline p-5 h-full">
+              <i class="fa-solid fa-shield-halved text-orange mt-0.5 text-lg shrink-0"></i>
+              <p class="text-sm font-semibold text-ink leading-snug">Meccanici certificati e continuamente formati</p>
             </div>
-            <div>
-              <div class="font-display font-black text-3xl text-ink tabular-nums stat-counter" data-target="2000" data-suffix="+" data-decimals="0">2000+</div>
-              <div class="text-xs font-semibold text-ink/60 mt-1">Clienti felici</div>
+            <div class="flex items-start gap-4 bg-white border border-techline p-5 h-full">
+              <i class="fa-solid fa-file-invoice text-orange mt-0.5 text-lg shrink-0"></i>
+              <p class="text-sm font-semibold text-ink leading-snug">Preventivi trasparenti prima di ogni intervento</p>
             </div>
-            <div>
-              <div class="font-display font-black text-3xl text-ink tabular-nums stat-counter" data-target="48" data-suffix="h" data-decimals="0">48h</div>
-              <div class="text-xs font-semibold text-ink/60 mt-1">Media consegna</div>
+            <div class="flex items-start gap-4 bg-white border border-techline p-5 h-full">
+              <i class="fa-solid fa-gears text-orange mt-0.5 text-lg shrink-0"></i>
+              <p class="text-sm font-semibold text-ink leading-snug">Ricambi originali o equivalenti di qualità OEM</p>
             </div>
-            <div>
-              <div class="font-display font-black text-3xl text-brand tabular-nums stat-counter" data-target="4.9" data-suffix="" data-decimals="1">4.9</div>
-              <div class="text-xs font-semibold text-ink/60 mt-1">Stelle Google</div>
+            <div class="flex items-start gap-4 bg-white border border-techline p-5 h-full">
+              <i class="fa-solid fa-award text-orange mt-0.5 text-lg shrink-0"></i>
+              <p class="text-sm font-semibold text-ink leading-snug">Garanzia scritta 12 mesi su ogni riparazione</p>
             </div>
           </div>
         </div>
+      </div>
 
+      <div class="mt-20 sm:mt-28 border-y border-ink/15 grid grid-cols-2 lg:grid-cols-4">
+        <div class="px-6 py-10 sm:py-14">
+          <p class="font-display font-black text-5xl sm:text-6xl text-ink leading-none tabular-nums stat-counter" data-target="2000" data-suffix="+" data-decimals="0">2000+</p>
+          <p class="mono-label text-[10px] text-inkmut mt-3">Clienti felici</p>
+        </div>
+        <div class="px-6 py-10 sm:py-14 border-l border-ink/15">
+          <p class="font-display font-black text-5xl sm:text-6xl text-ink leading-none tabular-nums stat-counter" data-target="12" data-suffix="" data-decimals="0">12</p>
+          <p class="mono-label text-[10px] text-inkmut mt-3">Mesi di garanzia scritta</p>
+        </div>
+        <div class="px-6 py-10 sm:py-14 border-t lg:border-t-0 lg:border-l border-ink/15">
+          <p class="font-display font-black text-5xl sm:text-6xl text-ink leading-none tabular-nums stat-counter" data-target="24" data-suffix="h" data-decimals="0">24h</p>
+          <p class="mono-label text-[10px] text-inkmut mt-3">Media consegna</p>
+        </div>
+        <div class="px-6 py-10 sm:py-14 border-l border-t lg:border-t-0 border-ink/15">
+          <p class="font-display font-black text-5xl sm:text-6xl text-ink leading-none tabular-nums stat-counter" data-target="4.9" data-suffix="" data-decimals="1">4.9</p>
+          <p class="mono-label text-[10px] text-inkmut mt-3">Stelle Google</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       5. STORE & WORKSHOP GALLERY (100% Real Client Photos)
+       5. GALLERY SECTION (04 / LA NOSTRA OFFICINA)
        ========================================================= -->
-  <section id="galleria" class="py-24 lg:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-      <div class="text-center mb-14" data-scroll-depth="-20">
-        <div class="inline-flex items-center gap-2 mb-4 justify-center">
-          <span class="w-8 h-1 bg-brand rounded-full"></span>
-          <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">LA NOSTRA OFFICINA</span>
-          <span class="w-8 h-1 bg-brand rounded-full"></span>
-        </div>
-        <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight max-w-3xl mx-auto">
-           La nostra officina da vicino
-        </h2>
+  <section id="galleria" data-testid="workshop-gallery-section" class="scroll-mt-20 py-20 sm:py-28 bg-papercard/60 border-y border-ink/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 sm:mb-16 flex items-center gap-4">
+        <span class="mono-label text-[11px] text-orange">04 / La nostra officina</span>
+        <span class="h-px flex-1 bg-ink/15"></span>
       </div>
+      <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl mb-12 sm:mb-16">
+        La nostra officina<br />da vicino
+      </h2>
 
       <?php
       $featuredGalleryFiles = array_values(array_filter([
@@ -994,509 +904,305 @@ require_once __DIR__ . '/includes/header.php';
         $folderGalleryFiles = [];
       }
 
-      $galleryFiles = array_merge($featuredGalleryFiles, $folderGalleryFiles);
-      $perPage = 8;
-      $galleryPages = !empty($galleryFiles) ? array_chunk($galleryFiles, $perPage) : [];
-      $totalGalleryPages = count($galleryPages);
-
-      // Fixed-size frame bento layouts so every frame has identical outer dimensions
-      // while each photo inside has a distinct width & height.
-      $bentoLayouts8A = [
-        'col-span-3 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-4',
-        'col-span-3 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-1 lg:row-span-2',
-        'col-span-3 row-span-1 lg:col-start-10 lg:col-span-3 lg:row-start-1 lg:row-span-3',
-        'col-span-2 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-3 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-10 lg:col-span-3 lg:row-start-4 lg:row-span-3',
-        'col-span-2 row-span-2 lg:col-start-1 lg:col-span-2 lg:row-start-5 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-3 lg:col-span-3 lg:row-start-5 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-5 lg:row-span-2',
-      ];
-      $bentoLayouts8B = [
-        'col-span-3 row-span-2 lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:row-span-4',
-        'col-span-3 row-span-1 lg:col-start-4 lg:col-span-4 lg:row-start-1 lg:row-span-2',
-        'col-span-3 row-span-1 lg:col-start-1 lg:col-span-3 lg:row-start-1 lg:row-span-3',
-        'col-span-2 row-span-1 lg:col-start-4 lg:col-span-4 lg:row-start-3 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-1 lg:col-span-3 lg:row-start-4 lg:row-span-3',
-        'col-span-2 row-span-2 lg:col-start-4 lg:col-span-3 lg:row-start-5 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-7 lg:col-span-4 lg:row-start-5 lg:row-span-2',
-        'col-span-2 row-span-1 lg:col-start-11 lg:col-span-2 lg:row-start-5 lg:row-span-2',
-      ];
-      $bentoLayoutsByCount = [
-        1 => ['col-span-6 row-span-4 lg:col-start-1 lg:col-span-12 lg:row-start-1 lg:row-span-6'],
-        2 => [
-          'col-span-6 row-span-2 lg:col-start-1 lg:col-span-7 lg:row-start-1 lg:row-span-6',
-          'col-span-6 row-span-2 lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:row-span-6',
-        ],
-        3 => [
-          'col-span-6 row-span-2 lg:col-start-1 lg:col-span-6 lg:row-start-1 lg:row-span-6',
-          'col-span-3 row-span-2 lg:col-start-7 lg:col-span-6 lg:row-start-1 lg:row-span-3',
-          'col-span-3 row-span-2 lg:col-start-7 lg:col-span-6 lg:row-start-4 lg:row-span-3',
-        ],
-        4 => [
-          'col-span-3 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-6',
-          'col-span-3 row-span-2 lg:col-start-6 lg:col-span-7 lg:row-start-1 lg:row-span-3',
-          'col-span-3 row-span-2 lg:col-start-6 lg:col-span-3 lg:row-start-4 lg:row-span-3',
-          'col-span-3 row-span-2 lg:col-start-9 lg:col-span-4 lg:row-start-4 lg:row-span-3',
-        ],
-        5 => [
-          'col-span-3 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-4',
-          'col-span-3 row-span-2 lg:col-start-6 lg:col-span-4 lg:row-start-1 lg:row-span-3',
-          'col-span-2 row-span-2 lg:col-start-10 lg:col-span-3 lg:row-start-1 lg:row-span-6',
-          'col-span-2 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-5 lg:row-span-2',
-          'col-span-2 row-span-2 lg:col-start-6 lg:col-span-4 lg:row-start-4 lg:row-span-3',
-        ],
-        6 => [
-          'col-span-3 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-4',
-          'col-span-3 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-1 lg:row-span-3',
-          'col-span-3 row-span-1 lg:col-start-10 lg:col-span-3 lg:row-start-1 lg:row-span-3',
-          'col-span-2 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-5 lg:row-span-2',
-          'col-span-2 row-span-2 lg:col-start-6 lg:col-span-3 lg:row-start-4 lg:row-span-3',
-          'col-span-2 row-span-2 lg:col-start-9 lg:col-span-4 lg:row-start-4 lg:row-span-3',
-        ],
-        7 => [
-          'col-span-3 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-4',
-          'col-span-3 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-1 lg:row-span-2',
-          'col-span-3 row-span-1 lg:col-start-10 lg:col-span-3 lg:row-start-1 lg:row-span-3',
-          'col-span-2 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-3 lg:row-span-2',
-          'col-span-2 row-span-1 lg:col-start-10 lg:col-span-3 lg:row-start-4 lg:row-span-3',
-          'col-span-2 row-span-2 lg:col-start-1 lg:col-span-5 lg:row-start-5 lg:row-span-2',
-          'col-span-4 row-span-1 lg:col-start-6 lg:col-span-4 lg:row-start-5 lg:row-span-2',
-        ],
+      $galleryFiles = array_slice(array_merge($featuredGalleryFiles, $folderGalleryFiles), 0, 12);
+      $spans = [
+        'col-span-2 row-span-2', '', '', 'row-span-2', '', 'col-span-2',
+        '', '', 'row-span-2', '', '', 'col-span-2'
       ];
       ?>
 
-      <div id="galleryViewport" class="relative w-full h-[460px] sm:h-[560px] lg:h-[640px] overflow-hidden" data-lag="0.14">
-        <?php foreach ($galleryPages as $pageIdx => $pageFiles):
-          $pageCount = count($pageFiles);
-          if ($pageCount === 8) {
-            $slotClasses = ($pageIdx % 2 === 0) ? $bentoLayouts8A : $bentoLayouts8B;
-          } else {
-            $slotClasses = $bentoLayoutsByCount[$pageCount] ?? $bentoLayouts8A;
-          }
-          $activeClasses = $pageIdx === 0
-            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto z-10'
-            : 'opacity-0 scale-[0.98] translate-y-2 pointer-events-none z-0';
+      <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[190px] lg:auto-rows-[210px] gap-3">
+        <?php foreach ($galleryFiles as $gi => $filePath):
+          $relPath = str_replace(__DIR__ . '/', '', $filePath);
+          $spanCls = $spans[$gi % count($spans)];
+          $numLabel = str_pad((string)($gi + 1), 2, '0', STR_PAD_LEFT);
+          $caption = 'HK Garage Villa Landri · Area Operativa ' . $numLabel;
         ?>
-          <div
-            data-gallery-page="<?php echo $pageIdx; ?>"
-            aria-hidden="<?php echo $pageIdx === 0 ? 'false' : 'true'; ?>"
-            class="absolute inset-0 grid grid-cols-6 grid-rows-4 lg:grid-cols-12 lg:grid-rows-6 gap-3 sm:gap-4 w-full h-full transition-all duration-700 ease-out <?php echo $activeClasses; ?>"
+          <figure
+            onclick="openLightbox('<?php echo htmlspecialchars($relPath, ENT_QUOTES); ?>', '<?php echo htmlspecialchars($caption, ENT_QUOTES); ?>')"
+            class="group relative overflow-hidden border border-techline bg-white cursor-pointer <?php echo $spanCls; ?>"
           >
-            <?php foreach ($pageFiles as $localIdx => $filePath):
-              $globalIdx = ($pageIdx * $perPage) + $localIdx;
-              $dims = @getimagesize($filePath);
-              $wAttr = $dims ? (int)$dims[0] : 1200;
-              $hAttr = $dims ? (int)$dims[1] : 900;
-              $relUrl = ltrim(str_replace(__DIR__, '', $filePath), '/');
-              $title = 'HK Garage Officina · Foto ' . str_pad((string)($globalIdx + 1), 2, '0', STR_PAD_LEFT);
-              $slotClass = $slotClasses[$localIdx] ?? 'col-span-2 row-span-1 lg:col-span-3 lg:row-span-2';
-            ?>
-              <button
-                type="button"
-                onclick="openLightbox('<?php echo htmlspecialchars($relUrl, ENT_QUOTES); ?>', '<?php echo htmlspecialchars($title, ENT_QUOTES); ?>')"
-                class="hk-tilt-card relative group block w-full h-full <?php echo $slotClass; ?> overflow-hidden rounded-2xl bg-neutral-100 border border-ink/10 shadow-sm hover:shadow-xl focus:outline-none cursor-pointer"
-                data-scroll-card="<?php echo $localIdx % 4; ?>"
-              >
-                <img
-                  src="<?php echo htmlspecialchars($relUrl); ?>"
-                  alt="<?php echo htmlspecialchars($title); ?>"
-                  width="<?php echo $wAttr; ?>"
-                  height="<?php echo $hAttr; ?>"
-                  class="w-full h-full block object-cover group-hover:scale-105 transition-transform duration-700"
-                  decoding="async"
-                />
-              </button>
-            <?php endforeach; ?>
-          </div>
+            <img
+              src="<?php echo htmlspecialchars($relPath); ?>"
+              alt="<?php echo htmlspecialchars($caption); ?>"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent pt-10 pb-3 px-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+              <p class="mono-label text-[9px] text-paper/90">HK Garage Officina · Foto <?php echo $numLabel; ?></p>
+              <p class="text-paper text-xs font-semibold mt-1"><?php echo htmlspecialchars($caption); ?></p>
+            </figcaption>
+            <span class="absolute top-2 left-2 mono-label text-[8px] text-paper bg-ink/70 px-2 py-1">
+              <?php echo $numLabel; ?>
+            </span>
+          </figure>
         <?php endforeach; ?>
       </div>
-
-      <?php if ($totalGalleryPages > 1): ?>
-        <div class="mt-10 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            id="galleryPrevBtn"
-            aria-label="Foto precedenti"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-left text-sm"></i>
-          </button>
-
-          <div id="galleryDots" class="flex items-center gap-2 px-2" role="tablist" aria-label="Pagine galleria">
-            <?php for ($p = 0; $p < $totalGalleryPages; $p++): ?>
-              <button
-                type="button"
-                data-gallery-dot="<?php echo $p; ?>"
-                aria-label="Vai alla pagina <?php echo $p + 1; ?> della galleria"
-                aria-selected="<?php echo $p === 0 ? 'true' : 'false'; ?>"
-                class="h-2.5 rounded-full transition-all duration-300 cursor-pointer <?php echo $p === 0 ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40'; ?>"
-              ></button>
-            <?php endfor; ?>
-          </div>
-
-          <button
-            type="button"
-            id="galleryNextBtn"
-            aria-label="Foto successive"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </div>
-      <?php endif; ?>
-
     </div>
   </section>
 
   <!-- =========================================================
-       6. TESTIMONIALS SECTION
-       ========================================================= -->å
-  <section id="recensioni" class="py-24 lg:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-      <div class="grid lg:grid-cols-12 gap-8 mb-10 items-end" data-scroll-depth="-18">
-        <div class="lg:col-span-6">
-          <div class="inline-flex items-center gap-2 mb-4">
-            <span class="w-8 h-1 bg-brand ~rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">RECENSIONI VERIFICATE</span>
+       6. REVIEWS SECTION (05 / RECENSIONI VERIFICATE - 3-Col Vertical Scroll)
+       ========================================================= -->
+  <section id="recensioni" data-testid="google-reviews-section" class="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-[1fr_auto] gap-10 items-end mb-12 sm:mb-16">
+        <div>
+          <div class="mb-4 flex items-center gap-4">
+            <span class="mono-label text-[11px] text-orange">05 / Recensioni verificate</span>
+            <span class="h-px flex-1 bg-ink/15"></span>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
-          I clienti tornano, e portano anche gli amici
+          <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+            I clienti tornano,<br />e portano anche gli amici
           </h2>
         </div>
-        <div class="lg:col-span-6 flex items-center justify-start lg:justify-end">
-          <div class="flex items-center gap-4">
-            <div class="text-5xl sm:text-6xl font-display font-black text-brand leading-none tracking-tight">4.9</div>
-            <div class="border-l border-ink/10 pl-4">
-              <div class="flex gap-1 text-amber-400 text-sm mb-1">
+
+        <div class="pb-2">
+          <div data-testid="google-rating-score-badge" class="flex items-center gap-6 border border-techline bg-white p-6">
+            <p class="font-display font-black text-6xl leading-none text-ink">4.9</p>
+            <div>
+              <div class="flex gap-0.5 text-orange text-xs">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               </div>
-              <div class="text-sm sm:text-base font-bold font-display text-ink">Recensioni Google</div>
-              <div class="text-xs text-ink/60 font-medium">100% recensioni autentiche a 5 stelle</div>
+              <p class="mono-label text-[9px] text-inkmut mt-2">Recensioni Google</p>
+              <p class="text-[11px] text-inkmut mt-1">100% recensioni autentiche a 5 stelle</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Testimonials JS Ticker (Smooth Left & Right Edge Fade) -->
-      <div
-        id="reviewsWrapper"
-        class="overflow-hidden w-full py-4"
-        style="cursor:default; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);"
-        data-lag="0.16"
-      >
-        <div id="reviewsCarousel" class="flex items-stretch gap-6" style="width:max-content;will-change:transform;">
-          <?php
-          $testimonials = [
-            [
-              'name' => "Jimmy Jansen van 't Land",
-              'detail' => '3 recensioni · 3 foto',
-              'date' => '2 mesi fa',
-              'rating' => 5,
-              'text' => "Abbiamo avuto problemi con il nostro camper a noleggio per l'usura di alcune parti del motore. Siamo arrivati senza preavviso e ci hanno aiutato subito. Parlano benissimo inglese e ci hanno dedicato tutto il tempo necessario, anche dopo le 17:00 e di sabato! Ci hanno persino offerto la pizza e un passaggio gratuito a Bergamo. Hanno preso sul serio le nostre preoccupazioni, con prezzi onesti per il lavoro svolto. Grazie mille per averci rimesso in viaggio!",
-              'initial' => 'JJ'
-            ],
-            [
-              'name' => 'Giuseppe Mangiola',
-              'detail' => '1 recensione',
-              'date' => '5 mesi fa',
-              'rating' => 5,
-              'text' => 'Conosco da anni questi meccanici, seri e professionali ma sopratutto BRAVI in quello che fanno, super consigliati se cercate competenza e qualità.',
-              'initial' => 'GM'
-            ],
-            [
-              'name' => 'Parminder Singh',
-              'detail' => '1 recensione',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Ho avuto un’ottima esperienza con questi meccanici: professionali, veloci e sempre disponibili a spiegare con chiarezza il lavoro svolto. Hanno individuato subito il problema e lo hanno risolto in tempi brevi, con costi onesti e senza sorprese. L’officina è ben organizzata e trasmette fiducia già dal primo contatto. Consiglio vivamente a chi cerca serietà, competenza e cortesia: finalmente dei meccanici di cui ci si può fidare!',
-              'initial' => 'PS'
-            ],
-            [
-              'name' => 'Navkaranjot Singh',
-              'detail' => '2 recensioni · 1 foto',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => "Officina super consigliata! Lavorano in modo impeccabile, sono seri, onesti e trasparenti, soprattutto quando si tratta di costi. Ti spiegano sempre bene cosa c'è da fare e perché, senza mai cercare di 'allungare il conto'. Si vede che ci tengono al cliente e alla qualità del lavoro. Mi sono sempre trovato benissimo, sia per interventi piccoli che per riparazioni più importanti. Bravi davvero!",
-              'initial' => 'NS'
-            ],
-            [
-              'name' => 'Mirko Fontana',
-              'detail' => '16 recensioni',
-              'date' => '4 mesi fa',
-              'rating' => 5,
-              'text' => 'Provata x caso con buone aspettative, risultato ottima esperienza oltre le aspettative, bravi competenti e ONESTI. Bravi.',
-              'initial' => 'MF'
-            ],
-            [
-              'name' => 'Monica Chamba',
-              'detail' => 'Local Guide · 20 recensioni',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Officina aperta da poco, ma con tanti servizi che non offrono nemmeno officine aperte da molto tempo. Fanno tutti i lavori di meccatronica, gomme, revisioni, manutenzioni ordinarie e straordinarie in modo preciso e veloce. Inoltre ho fatto lavare la mia macchina internamente ed esternamente, servizio più che ottimo!! Danno la macchina di cortesia e offrono anche il ritiro e consegna a domicilio! Sempre disponibili, gentili, educati e professionali! Li consiglio ad occhi chiusi!',
-              'initial' => 'MC'
-            ],
-            [
-              'name' => 'Chiara Costanzo',
-              'detail' => '6 recensioni',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => "Bravissimi!!!! Era un anno che cercavo un buon meccanico per l'Aixam di mia mamma, e tramite una mia amica mi ha consigliato loro! Finalmente ho trovato delle persone competenti e oneste e mi hanno risolto il problema che nessuno c'era riuscito prima dopo i milioni di meccanici che avevo consultato! Consigliatissimi! Grazie!!!",
-              'initial' => 'CC'
-            ],
-            [
-              'name' => 'Amardeep Singh',
-              'detail' => '1 recensione',
-              'date' => '2 anni fa',
-              'rating' => 5,
-              'text' => 'Bravissimi ragazzi, con tanta voglia di lavorare con esperienza e sono molto affidabili. Prezzi bassi. Ho una Audi A3 e una Matiz che ormai porto giù per fare tutto: tagliando, revisione, gomme, parte elettrica ecc. Mi danno pure la macchina di cortesia quindi top. 👍👍💪💪',
-              'initial' => 'AS'
-            ],
-            [
-              'name' => 'Harnek Lal',
-              'detail' => '2 recensioni',
-              'date' => '11 mesi fa',
-              'rating' => 5,
-              'text' => 'Ottima esperienza con i ragazzi, sono molto in gamba. Bravi.',
-              'initial' => 'HL'
-            ],
-            [
-              'name' => 'Petru Moraru',
-              'detail' => '2 recensioni',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Consiglio vivamente HK GARAGE: il miglior meccanico mai conosciuto, sempre serio, preciso e con prezzi onesti. 🤯🤯🤯🥳🥳🥳',
-              'initial' => 'PM'
-            ],
-            [
-              'name' => 'Graziano Andriani',
-              'detail' => '6 recensioni · 6 foto',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Ottimo meccanico, personale gentile e pronto a risolvere ogni problematica nel breve tempo possibile. Consigliatissimo!!!',
-              'initial' => 'GA'
-            ],
-            [
-              'name' => 'Yawo Teti',
-              'detail' => '1 recensione',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Persone competenti e oneste, sempre disponibili. Complimenti davvero! Posto consigliatissimo!',
-              'initial' => 'YT'
-            ],
-            [
-              'name' => 'Calogero Marotta',
-              'detail' => '7 recensioni · 2 foto',
-              'date' => '2 anni fa',
-              'rating' => 5,
-              'text' => "Ragazzi affidabili professionalmente preparati, e con tanta voglia di lavorare, onesti e molto educati, con equilibrio di responso prima di sostituire l'inconveniente che presenta il veicolo. Continuate così!",
-              'initial' => 'CM'
-            ],
-            [
-              'name' => 'Muhammad Ali',
-              'detail' => '1 recensione',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Veloci sui tempi e disponibili, bravi sulla qualità e soprattutto la chiarezza sui lavori fatti. Grazie, siete stati veloci e gentili.',
-              'initial' => 'MA'
-            ],
-            [
-              'name' => 'Houda Ben Ahmed',
-              'detail' => '1 recensione · 2 foto',
-              'date' => '1 anno fa',
-              'rating' => 5,
-              'text' => 'Bravissimi nel loro lavoro, gentili e disponibili. Consiglio vivamente questa officina per un servizio eccellente!',
-              'initial' => 'HB'
-            ]
-          ];
-          $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
-          foreach ($loopTestimonials as $tIdx => $t):
-          ?>
-            <div class="w-[300px] sm:w-[390px] flex-shrink-0 p-6 sm:p-7 rounded-[28px] bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-5">
-                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-ink/10">
-                    <i class="fa-brands fa-google text-brand text-xs"></i>
-                    <div class="flex gap-0.5 text-amber-400 text-[11px]">
-                      <?php for($i=0;$i<$t['rating'];$i++): ?><i class="fa-solid fa-star"></i><?php endfor; ?>
+      <?php
+      $allReviews = [
+        [
+          'name' => "Jimmy Jansen van 't Land",
+          'meta' => '3 recensioni · 3 foto',
+          'when' => '2 mesi fa',
+          'text' => "“Abbiamo avuto problemi con il nostro camper a noleggio per l'usura di alcune parti del motore. Siamo arrivati senza preavviso e ci hanno aiutato subito. Parlano benissimo inglese e ci hanno dedicato tutto il tempo necessario, anche dopo le 17:00 e di sabato! Ci hanno persino offerto la pizza e un passaggio gratuito a Bergamo. Hanno preso sul serio le nostre preoccupazioni, con prezzi onesti per il lavoro svolto. Grazie mille per averci rimesso in viaggio!”",
+          'initials' => 'JJ'
+        ],
+        [
+          'name' => 'Giuseppe Mangiola',
+          'meta' => '1 recensione',
+          'when' => '5 mesi fa',
+          'text' => '“Conosco da anni questi meccanici, seri e professionali ma sopratutto BRAVI in quello che fanno, super consigliati se cercate competenza e qualità.”',
+          'initials' => 'GM'
+        ],
+        [
+          'name' => 'Parminder Singh',
+          'meta' => '1 recensione',
+          'when' => '1 anno fa',
+          'text' => '“Ho avuto un’ottima esperienza con questi meccanici: professionali, veloci e sempre disponibili a spiegare con chiarezza il lavoro svolto. Hanno individuato subito il problema e lo hanno risolto in tempi brevi, con costi onesti e senza sorprese.”',
+          'initials' => 'PS'
+        ],
+        [
+          'name' => 'Navkaranjot Singh',
+          'meta' => '2 recensioni · 1 foto',
+          'when' => '1 anno fa',
+          'text' => "“Officina super consigliata! Lavorano in modo impeccabile, sono seri, onesti e trasparenti, soprattutto quando si tratta di costi. Ti spiegano sempre bene cosa c'è da fare e perché, senza mai cercare di 'allungare il conto'. Bravi davvero!”",
+          'initials' => 'NS'
+        ],
+        [
+          'name' => 'Mirko Fontana',
+          'meta' => '16 recensioni',
+          'when' => '4 mesi fa',
+          'text' => '“Provata x caso con buone aspettative, risultato ottima esperienza oltre le aspettative, bravi competenti e ONESTI. Bravi.”',
+          'initials' => 'MF'
+        ],
+        [
+          'name' => 'Monica Chamba',
+          'meta' => 'Local Guide · 20 recensioni',
+          'when' => '1 anno fa',
+          'text' => '“Officina aperta da poco, ma con tanti servizi che non offrono nemmeno officine aperte da molto tempo. Fanno tutti i lavori di meccatronica, gomme, revisioni, manutenzioni ordinarie e straordinarie in modo preciso e veloce. Li consiglio ad occhi chiusi!”',
+          'initials' => 'MC'
+        ],
+        [
+          'name' => 'Chiara Costanzo',
+          'meta' => '6 recensioni',
+          'when' => '1 anno fa',
+          'text' => "“Bravissimi!!!! Era un anno che cercavo un buon meccanico per l'Aixam di mia mamma! Finalmente ho trovato delle persone competenti e oneste e mi hanno risolto il problema che nessuno c'era riuscito prima! Consigliatissimi! Grazie!!!”",
+          'initials' => 'CC'
+        ],
+        [
+          'name' => 'Amardeep Singh',
+          'meta' => '1 recensione',
+          'when' => '2 anni fa',
+          'text' => '“Bravissimi ragazzi, con tanta voglia di lavorare con esperienza e sono molto affidabili. Prezzi bassi. Ho una Audi A3 e una Matiz che ormai porto giù per fare tutto: tagliando, revisione, gomme, parte elettrica ecc.”',
+          'initials' => 'AS'
+        ],
+        [
+          'name' => 'Harnek Lal',
+          'meta' => '2 recensioni',
+          'when' => '11 mesi fa',
+          'text' => '“Ottima esperienza con i ragazzi, sono molto in gamba. Bravi.”',
+          'initials' => 'HL'
+        ],
+        [
+          'name' => 'Petru Moraru',
+          'meta' => '2 recensioni',
+          'when' => '1 anno fa',
+          'text' => '“Consiglio vivamente HK GARAGE: il miglior meccanico mai conosciuto, sempre serio, preciso e con prezzi onesti. 🤯🤯🤯🥳🥳🥳”',
+          'initials' => 'PM'
+        ],
+        [
+          'name' => 'Graziano Andriani',
+          'meta' => '6 recensioni · 6 foto',
+          'when' => '1 anno fa',
+          'text' => '“Ottimo meccanico, personale gentile e pronto a risolvere ogni problematica nel breve tempo possibile. Consigliatissimo!!!”',
+          'initials' => 'GA'
+        ],
+        [
+          'name' => 'Yawo Teti',
+          'meta' => '1 recensione',
+          'when' => '1 anno fa',
+          'text' => '“Persone competenti e oneste, sempre disponibili. Complimenti davvero! Posto consigliatissimo!”',
+          'initials' => 'YT'
+        ],
+        [
+          'name' => 'Calogero Marotta',
+          'meta' => '7 recensioni · 2 foto',
+          'when' => '2 anni fa',
+          'text' => "“Ragazzi affidabili professionalmente preparati, e con tanta voglia di lavorare, onesti e molto educati, con equilibrio di responso prima di sostituire l'inconveniente che presenta il veicolo. Continuate così!”",
+          'initials' => 'CM'
+        ],
+        [
+          'name' => 'Muhammad Ali',
+          'meta' => '1 recensione',
+          'when' => '1 anno fa',
+          'text' => '“Veloci sui tempi e disponibili, bravi sulla qualità e soprattutto la chiarezza sui lavori fatti. Grazie, siete stati veloci e gentili.”',
+          'initials' => 'MA'
+        ],
+        [
+          'name' => 'Houda Ben Ahmed',
+          'meta' => '1 recensione · 2 foto',
+          'when' => '1 anno fa',
+          'text' => '“Bravissimi nel loro lavoro, gentili e disponibili. Consiglio vivamente questa officina per un servizio eccellente!”',
+          'initials' => 'HB'
+        ],
+      ];
+
+      $reviewCols = [
+        ['idx' => [0, 4, 6, 8, 13], 'dur' => '56s'],
+        ['idx' => [1, 3, 5, 9, 11], 'dur' => '70s'],
+        ['idx' => [2, 7, 10, 12, 14], 'dur' => '62s'],
+      ];
+      ?>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <?php foreach ($reviewCols as $col): ?>
+          <div class="hk-col hk-col-mask h-[520px] sm:h-[560px] overflow-hidden">
+            <div class="hk-col-track flex flex-col gap-5" style="--dur: <?php echo $col['dur']; ?>;">
+              <?php for ($rep = 0; $rep < 2; $rep++): ?>
+                <?php foreach ($col['idx'] as $rIdx):
+                  $r = $allReviews[$rIdx];
+                ?>
+                  <article class="bg-white border border-techline p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-3">
+                      <div class="flex gap-0.5 text-orange text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                      <span class="mono-label text-[9px] text-inkmut"><?php echo htmlspecialchars($r['when']); ?></span>
                     </div>
-                  </div>
-                  <span class="text-[11px] font-semibold text-ink/55 bg-ink/5 px-2.5 py-1 rounded-full"><?php echo htmlspecialchars($t['date']); ?></span>
-                </div>
-
-                <p class="text-ink/80 text-[13.5px] leading-relaxed mb-6 font-normal relative z-10">
-                  “<?php echo htmlspecialchars($t['text']); ?>”
-                </p>
-              </div>
-
-              <div class="flex items-center justify-between gap-3 pt-4 border-t border-ink/10">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-full bg-brand/10 border border-brand/20 text-brand flex items-center justify-center font-black text-xs font-display flex-shrink-0">
-                    <?php echo htmlspecialchars($t['initial']); ?>
-                  </div>
-                  <div class="overflow-hidden">
-                    <div class="font-bold text-ink text-sm font-display truncate"><?php echo htmlspecialchars($t['name']); ?></div>
-                    <div class="text-[11.5px] text-ink/55 font-medium truncate"><?php echo htmlspecialchars($t['detail']); ?></div>
-                  </div>
-                </div>
-                <span class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 text-[11px]" title="Recensione verificata">
-                  <i class="fa-solid fa-check"></i>
-                </span>
-              </div>
+                    <p class="mt-4 text-sm leading-relaxed text-inkmid"><?php echo htmlspecialchars($r['text']); ?></p>
+                    <div class="mt-5 flex items-center gap-3">
+                      <span class="w-9 h-9 bg-ink text-orange font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                        <?php echo htmlspecialchars($r['initials']); ?>
+                      </span>
+                      <div>
+                        <p class="text-sm font-bold text-ink leading-tight"><?php echo htmlspecialchars($r['name']); ?></p>
+                        <p class="mono-label text-[9px] text-inkmut mt-1"><?php echo htmlspecialchars($r['meta']); ?></p>
+                      </div>
+                    </div>
+                  </article>
+                <?php endforeach; ?>
+              <?php endfor; ?>
             </div>
-          <?php endforeach; ?>
-        </div>
+          </div>
+        <?php endforeach; ?>
       </div>
 
-      <!-- Carousel Controls & Google Review CTA -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mt-10">
-        <div class="flex items-center gap-3">
-          <button id="prevReviewBtn" class="w-12 h-12 rounded-full bg-[#FAF9F7] border border-ink/10 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer" aria-label="Recensione precedente">
-            <i class="fa-solid fa-chevron-left text-sm"></i>
-          </button>
-          <button id="nextReviewBtn" class="w-12 h-12 rounded-full bg-[#FAF9F7] border border-ink/10 text-ink hover:bg-brand hover:text-white hover:border-brand transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer" aria-label="Recensione successiva">
-            <i class="fa-solid fa-chevron-right text-sm"></i>
-          </button>
-        </div>
+      <div class="mt-12 flex justify-center">
         <a
           href="https://www.google.com/maps/place/HK+Garage/@45.6554684,9.7971691,695m/data=!3m1!1e3!4m8!3m7!1s0x47815b00124fe8af:0xbef1c6b9e3902cb4!8m2!3d45.6554647!4d9.799744!9m1!1b1!16s%2Fg%2F11v_4tctdn?entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D"
           target="_blank"
           rel="noopener noreferrer"
-          class="h-12 px-7 rounded-full bg-ink hover:bg-black text-white font-bold text-sm shadow-lg flex items-center gap-3 transition-all hover:scale-105 active:scale-95 group"
+          data-testid="write-google-review-button"
+          class="inline-flex items-center gap-3 border border-ink text-ink hover:bg-ink hover:text-paper font-bold px-7 py-4 text-sm uppercase tracking-widest transition-colors"
         >
-          <i class="fa-brands fa-google text-brand group-hover:scale-110 transition-transform"></i>
-          <span>Scrivi la tua recensione su Google</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/60 group-hover:text-white transition-colors"></i>
+          <i class="fa-solid fa-star text-xs"></i>
+          Scrivi la tua recensione su Google
         </a>
       </div>
-
     </div>
   </section>
 
   <!-- =========================================================
-       7. NEWS SECTION
+       7. NEWS SECTION (06 / NEWS & AGGIORNAMENTI)
        ========================================================= -->
-  <section id="news" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14" data-scroll-depth="-18">
-        <div>
-          <div class="inline-flex items-center gap-2 mb-3">
-            <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">NEWS &amp; AGGIORNAMENTI</span>
-          </div>
-          <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] tracking-tight">
+  <section id="news" class="scroll-mt-20 py-20 sm:py-28 bg-papercard/60 border-t border-ink/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 sm:mb-16">
+        <div class="mb-4 flex items-center gap-4">
+          <span class="mono-label text-[11px] text-orange">06 / News &amp; Aggiornamenti</span>
+          <span class="h-px flex-1 bg-ink/15"></span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <h2 class="font-display font-extrabold uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
             Notizie dall'officina
           </h2>
+          <a href="news.php" class="inline-flex items-center gap-3 border border-ink/25 bg-white hover:bg-ink hover:text-paper text-ink px-6 py-3.5 mono-label text-[11px] font-bold transition-colors">
+            <span>Vedi tutte le notizie</span>
+            <span>→</span>
+          </a>
         </div>
-        <a href="news.php" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group">
-          <span>Vedi tutte le notizie</span>
-          <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-        </a>
       </div>
 
       <?php
       $categories = [
-        ['tag' => 'Tecnologia', 'dot' => 'bg-amber-500', 'fallback_img' => 'assets/services/service-03.webp'],
-        ['tag' => 'Manutenzione', 'dot' => 'bg-sky-500', 'fallback_img' => 'assets/services/service-02.webp'],
-        ['tag' => 'Normative', 'dot' => 'bg-emerald-500', 'fallback_img' => 'assets/services/service-04.webp']
+        ['tag' => 'Tecnologia', 'fallback_img' => 'assets/services/service-03.webp'],
+        ['tag' => 'Manutenzione', 'fallback_img' => 'assets/services/service-02.webp'],
+        ['tag' => 'Normative', 'fallback_img' => 'assets/services/service-04.webp']
       ];
-      $newsFrames = !empty($latestNews) ? array_chunk($latestNews, 3) : [];
-      $totalNewsFrames = count($newsFrames);
+      $newsSlice = !empty($latestNews) ? array_slice($latestNews, 0, 3) : [];
       ?>
 
-      <div id="newsViewport" class="relative w-full overflow-hidden" data-lag="0.12">
-        <?php foreach ($newsFrames as $frameIdx => $frameItems):
-          $isActiveFrame = ($frameIdx === 0);
-          $frameClasses = $isActiveFrame
-            ? 'opacity-100 translate-y-0 pointer-events-auto z-10 relative'
-            : 'opacity-0 translate-y-3 pointer-events-none z-0 absolute inset-0';
+      <div class="grid md:grid-cols-3 gap-6">
+        <?php foreach ($newsSlice as $idx => $item):
+          $cat = $categories[$idx % count($categories)];
+          $imgSrc = !empty($item['image_url']) ? $item['image_url'] : $cat['fallback_img'];
+          $dateStr = !empty($item['published_at']) ? date('d M Y', strtotime($item['published_at'])) : 'Recente';
+          $newsId = (int)$item['id'];
         ?>
-          <div
-            data-news-frame="<?php echo $frameIdx; ?>"
-            aria-hidden="<?php echo $isActiveFrame ? 'false' : 'true'; ?>"
-            class="w-full transition-all duration-700 ease-out <?php echo $frameClasses; ?>"
-          >
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <?php foreach ($frameItems as $cIdx => $item):
-                $globalIdx = ($frameIdx * 3) + $cIdx;
-                $cat = $categories[$globalIdx % count($categories)];
-                $img = !empty($item['image']) ? $item['image'] : $cat['fallback_img'];
-              ?>
-                <a
-                  href="news.php?id=<?php echo (int)$item['id']; ?>"
-                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-2xl overflow-hidden border border-ink/[0.06] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
-                >
-                  <div class="relative h-48 w-full overflow-hidden bg-neutral-100">
-                    <img
-                      src="<?php echo htmlspecialchars($img); ?>"
-                      alt="<?php echo htmlspecialchars($item['title']); ?>"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      decoding="async"
-                    />
-                  </div>
-
-                  <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-ink/10 text-[11px] font-semibold text-ink/80 mb-3">
-                        <span class="w-2 h-2 rounded-full <?php echo $cat['dot']; ?>"></span>
-                        <span><?php echo htmlspecialchars($cat['tag']); ?></span>
-                      </div>
-
-                      <h3 class="font-display font-bold text-[17px] text-ink mb-2 leading-snug tracking-tight group-hover:text-brand transition-colors">
-                        <?php echo htmlspecialchars($item['title']); ?>
-                      </h3>
-
-                      <p class="text-ink/60 text-[13px] leading-relaxed mb-4 font-normal line-clamp-3">
-                        <?php echo htmlspecialchars($item['description']); ?>
-                      </p>
-                    </div>
-
-                    <div class="text-[11px] font-medium text-ink/45 pt-1">
-                      <?php echo date('d/m/Y', strtotime($item['published_date'])); ?> · HK Garage
-                    </div>
-                  </div>
-                </a>
-              <?php endforeach; ?>
+          <a href="news.php?id=<?php echo $newsId; ?>" class="group bg-white border border-techline hover:border-ink/40 transition-colors flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="relative h-52 overflow-hidden bg-papercard border-b border-techline">
+                <img
+                  src="<?php echo htmlspecialchars($imgSrc); ?>"
+                  alt="<?php echo htmlspecialchars($item['title']); ?>"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 mono-label text-[9px] text-paper bg-ink/80 px-2.5 py-1">
+                  <?php echo htmlspecialchars($cat['tag']); ?>
+                </span>
+              </div>
+              <div class="p-6">
+                <p class="mono-label text-[9px] text-inkmut mb-2"><?php echo htmlspecialchars($dateStr); ?></p>
+                <h3 class="font-display font-extrabold uppercase text-xl text-ink leading-snug tracking-tight mb-3 group-hover:text-orange transition-colors">
+                  <?php echo htmlspecialchars($item['title']); ?>
+                </h3>
+                <p class="text-sm text-inkmid leading-relaxed line-clamp-3">
+                  <?php echo htmlspecialchars(strip_tags($item['content'])); ?>
+                </p>
+              </div>
             </div>
-          </div>
+            <div class="px-6 py-4 border-t border-techline flex items-center justify-between mono-label text-[10px] text-ink group-hover:text-orange transition-colors">
+              <span>Leggi articolo</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </a>
         <?php endforeach; ?>
       </div>
-
-      <?php if ($totalNewsFrames > 1): ?>
-        <div class="mt-10 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            id="newsPrevBtn"
-            aria-label="Notizie precedenti"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-left text-sm"></i>
-          </button>
-
-          <div id="newsDots" class="flex items-center gap-2 px-2" role="tablist" aria-label="Pagine notizie">
-            <?php for ($nf = 0; $nf < $totalNewsFrames; $nf++): ?>
-              <button
-                type="button"
-                data-news-dot="<?php echo $nf; ?>"
-                aria-label="Vai alla pagina notizie <?php echo $nf + 1; ?>"
-                aria-selected="<?php echo $nf === 0 ? 'true' : 'false'; ?>"
-                class="h-2.5 rounded-full transition-all duration-300 cursor-pointer <?php echo $nf === 0 ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40'; ?>"
-              ></button>
-            <?php endfor; ?>
-          </div>
-
-          <button
-            type="button"
-            id="newsNextBtn"
-            aria-label="Notizie successive"
-            class="w-11 h-11 rounded-full border border-ink/10 bg-[#FAF9F7] hover:bg-brand hover:border-brand text-ink hover:text-white shadow-sm flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </div>
-      <?php endif; ?>
-
     </div>
   </section>
 
@@ -1514,120 +1220,13 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <!-- 3D Scroll-Stage & Interactive Tilt Engine -->
+  <!-- Hero 2s Auto-Cycle & Manual Slide Control -->
   <script>
     (function() {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const track = document.getElementById('hk-scroll-track');
-      const world = document.getElementById('hk3dWorld');
-      const layers = Array.from(document.querySelectorAll('.hk-chapter-layer'));
-      const dots = Array.from(document.querySelectorAll('.hk-rail-dot'));
-      const scrollCue = document.getElementById('hkScrollCue');
-
-      if (track && layers.length && !prefersReducedMotion) {
-        const chapterRanges = [
-          [0.00, 0.27],
-          [0.24, 0.54],
-          [0.51, 0.80],
-          [0.77, 1.00]
-        ];
-
-        function clamp(v, min, max) {
-          return Math.max(min, Math.min(max, v));
-        }
-
-        function updateScrollStage() {
-          const rect = track.getBoundingClientRect();
-          const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-          const p = clamp(-rect.top / maxScroll, 0, 1);
-
-          if (scrollCue) {
-            scrollCue.style.opacity = p < 0.06 ? '1' : '0';
-          }
-
-          let activeIndex = 0;
-          layers.forEach((layer, idx) => {
-            const [start, end] = chapterRanges[idx];
-            const span = end - start;
-            let op = 0;
-
-            if (idx === 0 && p < end) {
-              op = p < end - 0.08 ? 1 : clamp((end - p) / 0.08, 0, 1);
-            } else if (idx === layers.length - 1 && p >= start) {
-              op = p > start + 0.08 ? 1 : clamp((p - start) / 0.08, 0, 1);
-            } else if (p >= start && p <= end) {
-              const fadeIn = clamp((p - start) / 0.07, 0, 1);
-              const fadeOut = clamp((end - p) / 0.07, 0, 1);
-              op = Math.min(fadeIn, fadeOut);
-            }
-
-            layer.style.opacity = op.toFixed(3);
-            layer.classList.toggle('is-active', op > 0.35);
-
-            const localP = clamp((p - start) / span, 0, 1);
-            const bgPlate = layer.querySelector('.hk-bg-plate');
-            if (bgPlate) {
-              const scale = 1.0 + localP * 0.09;
-              const ty = (0.5 - localP) * 26;
-              bgPlate.style.transform = `scale(${scale.toFixed(4)}) translateY(${ty.toFixed(1)}px)`;
-            }
-
-            if (op > 0.45) activeIndex = idx;
-          });
-
-          dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
-        }
-
-        window.addEventListener('scroll', updateScrollStage, { passive: true });
-        window.addEventListener('resize', updateScrollStage, { passive: true });
-        updateScrollStage();
-
-        // Clickable chapter rail dots
-        dots.forEach((dot, idx) => {
-          dot.addEventListener('click', () => {
-            const targetFractions = [0.0, 0.36, 0.64, 0.90];
-            const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-            const destY = track.offsetTop + maxScroll * targetFractions[idx];
-            if (window.smoother) {
-              window.smoother.scrollTo(destY, true);
-            } else {
-              window.scrollTo({ top: destY, behavior: 'smooth' });
-            }
-          });
-        });
-
-        // Subtle 3D mouse perspective on desktop
-        if (world && window.matchMedia('(pointer: fine)').matches) {
-          const stage = document.getElementById('hk-scroll-stage');
-          stage.addEventListener('mousemove', (e) => {
-            const rx = ((e.clientY / window.innerHeight) - 0.5) * -3.5;
-            const ry = ((e.clientX / window.innerWidth) - 0.5) * 4.5;
-            world.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-          });
-          stage.addEventListener('mouseleave', () => {
-            world.style.transform = 'rotateX(0deg) rotateY(0deg)';
-          });
-        }
-      }
-
-      // 3D Interactive Tilt Cards for Services & Gallery
-      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll('.hk-tilt-card').forEach((card) => {
-          card.addEventListener('mousemove', (e) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            card.style.transform = `perspective(1000px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
-          });
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-          });
-        });
-      }
-
-      // Auto-cycle + manual arrow button for the 3 store photos on the right side of the hero section
       const heroSlides = Array.from(document.querySelectorAll('[data-hero-slide]'));
       const heroRightNextBtn = document.getElementById('heroRightNextBtn');
+
       if (heroSlides.length > 0) {
         let heroSlideIndex = 0;
         let heroAutoTimer = null;
@@ -1662,290 +1261,6 @@ require_once __DIR__ . '/includes/header.php';
         }
 
         startHeroAutoCycle();
-      }
-
-      // GSAP ScrollSmoother + ScrollTrigger section effects (Desktop parallax + lag-free mobile reveals)
-      window.addEventListener('DOMContentLoaded', () => {
-        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-        gsap.registerPlugin(ScrollTrigger);
-
-        const isDesktopFine = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
-
-        if (isDesktopFine && !prefersReducedMotion) {
-          // Apply ScrollSmoother speed/lag to ALL sections & cards on desktop
-          if (window.smoother && typeof window.smoother.effects === 'function') {
-            window.smoother.effects('[data-scroll-depth]', { speed: 0.92, lag: 0.14 });
-            document.querySelectorAll('[data-scroll-card]').forEach((el) => {
-              if (el.closest('[data-gallery-page]')) return;
-              const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
-              window.smoother.effects(el, { lag: 0.08 + col * 0.1 });
-            });
-          }
-
-          // Smooth ScrollTrigger reveal for manifesto/scale statements
-          document.querySelectorAll('[data-scroll-scale]').forEach((el) => {
-            gsap.fromTo(el,
-              { opacity: 0.15, y: 40, scale: 0.92 },
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: el,
-                  start: 'top 88%',
-                  end: 'top 40%',
-                  scrub: true
-                }
-              }
-            );
-          });
-
-          // Accelerated upward glide as each section passes on scroll (desktop only to avoid mobile scroll jank)
-          document.querySelectorAll('#smooth-content section').forEach((sec) => {
-            gsap.fromTo(sec,
-              { y: 0 },
-              {
-                y: -90,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: sec,
-                  start: 'top top',
-                  end: 'bottom top',
-                  scrub: true
-                }
-              }
-            );
-          });
-        }
-
-        // Lightweight one-shot ScrollTrigger entry for visible cards (smooth on both mobile & desktop)
-        document.querySelectorAll('[data-scroll-card]').forEach((el) => {
-          if (el.closest('[data-gallery-page]')) return;
-          const col = parseInt(el.getAttribute('data-scroll-card') || '0', 10);
-          gsap.fromTo(el,
-            { opacity: 0, y: isDesktopFine ? (36 + col * 10) : 18, scale: isDesktopFine ? 0.96 : 1 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: isDesktopFine ? 0.8 : 0.45,
-              delay: isDesktopFine ? (col * 0.08) : 0,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 92%',
-                once: true
-              }
-            }
-          );
-        });
-
-        ScrollTrigger.refresh();
-      });
-
-      window.addEventListener('load', () => {
-        if (typeof ScrollTrigger !== 'undefined') {
-          ScrollTrigger.refresh();
-        }
-      });
-
-      // Services Pagination (2 services per frame + bottom arrows, dots & auto-cycle)
-      const serviceFrames = Array.from(document.querySelectorAll('[data-service-frame]'));
-      if (serviceFrames.length > 1) {
-        const serviceDots = Array.from(document.querySelectorAll('[data-service-dot]'));
-        const servicesPrevBtn = document.getElementById('servicesPrevBtn');
-        const servicesNextBtn = document.getElementById('servicesNextBtn');
-        const servicesViewport = document.getElementById('servicesViewport');
-        let currentServiceFrame = 0;
-        let serviceAutoTimer = null;
-
-        function setServiceFrame(targetIdx) {
-          const total = serviceFrames.length;
-          currentServiceFrame = ((targetIdx % total) + total) % total;
-
-          serviceFrames.forEach((frameEl, idx) => {
-            const isActive = idx === currentServiceFrame;
-            frameEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-            frameEl.classList.remove(
-              'opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative',
-              'opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0'
-            );
-            if (isActive) {
-              frameEl.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative');
-            } else {
-              frameEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0');
-            }
-          });
-
-          serviceDots.forEach((dotEl, idx) => {
-            const isActive = idx === currentServiceFrame;
-            dotEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            dotEl.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
-              (isActive ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40');
-          });
-        }
-
-        function startServiceAutoCycle() {
-          if (serviceAutoTimer) clearInterval(serviceAutoTimer);
-          serviceAutoTimer = setInterval(() => {
-            setServiceFrame(currentServiceFrame + 1);
-          }, 7500);
-        }
-
-        if (servicesPrevBtn) {
-          servicesPrevBtn.addEventListener('click', () => {
-            setServiceFrame(currentServiceFrame - 1);
-            startServiceAutoCycle();
-          });
-        }
-        if (servicesNextBtn) {
-          servicesNextBtn.addEventListener('click', () => {
-            setServiceFrame(currentServiceFrame + 1);
-            startServiceAutoCycle();
-          });
-        }
-        serviceDots.forEach((dotEl) => {
-          dotEl.addEventListener('click', () => {
-            const idx = parseInt(dotEl.getAttribute('data-service-dot') || '0', 10);
-            setServiceFrame(idx);
-            startServiceAutoCycle();
-          });
-        });
-
-        startServiceAutoCycle();
-      }
-
-      // News Pagination (3 news per frame + bottom arrows & dots)
-      const newsFrames = Array.from(document.querySelectorAll('[data-news-frame]'));
-      if (newsFrames.length > 1) {
-        const newsDots = Array.from(document.querySelectorAll('[data-news-dot]'));
-        const newsPrevBtn = document.getElementById('newsPrevBtn');
-        const newsNextBtn = document.getElementById('newsNextBtn');
-        let currentNewsFrame = 0;
-
-        function setNewsFrame(targetIdx) {
-          const total = newsFrames.length;
-          currentNewsFrame = ((targetIdx % total) + total) % total;
-
-          newsFrames.forEach((frameEl, idx) => {
-            const isActive = idx === currentNewsFrame;
-            frameEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-            frameEl.classList.remove(
-              'opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative',
-              'opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0'
-            );
-            if (isActive) {
-              frameEl.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'z-10', 'relative');
-            } else {
-              frameEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none', 'z-0', 'absolute', 'inset-0');
-            }
-          });
-
-          newsDots.forEach((dotEl, idx) => {
-            const isActive = idx === currentNewsFrame;
-            dotEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            dotEl.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
-              (isActive ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40');
-          });
-        }
-
-        if (newsPrevBtn) {
-          newsPrevBtn.addEventListener('click', () => setNewsFrame(currentNewsFrame - 1));
-        }
-        if (newsNextBtn) {
-          newsNextBtn.addEventListener('click', () => setNewsFrame(currentNewsFrame + 1));
-        }
-        newsDots.forEach((dotEl) => {
-          dotEl.addEventListener('click', () => {
-            const idx = parseInt(dotEl.getAttribute('data-news-dot') || '0', 10);
-            setNewsFrame(idx);
-          });
-        });
-      }
-
-      // Gallery Pagination (8 images per page + bottom arrows, dots & auto-cycle)
-      const galleryPages = Array.from(document.querySelectorAll('[data-gallery-page]'));
-      if (galleryPages.length > 1) {
-        const galleryDots = Array.from(document.querySelectorAll('[data-gallery-dot]'));
-        const galleryPrevBtn = document.getElementById('galleryPrevBtn');
-        const galleryNextBtn = document.getElementById('galleryNextBtn');
-        const galleryViewport = document.getElementById('galleryViewport');
-        let currentGalleryPage = 0;
-        let galleryAutoTimer = null;
-
-        function setGalleryPage(targetIdx) {
-          const total = galleryPages.length;
-          currentGalleryPage = ((targetIdx % total) + total) % total;
-
-          galleryPages.forEach((pageEl, idx) => {
-            const isActive = idx === currentGalleryPage;
-            pageEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-            pageEl.classList.remove(
-              'opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto', 'z-10',
-              'opacity-0', 'scale-[0.98]', 'translate-y-2', 'pointer-events-none', 'z-0'
-            );
-            if (isActive) {
-              pageEl.classList.add('opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto', 'z-10');
-              pageEl.querySelectorAll('[data-scroll-card]').forEach((card) => {
-                card.style.opacity = '1';
-                card.style.transform = 'translate3d(0, 0, 0) scale(1)';
-              });
-            } else {
-              pageEl.classList.add('opacity-0', 'scale-[0.98]', 'translate-y-2', 'pointer-events-none', 'z-0');
-            }
-          });
-
-          galleryDots.forEach((dotEl, idx) => {
-            const isActive = idx === currentGalleryPage;
-            dotEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            dotEl.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
-              (isActive ? 'w-7 bg-brand' : 'w-2.5 bg-ink/20 hover:bg-ink/40');
-          });
-        }
-
-        function startGalleryAutoCycle() {
-          if (prefersReducedMotion) return;
-          if (galleryAutoTimer) clearInterval(galleryAutoTimer);
-          galleryAutoTimer = setInterval(() => {
-            setGalleryPage(currentGalleryPage + 1);
-          }, 2000);
-        }
-
-        function stopGalleryAutoCycle() {
-          if (galleryAutoTimer) {
-            clearInterval(galleryAutoTimer);
-            galleryAutoTimer = null;
-          }
-        }
-
-        if (galleryPrevBtn) {
-          galleryPrevBtn.addEventListener('click', () => {
-            setGalleryPage(currentGalleryPage - 1);
-            startGalleryAutoCycle();
-          });
-        }
-        if (galleryNextBtn) {
-          galleryNextBtn.addEventListener('click', () => {
-            setGalleryPage(currentGalleryPage + 1);
-            startGalleryAutoCycle();
-          });
-        }
-        galleryDots.forEach((dotEl) => {
-          dotEl.addEventListener('click', () => {
-            const idx = parseInt(dotEl.getAttribute('data-gallery-dot') || '0', 10);
-            setGalleryPage(idx);
-            startGalleryAutoCycle();
-          });
-        });
-
-        if (galleryViewport) {
-          galleryViewport.addEventListener('mouseenter', stopGalleryAutoCycle);
-          galleryViewport.addEventListener('mouseleave', startGalleryAutoCycle);
-        }
-
-        startGalleryAutoCycle();
       }
     })();
   </script>

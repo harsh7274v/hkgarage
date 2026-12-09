@@ -11,10 +11,10 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . SITE_NAME : SITE_NAME . ' | Officina Meccanica Villa Landri'; ?></title>
   <meta name="description" content="HK Garage di Harshit & Karan. Riparazioni, manutenzione e assistenza auto a Villa Landri (BG).">
   
-  <!-- Google Fonts: Montserrat (Industrial Automotive Headings) & Inter (Clean Readable Body) -->
+  <!-- Google Fonts: Barlow Condensed (Industrial Display), Plus Jakarta Sans (Body), JetBrains Mono (Technical Labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -26,15 +26,24 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       theme: {
         extend: {
           colors: {
-            brand: '#E63946',
-            'brand-dark': '#C1121F',
+            brand: '#FF4D00',
+            'brand-dark': '#E04300',
+            orange: '#FF4D00',
+            'orange-deep': '#E04300',
+            paper: '#F4F3EF',
+            papercard: '#EAE7DF',
             ink: '#0F0F10',
             'ink-light': '#1A1A1D',
-            cream: '#F5F1EC',
+            inkmid: '#44474E',
+            inkmut: '#6B6E75',
+            techline: 'rgba(15, 15, 16, 0.12)',
+            online: '#16A34A',
+            cream: '#F4F3EF',
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Montserrat', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Barlow Condensed"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
@@ -50,10 +59,7 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <!-- GSAP + ScrollTrigger + ScrollSmoother -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <!-- Tailwind CSS CDN -->
 
   <!-- Custom Design System Styles -->
   <style>
@@ -79,100 +85,94 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       box-shadow: 0 0 8px rgba(230, 57, 70, 0.4);
     }
 
-    /* === Scroll-Driven Parallax Utility Classes === */
-    [data-parallax] {
-      will-change: transform;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* === Scroll-Triggered Section Fade === */
-    .scroll-fade {
+    /* === Provided EASE Reveal Animation (cubic-bezier(0.22, 1, 0.36, 1)) === */
+    .hk-reveal {
       opacity: 0;
-      transform: translateY(25px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .scroll-fade.in-view {
+    .hk-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* High-End Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
+    @media (prefers-reduced-motion: reduce) {
+      .hk-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-40px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-left.active {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(40px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-right.active {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.92);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-scale.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* 3D Envelope Rise & Inward-to-Forward Animation */
-    .services-perspective {
-      perspective: 1400px;
-    }
-    .reveal-envelope {
-      opacity: 0;
-      transform: translateY(70px) scale(0.92) rotateX(12deg);
-      transform-origin: 50% 100%;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.35s ease;
-      will-change: transform, opacity;
-    }
-    .reveal-envelope.active {
-      opacity: 1;
-      transform: translateY(0) scale(1) rotateX(0deg);
-    }
-
-    /* Stagger Delays */
-    .delay-100 { transition-delay: 100ms; }
-    .delay-200 { transition-delay: 200ms; }
-    .delay-300 { transition-delay: 300ms; }
-    .delay-400 { transition-delay: 400ms; }
-    .delay-500 { transition-delay: 500ms; }
-    .delay-600 { transition-delay: 600ms; }
     body {
-      background: #FDFCFA;
+      background: #F4F3EF;
       color: #0F0F10;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
     .font-display {
-      font-family: 'Bricolage Grotesque', sans-serif;
+      font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono, .mono-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .mono-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .bg-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(15, 15, 16, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 15, 16, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .bg-blueprint-dark {
+      background-image:
+        linear-gradient(to right, rgba(244, 243, 239, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 243, 239, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .outline-text {
+      -webkit-text-stroke: 1.5px rgba(244, 243, 239, 0.08);
+      color: transparent;
+    }
+    .hk-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee var(--dur, 44s) linear infinite;
+    }
+    .hk-marquee-track.reverse {
+      animation: marquee-reverse var(--dur, 52s) linear infinite;
+    }
+    .hk-marquee:hover .hk-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes hkColScroll {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+    .hk-col-mask {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .hk-col-track {
+      animation: hkColScroll var(--dur, 60s) linear infinite;
+      will-change: transform;
+    }
+    .hk-col:hover .hk-col-track {
+      animation-play-state: paused;
+    }
+    .hk-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230F0F10' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
     }
     .bg-metallic {
       background: linear-gradient(145deg, #1F1F23 0%, #0F0F10 100%);
@@ -257,7 +257,10 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
       animation: fade-in 0.25s ease-out forwards;
     }
     .header-metallic-grey {
-      background: linear-gradient(135deg, rgba(44, 47, 54, 0.94) 0%, rgba(22, 24, 28, 0.96) 100%);
+      background: rgba(15, 15, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 243, 239, 0.12);
     }
     .animate-marquee {
       display: flex;
@@ -318,13 +321,13 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
     }
   </style>
 </head>
-<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-white text-ink'; ?> antialiased">
+<body class="<?php echo $isDarkPage ? 'bg-[#070708] text-[#F5F2EC]' : 'bg-paper text-ink'; ?> antialiased">
 
   <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
 
-  <!-- Fixed Translucent Blur Header Navigation (No Border) -->
-  <header id="mainHeader" <?php echo $isDarkPage ? 'data-dark-header="true"' : 'data-transparent-header="true"'; ?> class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent backdrop-blur-md <?php echo $isDarkPage ? 'text-white' : 'text-ink'; ?>">
+  <!-- Fixed Translucent Blur Header Navigation -->
+  <header id="mainHeader" <?php echo $isDarkPage ? 'data-dark-header="true"' : 'data-transparent-header="true"'; ?> class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 <?php echo $isDarkPage ? 'bg-black/60 border-b border-white/10 text-white' : 'bg-paper/85 border-b border-techline text-ink'; ?> backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
       <div class="grid grid-cols-[auto_1fr_auto] items-center h-20 gap-4">
         
@@ -340,32 +343,32 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center justify-center gap-0.5 justify-self-center <?php echo $isDarkPage ? 'bg-black/35 border-white/15' : 'bg-white/70 border-ink/10 shadow-sm'; ?> backdrop-blur-xl border rounded-full px-2.5 py-1">
-          <a href="/#home" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Home</a>
-          <a href="/#servizi" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Servizi</a>
-          <a href="/#chi-siamo" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Chi Siamo</a>
-          <a href="/#galleria" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Galleria</a>
-          <a href="/#recensioni" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Recensioni</a>
-          <a href="news.php" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> News
+        <nav class="hidden lg:flex items-center justify-center gap-1 justify-self-center">
+          <a href="/#home" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Home</a>
+          <a href="/#servizi" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Servizi</a>
+          <a href="/#chi-siamo" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Chi Siamo</a>
+          <a href="/#galleria" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Galleria</a>
+          <a href="/#recensioni" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Recensioni</a>
+          <a href="news.php" class="px-3 py-1.5 mono-label text-[11px] font-bold text-brand hover:text-brand-dark transition-colors flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span> News
           </a>
-          <a href="contact.php" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
+          <a href="contact.php" class="px-3 py-1.5 mono-label text-[11px] font-bold <?php echo $isDarkPage ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-brand'; ?> transition-colors whitespace-nowrap">Contatti</a>
         </nav>
 
         <!-- Right Header Actions -->
-        <div class="hidden lg:flex items-center gap-3">
-          <a href="tel:+393202819584" class="flex items-center gap-2 text-sm font-bold transition-all group px-3.5 py-1.5 rounded-full <?php echo $isDarkPage ? 'bg-black/35 border-white/15' : 'bg-white/75 border-ink/10 shadow-sm'; ?> backdrop-blur-xl border">
-            <img src="assets/logos/contact.webp" alt="Telefono HK Garage" class="w-7 h-7 object-contain <?php echo $isDarkPage ? 'brightness-110' : 'mix-blend-multiply'; ?> transition-transform group-hover:scale-110">
-            <span class="text-[#E63946] font-black text-sm tracking-wide">320 281 9584</span>
+        <div class="hidden lg:flex items-center gap-2.5">
+          <a href="tel:+393202819584" class="flex items-center gap-2 text-xs font-bold transition-all group px-3 h-10 rounded-none <?php echo $isDarkPage ? 'bg-black/40 border-white/15' : 'bg-paper/90 border-techline'; ?> border hover:border-brand">
+            <img src="assets/logos/contact.webp" alt="Telefono HK Garage" class="w-6 h-6 object-contain <?php echo $isDarkPage ? 'brightness-110' : 'mix-blend-multiply'; ?> transition-transform group-hover:scale-110">
+            <span class="font-mono text-[#E63946] font-bold text-xs tracking-wider">320 281 9584</span>
           </a>
-          <button onclick="openBookingModal()" class="<?php echo $isDarkPage ? 'bg-brand hover:bg-brand-dark shadow-lg shadow-brand/25' : 'btn-dark-grey'; ?> text-white rounded-full px-6 h-11 font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-calendar-check text-xs <?php echo $isDarkPage ? 'text-white' : 'text-brand'; ?>"></i>
+          <button onclick="openBookingModal()" class="bg-brand hover:bg-brand-dark text-white rounded-none px-5 h-10 mono-label font-bold text-[11px] transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-calendar-check text-xs text-white"></i>
             Prenota ora
           </button>
         </div>
 
         <!-- Mobile Toggle Button -->
-        <button id="menuToggle" class="lg:hidden justify-self-end p-2.5 rounded-xl <?php echo $isDarkPage ? 'text-white bg-black/40 border-white/15 hover:bg-white/10' : 'text-ink bg-white/75 border-ink/10 hover:bg-white shadow-sm'; ?> backdrop-blur-md border transition-colors" aria-label="Menu">
+        <button id="menuToggle" class="lg:hidden justify-self-end p-2.5 rounded-none <?php echo $isDarkPage ? 'text-white bg-black/40 border-white/15 hover:bg-white/10' : 'text-ink bg-paper/90 border-techline hover:bg-white'; ?> border transition-colors" aria-label="Menu">
           <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
         </button>
       </div>
@@ -395,5 +398,4 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
     </div>
   </header>
 
-  <div id="smooth-wrapper">
-    <div id="smooth-content" class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+  <main id="page-wrapper" class="min-h-screen flex flex-col justify-between overflow-x-hidden">

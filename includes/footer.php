@@ -1,79 +1,83 @@
   <!-- Global Footer -->
-  <footer class="bg-white text-ink pt-16 pb-8 mt-auto border-t border-ink/10">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-      <div class="grid md:grid-cols-4 gap-10 mb-12">
-        
-        <!-- Column 1: Brand Info -->
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="relative w-14 h-12 flex items-center justify-center rounded-xl overflow-hidden shadow-sm border border-ink/10 bg-black flex-shrink-0">
-              <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
-            </div>
-            <div class="leading-tight">
-              <div class="font-black text-ink text-[15px] font-display">HK GARAGE</div>
-              <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">di HARSHIT &amp; KARAN</div>
-            </div>
+  <footer data-testid="main-industrial-footer" class="bg-[#0A0D11] text-paper mt-auto">
+    <div class="overflow-hidden border-b border-paper/10">
+      <p aria-hidden="true" class="outline-text font-display font-black uppercase leading-[0.8] text-[19vw] whitespace-nowrap text-center select-none translate-y-[0.12em]">
+        HK Garage
+      </p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-3 gap-12">
+      <!-- Column 1: Brand Info -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="relative w-14 h-12 flex items-center justify-center rounded-xl overflow-hidden shadow-sm border border-paper/15 bg-black flex-shrink-0">
+            <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
           </div>
-          <p class="text-sm text-ink/65 leading-relaxed max-w-sm mb-6 font-normal">
-            La tua officina di fiducia a Villa Landri. Meccanica, diagnosi elettronica e passione per l'auto dal 2010.
-          </p>
-          <div class="flex items-center gap-3">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Instagram">
-              <i class="fa-brands fa-instagram text-sm"></i>
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Facebook">
-              <i class="fa-brands fa-facebook-f text-sm"></i>
-            </a>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-emerald-50 hover:bg-emerald-500 border border-emerald-200/70 text-emerald-600 hover:text-white transition-all hover:scale-105 flex items-center justify-center" aria-label="WhatsApp">
-              <i class="fa-brands fa-whatsapp text-base"></i>
-            </a>
+          <div class="leading-tight">
+            <div class="font-black text-paper text-[15px] font-display">HK GARAGE</div>
+            <div class="text-[10px] font-semibold text-orange tracking-[0.15em]">di HARSHIT &amp; KARAN</div>
           </div>
         </div>
-
-        <!-- Column 2: Navigation -->
-        <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">NAVIGAZIONE</div>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="/" class="text-ink/75 hover:text-ink transition-colors">Home</a></li>
-            <li><a href="/#servizi" class="text-ink/75 hover:text-ink transition-colors">Servizi</a></li>
-            <li><a href="/#chi-siamo" class="text-ink/75 hover:text-ink transition-colors">Chi Siamo</a></li>
-            <li><a href="/#galleria" class="text-ink/75 hover:text-ink transition-colors">Galleria</a></li>
-            <li><a href="/#recensioni" class="text-ink/75 hover:text-ink transition-colors">Recensioni</a></li>
-            <li><a href="news.php" class="text-brand font-bold hover:text-brand-dark transition-colors">News</a></li>
-            <li><a href="contact.php" class="text-ink/75 hover:text-ink transition-colors">Contatti</a></li>
-          </ul>
+        <p class="mt-6 text-sm leading-relaxed text-paper/60 max-w-xs">
+          La tua officina di fiducia a Villa Landri. Meccanica, diagnosi elettronica e passione per l'auto dal 2010.
+        </p>
+        <div class="flex items-center gap-3 mt-6">
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 bg-paper/5 border border-paper/10 hover:bg-orange hover:border-orange transition-colors flex items-center justify-center text-paper/70 hover:text-white" aria-label="Instagram">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 bg-paper/5 border border-paper/10 hover:bg-orange hover:border-orange transition-colors flex items-center justify-center text-paper/70 hover:text-white" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 bg-emerald-500/15 hover:bg-emerald-500 border border-emerald-500/30 text-emerald-400 hover:text-white transition-all flex items-center justify-center" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+          </a>
         </div>
-
-        <!-- Column 3: Contact Info -->
-        <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">CONTATTI &amp; ORARI</div>
-          <ul class="space-y-2.5 text-sm text-ink/75 font-normal">
-            <li><i class="fa-solid fa-phone text-brand mr-2 text-xs"></i> 320 281 9584</li>
-            <li><i class="fa-solid fa-envelope text-brand mr-2 text-xs"></i> hkgarage24@gmail.com</li>
-            <li class="leading-relaxed"><i class="fa-solid fa-location-dot text-brand mr-2 text-xs"></i> Via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)</li>
-            <li class="pt-2 text-xs text-ink/60"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (su appuntamento)</li>
-          </ul>
-        </div>
-
       </div>
 
-      <!-- Bottom Credits -->
-      <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-xs text-ink/55">
+      <!-- Column 2: Navigation -->
+      <div>
+        <p class="mono-label text-[10px] text-orange mb-5">Navigazione</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="/" class="text-paper/75 hover:text-orange transition-colors">Home</a></li>
+          <li><a href="/#servizi" class="text-paper/75 hover:text-orange transition-colors">Servizi</a></li>
+          <li><a href="/#chi-siamo" class="text-paper/75 hover:text-orange transition-colors">Chi Siamo</a></li>
+          <li><a href="/#galleria" class="text-paper/75 hover:text-orange transition-colors">Galleria</a></li>
+          <li><a href="/#recensioni" class="text-paper/75 hover:text-orange transition-colors">Recensioni</a></li>
+          <li><a href="news.php" class="text-orange font-bold hover:underline">News</a></li>
+          <li><a href="contact.php" class="text-paper/75 hover:text-orange transition-colors">Contatti</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Info -->
+      <div>
+        <p class="mono-label text-[10px] text-orange mb-5">Contatti &amp; orari</p>
+        <ul class="space-y-3 text-sm text-paper/75">
+          <li><a href="tel:+393202819584" class="hover:text-orange transition-colors">320 281 9584</a></li>
+          <li><a href="mailto:hkgarage24@gmail.com" class="hover:text-orange transition-colors">hkgarage24@gmail.com</a></li>
+          <li>Via dei Livelli di Sopra, 3A · 24060 Villa Landri (BG)</li>
+          <li>
+            Lun – Ven 08:00 – 12:30 / 14:00 – 19:00<br />
+            Sab 08:00 – 12:00 (su appuntamento)
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-paper/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="mono-label text-[9px] text-paper/50">
           © <?php echo date('Y'); ?> HK Garage di Harshit &amp; Karan · P.IVA IT01234567890 · Tutti i diritti riservati
-        </div>
-        <div class="flex items-center gap-6 text-xs text-ink/60">
-          <a href="admin/login.php" class="text-ink hover:text-brand transition-colors font-bold"><i class="fa-solid fa-user-lock mr-1"></i> Area Admin</a>
-          <span>·</span>
-          <span>Privacy Policy</span>
-          <span>·</span>
-          <span>Termini di Servizio</span>
+        </p>
+        <div class="flex items-center gap-5">
+          <a href="admin/login.php" class="mono-label text-[9px] text-paper/50 hover:text-orange transition-colors">
+            Area Admin
+          </a>
+          <span class="mono-label text-[9px] text-paper/50">Privacy Policy</span>
+          <span class="mono-label text-[9px] text-paper/50">Termini di Servizio</span>
         </div>
       </div>
     </div>
   </footer>
-    </div><!-- /#smooth-content -->
-  </div><!-- /#smooth-wrapper -->
+  </main><!-- /#page-wrapper -->
 
   <!-- JavaScript Interactivity -->
   <script>
@@ -130,13 +134,13 @@
       let isHovered = false;
 
       const getCardW = () => {
-        const first = track.querySelector(':scope > div');
+        const first = track.querySelector(':scope > *');
         return first ? first.offsetWidth + 24 : 384;
       };
 
       // Total width of ONE copy of the list (track has 3 copies)
       const getLoopWidth = () => {
-        const cards = track.querySelectorAll(':scope > div');
+        const cards = track.querySelectorAll(':scope > *');
         const third = Math.floor(cards.length / 3);
         let w = 0;
         for (let i = 0; i < third; i++) {
@@ -204,7 +208,6 @@
         img.src = url;
         if (caption) caption.textContent = title || '';
         modal.classList.remove('hidden');
-        if (window.smoother) window.smoother.paused(true);
       }
     }
 
@@ -212,7 +215,6 @@
       const modal = document.getElementById('lightboxModal');
       if (modal) {
         modal.classList.add('hidden');
-        if (window.smoother) window.smoother.paused(false);
       }
     }
 
@@ -225,7 +227,6 @@
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
         document.documentElement.classList.add('overflow-hidden');
-        if (window.smoother) window.smoother.paused(true);
 
         if (preselectedService) {
           const select = document.getElementById('modalServiceSelect');
@@ -250,7 +251,6 @@
         modal.classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
         document.documentElement.classList.remove('overflow-hidden');
-        if (window.smoother) window.smoother.paused(false);
       }
     }
   </script>
@@ -655,102 +655,85 @@
     });
   </script>
 
-  <!-- GSAP ScrollSmoother + ScrollTrigger Engine -->
+  <!-- Native Smooth Scroll + EASE Reveal Engine (from Provided Code) -->
   <script>
     (function() {
-      // Keep fixed modals (e.g., lightboxModal) outside #smooth-wrapper
-      // per GSAP ScrollSmoother requirement so position: fixed stays viewport-relative.
-      ['lightboxModal'].forEach((id) => {
-        const modal = document.getElementById(id);
-        if (modal && modal.parentElement !== document.body) {
-          document.body.appendChild(modal);
-        }
-      });
-
       const progressBar = document.getElementById('scrollProgress');
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isDesktopFine = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
 
-      // === 1. GSAP ScrollSmoother Setup (Desktop smooth + native 60fps touch on mobile) ===
-      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof ScrollSmoother !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-        ScrollTrigger.config({ ignoreMobileResize: true });
+      // === 1. Clean scrollToId with fixed header offset ===
+      window.scrollToId = function(href) {
+        if (!href) return;
+        const hash = href.replace(/^\/#/, '#');
+        if (hash.length <= 1) return;
+        const target = document.querySelector(hash);
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      };
 
-        const smoother = ScrollSmoother.create({
-          wrapper: '#smooth-wrapper',
-          content: '#smooth-content',
-          smooth: (isDesktopFine && !prefersReducedMotion) ? 1.3 : 0,
-          effects: isDesktopFine && !prefersReducedMotion,
-          smoothTouch: false,
-          ignoreMobileResize: true,
-          onUpdate: (self) => {
-            if (progressBar) {
-              progressBar.style.width = (self.progress * 100) + '%';
+      const isHome = window.location.pathname.endsWith('index.php') ||
+                     window.location.pathname === '/' ||
+                     window.location.pathname.endsWith('/');
+
+      if (isHome) {
+        document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            const hash = href ? href.replace(/^\/#/, '#') : '';
+            if (hash.length > 1 && document.querySelector(hash)) {
+              e.preventDefault();
+              window.scrollToId(hash);
             }
-          }
-        });
-
-        window.smoother = smoother;
-
-        // Wire up all anchor and homepage-section links for ScrollSmoother
-        const isHome = window.location.pathname.endsWith('index.php') ||
-                       window.location.pathname === '/' ||
-                       window.location.pathname.endsWith('/');
-
-        if (isHome) {
-          document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
-            link.addEventListener('click', (e) => {
-              const hash = link.getAttribute('href').replace(/^\/#/, '#');
-              if (hash.length > 1) {
-                const target = document.querySelector(hash);
-                if (target) {
-                  e.preventDefault();
-                  smoother.scrollTo(target, true, 'top 90px');
-                }
-              }
-            });
           });
-        }
-
-        // Smooth scroll to hash on initial page load if present
-        if (window.location.hash) {
-          const initialTarget = document.querySelector(window.location.hash);
-          if (initialTarget) {
-            setTimeout(() => {
-              smoother.scrollTo(initialTarget, true, 'top 90px');
-            }, 350);
-          }
-        }
+        });
       }
 
-      // === 2. Scroll-Fade Observer ===
-      const scrollFadeEls = document.querySelectorAll('.scroll-fade');
-      if (scrollFadeEls.length > 0) {
-        const fadeObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
+      if (window.location.hash) {
+        setTimeout(() => window.scrollToId(window.location.hash), 120);
+      }
+
+      // === 2. Passive Scroll Progress Bar ===
+      if (progressBar) {
+        const updateProgress = () => {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+          progressBar.style.width = pct.toFixed(2) + '%';
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+
+      // === 3. Provided EASE Reveal Observer (opacity 0->1, y 24->0, cubic-bezier(0.22,1,0.36,1)) ===
+      const revealTargets = Array.from(
+        document.querySelectorAll('section:not(#home) h2, section:not(#home) .hk-reveal, section:not(#home) article, section:not(#home) figure')
+      ).filter((el) => !el.closest('.hk-col'));
+      if (!prefersReducedMotion && revealTargets.length > 0 && 'IntersectionObserver' in window) {
+        revealTargets.forEach((el) => el.classList.add('hk-reveal'));
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-            } else {
-              entry.target.classList.remove('in-view');
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
             }
           });
         }, {
-          threshold: 0.10,
+          threshold: 0.08,
           rootMargin: '0px 0px -40px 0px'
         });
-
-        scrollFadeEls.forEach(el => fadeObserver.observe(el));
+        revealTargets.forEach((el) => revealObserver.observe(el));
       }
 
-      // === 3. Nav link smooth scroll for mobile drawer ===
-      document.querySelectorAll('#navMobile a[href^="#"]').forEach(link => {
+      // === 4. Close mobile drawer on anchor click ===
+      document.querySelectorAll('#navMobile a[href^="#"], #navMobile a[href^="/#"]').forEach(link => {
         link.addEventListener('click', () => {
           const navMobile = document.getElementById('navMobile');
           if (navMobile) navMobile.classList.add('hidden');
         });
       });
 
-      // === 4. Auto-open booking modal if requested from URL parameter or hash ===
+      // === 5. Auto-open booking modal if requested from URL parameter or hash ===
       const urlParams = new URLSearchParams(window.location.search);
       const shouldOpenBooking = urlParams.get('booking') === 'open' || 
                                 urlParams.get('booking') === 'true' || 
@@ -763,7 +746,6 @@
           openBookingModal(service);
         }, 350);
       }
-
     })();
   </script>
 </body>

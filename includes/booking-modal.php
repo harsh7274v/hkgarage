@@ -221,7 +221,7 @@ if (!isset($servicesList) || empty($servicesList)) {
 
 <!-- Global Interactive Booking Modal -->
 <div id="bookingModal" class="fixed inset-0 z-[100] bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 hidden animate-fade-in" onclick="closeBookingModal()" onwheel="event.stopPropagation()">
-  <div class="modal-card-animate max-w-xl w-full rounded-[28px] bg-white border border-ink/10 shadow-[0_28px_80px_rgba(15,15,16,0.18)] overflow-hidden relative max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+  <div class="modal-card-animate max-w-xl w-full rounded-none bg-paper border border-techline shadow-[0_28px_80px_rgba(15,15,16,0.22)] overflow-hidden relative max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
     
     <!-- Close Button -->
     <button type="button" onclick="closeBookingModal()" aria-label="Chiudi finestra" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-ink/5 hover:bg-brand/10 text-ink/50 hover:text-brand flex items-center justify-center z-30 transition-all duration-300 hover:rotate-90 cursor-pointer">
@@ -232,7 +232,7 @@ if (!isset($servicesList) || empty($servicesList)) {
     <div class="px-6 sm:px-7 pt-6 pb-5 border-b border-ink/10 bg-white flex-shrink-0">
       <div class="inline-flex items-center gap-2 mb-2">
         <span class="w-6 h-1 bg-brand rounded-full"></span>
-        <span class="text-[11px] font-extrabold text-brand tracking-[0.2em] uppercase font-display">PRENOTA UN INTERVENTO</span>
+        <span class="mono-label text-[11px] font-bold text-brand">PRENOTA UN INTERVENTO</span>
       </div>
       <h3 class="font-display font-black text-2xl sm:text-[26px] text-ink leading-tight tracking-tight">
         Fissa il tuo appuntamento
