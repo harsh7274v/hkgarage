@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+.env.*
+.DS_Store
+Thumbs.db
+vendor/
+scroll-site-generator/
