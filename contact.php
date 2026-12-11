@@ -170,7 +170,14 @@ require_once __DIR__ . '/includes/header.php';
             rel="noopener"
             class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95"
           >
-            <i class="fa-solid fa-diamond-turn-right text-xs text-brand"></i>
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#1A73E8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+              <path fill="#EA4335" d="M12 2C9.64 2 7.56 3.17 6.29 4.96l3.92 3.29L15.17 2.75A6.96 6.96 0 0 0 12 2z"/>
+              <path fill="#4285F4" d="M15.17 2.75l-4.96 5.5 3.69 3.1L18.42 6.08A7.01 7.01 0 0 0 15.17 2.75z"/>
+              <path fill="#FBBC04" d="M6.29 4.96A6.96 6.96 0 0 0 5 9c0 1.74.5 3.37 1.41 4.84l3.8-5.59-3.92-3.29z"/>
+              <path fill="#34A853" d="M10.21 8.25l-3.8 5.59c.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.91-1.47 1.42-3.1 1.42-4.84 0-1.05-.21-2.05-.58-2.92L13.9 11.35l-3.69-3.1z"/>
+              <circle fill="#FFFFFF" cx="12" cy="9" r="2.6"/>
+            </svg>
             <span>Naviga con Google Maps</span>
           </a>
         </div>

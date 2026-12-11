@@ -2,11 +2,6 @@
   <footer data-testid="main-industrial-footer" class="relative bg-white text-ink mt-auto overflow-hidden">
     <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(239,68,68,0.05),transparent_60%),radial-gradient(ellipse_at_15%_80%,rgba(59,130,246,0.04),transparent_55%)]"></div>
     <div class="absolute inset-x-0 top-0 h-20 pointer-events-none z-0 bg-gradient-to-b from-white to-transparent"></div>
-    <div class="relative z-10 overflow-hidden border-b border-ink/10 px-4 pt-4 pb-0">
-      <p aria-hidden="true" class="outline-text font-black uppercase leading-[0.78] text-[14vw] whitespace-nowrap text-center select-none translate-y-[0.14em]">
-        HK Garage
-      </p>
-    </div>
     <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pt-10 pb-6">
       <div class="grid md:grid-cols-12 gap-8 mb-8 items-start">
         

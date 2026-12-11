@@ -10,6 +10,9 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . SITE_NAME : SITE_NAME . ' | Officina Meccanica Villa Landri'; ?></title>
   <meta name="description" content="HK Garage di Harshit & Karan. Riparazioni, manutenzione e assistenza auto a Villa Landri (BG).">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png?v=2">
   
   <!-- Google Fonts: Montserrat (Industrial Automotive Headings) & Inter (Clean Readable Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -354,10 +357,10 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
           <a href="/#chi-siamo" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Chi siamo</a>
           <a href="/#galleria" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Galleria</a>
           <a href="/#recensioni" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Recensioni</a>
-          <a href="news.php" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+          <a href="/#news" class="px-3.5 py-1.5 text-sm font-bold text-brand hover:text-brand-dark rounded-full hover:bg-brand/10 transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> News
           </a>
-          <a href="contact.php" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
+          <a href="#contatti" class="px-3.5 py-1.5 text-sm font-semibold <?php echo $isDarkPage ? 'text-white/85 hover:text-white hover:bg-white/10' : 'text-ink/85 hover:text-ink hover:bg-ink/5'; ?> rounded-full transition-colors whitespace-nowrap">Contatti</a>
         </nav>
 
         <!-- Right Header Actions -->
@@ -387,8 +390,8 @@ $isDarkPage = isset($isDarkPage) && $isDarkPage;
         <a href="/#chi-siamo" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Chi siamo</a>
         <a href="/#galleria" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Galleria</a>
         <a href="/#recensioni" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Recensioni</a>
-        <a href="news.php" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/10 rounded-lg">News & Aggiornamenti</a>
-        <a href="contact.php" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Contatti</a>
+        <a href="/#news" class="px-3 py-3 text-base font-bold text-brand hover:bg-brand/10 rounded-lg">News & Aggiornamenti</a>
+        <a href="#contatti" class="px-3 py-3 text-base font-medium rounded-lg <?php echo $isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'; ?>">Contatti</a>
         <a href="tel:+393202819584" class="w-full <?php echo $isDarkPage ? 'bg-white/10 hover:bg-white/15 text-white' : 'bg-ink/5 hover:bg-ink/10 text-ink'; ?> font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-3 mt-2 transition-colors animate-pulse-slow">
           <img src="assets/logos/contact.webp" alt="Telefono" class="w-8 h-8 object-contain">
           <span class="text-[#E63946] font-black text-base">320 281 9584</span>

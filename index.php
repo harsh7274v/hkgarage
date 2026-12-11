@@ -321,7 +321,7 @@ require_once __DIR__ . '/includes/header.php';
                 </svg>
               </span>
             </button>
-            <a href="https://maps.google.com/?q=Via+dei+Livelli+di+Sopra+3A+24060+Villa+Landri+BG" target="_blank" rel="noopener noreferrer" class="h-12 sm:h-14 pl-7 sm:pl-8 pr-2.5 sm:pr-3 rounded-full bg-[#34A853] hover:bg-[#2A8E45] text-white font-bold text-sm sm:text-base shadow-xl shadow-[#34A853]/25 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-3 group">
+            <a href="https://maps.app.goo.gl/d8gHEsysJmSSSq6r6" target="_blank" rel="noopener noreferrer" class="h-12 sm:h-14 pl-7 sm:pl-8 pr-2.5 sm:pr-3 rounded-full bg-[#34A853] hover:bg-[#2A8E45] text-white font-bold text-sm sm:text-base shadow-xl shadow-[#34A853]/25 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-3 group">
               <span>Portami qui</span>
               <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-110">
                 <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" aria-hidden="true">
@@ -893,7 +893,10 @@ require_once __DIR__ . '/includes/header.php';
               <div class="text-xs font-semibold text-ink/60 mt-1">Media consegna</div>
             </div>
             <div>
-              <div class="font-display font-black text-3xl text-brand tabular-nums stat-counter" data-target="4.9" data-suffix="" data-decimals="1">4.9</div>
+              <div class="flex items-center gap-2">
+                <div class="font-display font-black text-3xl text-brand tabular-nums stat-counter" data-target="4.9" data-suffix="" data-decimals="1">4.9</div>
+                <i class="fa-solid fa-star text-amber-400 text-2xl" aria-hidden="true"></i>
+              </div>
               <div class="text-xs font-semibold text-ink/60 mt-1">Stelle Google</div>
             </div>
           </div>
@@ -1467,6 +1470,54 @@ require_once __DIR__ . '/includes/header.php';
 
   <!-- 8. Contact & CTA Section -->
   <?php require_once __DIR__ . '/includes/cta-section.php'; ?>
+
+  <!-- 9. Google Maps Location Section (Above Footer) -->
+  <section id="mappa" class="bg-white pb-16 lg:pb-20 text-ink">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="w-6 h-1 bg-brand rounded-full"></span>
+            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">COME RAGGIUNGERCI</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Mappa &amp; Indicazioni Stradali
+          </h2>
+        </div>
+
+        <a
+          href="https://maps.google.com/?q=Via+dei+Livelli+di+Sopra+3A+24060+Villa+Landri+BG"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#1A73E8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+            <path fill="#EA4335" d="M12 2C9.64 2 7.56 3.17 6.29 4.96l3.92 3.29L15.17 2.75A6.96 6.96 0 0 0 12 2z"/>
+            <path fill="#4285F4" d="M15.17 2.75l-4.96 5.5 3.69 3.1L18.42 6.08A7.01 7.01 0 0 0 15.17 2.75z"/>
+            <path fill="#FBBC04" d="M6.29 4.96A6.96 6.96 0 0 0 5 9c0 1.74.5 3.37 1.41 4.84l3.8-5.59-3.92-3.29z"/>
+            <path fill="#34A853" d="M10.21 8.25l-3.8 5.59c.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.91-1.47 1.42-3.1 1.42-4.84 0-1.05-.21-2.05-.58-2.92L13.9 11.35l-3.69-3.1z"/>
+            <circle fill="#FFFFFF" cx="12" cy="9" r="2.6"/>
+          </svg>
+          <span>Naviga con Google Maps</span>
+        </a>
+      </div>
+
+      <div class="w-full h-80 sm:h-96 lg:h-[400px] rounded-2xl overflow-hidden border border-ink/10 relative bg-neutral-100">
+        <iframe
+          src="https://maps.google.com/maps?q=Via+dei+Livelli+di+Sopra+3A+24060+Villa+Landri+BG&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-full"
+          title="Posizione HK Garage su Google Maps"
+        ></iframe>
+      </div>
+    </div>
+  </section>
 
   <!-- Lightbox Modal for Gallery -->
   <div id="lightboxModal" class="fixed inset-0 z-[120] bg-ink/90 backdrop-blur-md flex items-center justify-center p-6 hidden animate-fade-in" onclick="closeLightbox()">
