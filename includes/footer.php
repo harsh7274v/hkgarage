@@ -1,11 +1,18 @@
   <!-- Global Footer -->
-  <footer class="bg-white text-ink pt-16 pb-8 mt-auto border-t border-ink/10">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-      <div class="grid md:grid-cols-4 gap-10 mb-12">
+  <footer data-testid="main-industrial-footer" class="relative bg-white text-ink mt-auto overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(239,68,68,0.05),transparent_60%),radial-gradient(ellipse_at_15%_80%,rgba(59,130,246,0.04),transparent_55%)]"></div>
+    <div class="absolute inset-x-0 top-0 h-20 pointer-events-none z-0 bg-gradient-to-b from-white to-transparent"></div>
+    <div class="relative z-10 overflow-hidden border-b border-ink/10 px-4 pt-4 pb-0">
+      <p aria-hidden="true" class="outline-text font-black uppercase leading-[0.78] text-[14vw] whitespace-nowrap text-center select-none translate-y-[0.14em]">
+        HK Garage
+      </p>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pt-10 pb-6">
+      <div class="grid md:grid-cols-12 gap-8 mb-8 items-start">
         
         <!-- Column 1: Brand Info -->
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-5">
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-3 mb-3.5">
             <div class="relative w-14 h-12 flex items-center justify-center rounded-xl overflow-hidden shadow-sm border border-ink/10 bg-black flex-shrink-0">
               <img src="https://i.ibb.co/JFR6RtjJ/PHOTO-2026-05-13-22-59-50.jpg" alt="Logo HK Garage" class="w-full h-full object-contain bg-black">
             </div>
@@ -14,29 +21,29 @@
               <div class="text-[10px] font-semibold text-brand tracking-[0.15em]">di HARSHIT &amp; KARAN</div>
             </div>
           </div>
-          <p class="text-sm text-ink/65 leading-relaxed max-w-sm mb-6 font-normal">
+          <p class="text-sm text-ink/65 leading-relaxed max-w-sm mb-4 font-normal">
             La tua officina di fiducia a Villa Landri. Meccanica, diagnosi elettronica e passione per l'auto dal 2010.
           </p>
           <div class="flex items-center gap-3">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Instagram">
               <i class="fa-brands fa-instagram text-sm"></i>
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-ink/5 hover:bg-brand transition-colors flex items-center justify-center text-ink/70 hover:text-white" aria-label="Facebook">
               <i class="fa-brands fa-facebook-f text-sm"></i>
             </a>
-            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-emerald-50 hover:bg-emerald-500 border border-emerald-200/70 text-emerald-600 hover:text-white transition-all hover:scale-105 flex items-center justify-center" aria-label="WhatsApp">
+            <a href="https://wa.me/393202819584" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-500 border border-emerald-200/70 text-emerald-600 hover:text-white transition-all hover:scale-105 flex items-center justify-center" aria-label="WhatsApp">
               <i class="fa-brands fa-whatsapp text-base"></i>
             </a>
           </div>
         </div>
 
-        <!-- Column 2: Navigation -->
-        <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">NAVIGAZIONE</div>
-          <ul class="space-y-2.5 text-sm">
+        <!-- Column 2: Navigation (Spread Horizontally to Reduce Height) -->
+        <div class="md:col-span-6">
+          <div class="text-xs font-black tracking-[0.2em] uppercase text-ink mb-3.5 font-display">NAVIGAZIONE</div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-sm">
             <li><a href="/" class="text-ink/75 hover:text-ink transition-colors">Home</a></li>
             <li><a href="/#servizi" class="text-ink/75 hover:text-ink transition-colors">Servizi</a></li>
-            <li><a href="/#chi-siamo" class="text-ink/75 hover:text-ink transition-colors">Chi Siamo</a></li>
+            <li><a href="/#chi-siamo" class="text-ink/75 hover:text-ink transition-colors">Chi siamo</a></li>
             <li><a href="/#galleria" class="text-ink/75 hover:text-ink transition-colors">Galleria</a></li>
             <li><a href="/#recensioni" class="text-ink/75 hover:text-ink transition-colors">Recensioni</a></li>
             <li><a href="news.php" class="text-brand font-bold hover:text-brand-dark transition-colors">News</a></li>
@@ -44,21 +51,10 @@
           </ul>
         </div>
 
-        <!-- Column 3: Contact Info -->
-        <div>
-          <div class="text-xs font-black tracking-[0.2em] uppercase text-ink mb-4 font-display">CONTATTI &amp; ORARI</div>
-          <ul class="space-y-2.5 text-sm text-ink/75 font-normal">
-            <li><i class="fa-solid fa-phone text-brand mr-2 text-xs"></i> 320 281 9584</li>
-            <li><i class="fa-solid fa-envelope text-brand mr-2 text-xs"></i> hkgarage24@gmail.com</li>
-            <li class="leading-relaxed"><i class="fa-solid fa-location-dot text-brand mr-2 text-xs"></i> Via dei Livelli di Sopra, 3A<br>24060 Villa Landri (BG)</li>
-            <li class="pt-2 text-xs text-ink/60"><i class="fa-solid fa-clock text-brand mr-1"></i> Lun - Ven 08:00 - 12:30 / 14:00 - 19:00<br>Sab 08:00 - 12:00 (su appuntamento)</li>
-          </ul>
-        </div>
-
       </div>
 
       <!-- Bottom Credits -->
-      <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="pt-5 border-t border-ink/10 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="text-xs text-ink/55">
           © <?php echo date('Y'); ?> HK Garage di Harshit &amp; Karan · P.IVA IT01234567890 · Tutti i diritti riservati
         </div>

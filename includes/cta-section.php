@@ -1,36 +1,14 @@
 <!-- Contact & CTA Section (Light Mode, Matching Footer Design) -->
-<section id="contatti" class="relative bg-white py-20 lg:py-28 overflow-hidden text-ink">
+<section id="contatti" class="relative bg-white py-14 lg:py-20 overflow-hidden text-ink">
   
   <!-- Subtle Ambient Pastel Glow -->
   <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(239,68,68,0.06),transparent_60%),radial-gradient(ellipse_at_15%_85%,rgba(59,130,246,0.05),transparent_55%)]"></div>
+  <div class="absolute inset-x-0 bottom-0 h-24 pointer-events-none z-0 bg-gradient-to-b from-transparent to-white"></div>
 
   <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
     
-    <!-- CTA Content -->
-    <div class="grid lg:grid-cols-2 gap-10 items-center mb-16 lg:mb-20" data-speed="0.95" data-lag="0.12">
-      <div>
-        <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight mb-4">
-          Prenota il tuo<br />
-          intervento <span class="text-brand">oggi</span>
-        </h2>
-        <p class="text-ink/70 text-base leading-relaxed max-w-md font-normal">
-          Preventivo gratuito, garanzia 12 mesi. Ti ricontattiamo entro 24 ore per confermare l'appuntamento.
-        </p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-4 lg:justify-end">
-        <button onclick="openBookingModal()" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-lg shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-calendar-check text-sm"></i>
-          <span>Prenota adesso</span>
-        </button>
-        <a href="tel:+393202819584" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/10 text-ink font-bold text-sm sm:text-base shadow-sm inline-flex items-center justify-center gap-2 transition-all hover:scale-105">
-          <i class="fa-solid fa-phone text-sm text-brand"></i>
-          <span>Chiamaci</span>
-        </a>
-      </div>
-    </div>
-
     <!-- Info Details (Minimal Borderless 4-Column Strip) -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
       
       <!-- Address -->
       <div data-lag="0.08">

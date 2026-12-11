@@ -304,6 +304,6 @@ require_once __DIR__ . '/includes/header.php';
 </div>
 
 <!-- Home Page CTA & Contact Section -->
-<?php require_once __DIR__ . '/includes/cta-section.php'; ?>
 
+<?php require_once __DIR__ . '/includes/cta-section.php'; ?>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

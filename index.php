@@ -282,7 +282,6 @@ require_once __DIR__ . '/includes/header.php';
       src="assets/store/store-exterior-wide.webp"
       alt="Sede esterna HK Garage a Villa Landri con insegna ufficiale"
       class="hk-bg-plate"
-      data-speed="clamp(0.75)"
       fetchpriority="high"
     />
     <div class="hk-stage-vignette"></div>
@@ -309,13 +308,31 @@ require_once __DIR__ . '/includes/header.php';
             centro revisioni e gommista sotto un unico tetto.
           </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-4">
-            <button onclick="openBookingModal()" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-xl shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-3 group cursor-pointer">
+          <div class="mt-7 flex flex-wrap items-center gap-6 sm:gap-8">
+            <button onclick="openBookingModal()" class="h-12 sm:h-14 pl-7 sm:pl-8 pr-2.5 sm:pr-3 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base shadow-xl shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-3 group cursor-pointer">
               <span>Prenota un intervento</span>
-              <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-brand flex items-center justify-center shrink-0 transition-transform group-hover:scale-110">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <path d="M9 16l2 2 4-4"></path>
+                </svg>
+              </span>
             </button>
-            <a href="#servizi" class="h-12 sm:h-14 px-7 sm:px-8 rounded-full border-2 border-ink/20 bg-white/80 hover:bg-white hover:border-ink backdrop-blur-md text-ink font-bold text-sm sm:text-base inline-flex items-center transition-all shadow-sm">
-              Scopri i servizi
+            <a href="https://maps.google.com/?q=Via+dei+Livelli+di+Sopra+3A+24060+Villa+Landri+BG" target="_blank" rel="noopener noreferrer" class="h-12 sm:h-14 pl-7 sm:pl-8 pr-2.5 sm:pr-3 rounded-full bg-[#34A853] hover:bg-[#2A8E45] text-white font-bold text-sm sm:text-base shadow-xl shadow-[#34A853]/25 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-3 group">
+              <span>Portami qui</span>
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#1A73E8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                  <path fill="#EA4335" d="M12 2C9.64 2 7.56 3.17 6.29 4.96l3.92 3.29L15.17 2.75A6.96 6.96 0 0 0 12 2z"/>
+                  <path fill="#4285F4" d="M15.17 2.75l-4.96 5.5 3.69 3.1L18.42 6.08A7.01 7.01 0 0 0 15.17 2.75z"/>
+                  <path fill="#FBBC04" d="M6.29 4.96A6.96 6.96 0 0 0 5 9c0 1.74.5 3.37 1.41 4.84l3.8-5.59-3.92-3.29z"/>
+                  <path fill="#34A853" d="M10.21 8.25l-3.8 5.59c.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.91-1.47 1.42-3.1 1.42-4.84 0-1.05-.21-2.05-.58-2.92L13.9 11.35l-3.69-3.1z"/>
+                  <circle fill="#FFFFFF" cx="12" cy="9" r="2.6"/>
+                </svg>
+              </span>
             </a>
           </div>
 
@@ -387,60 +404,6 @@ require_once __DIR__ . '/includes/header.php';
       </div>
     </div>
   </section>
-
-  <!-- Live Workshop Telemetry Status Bar -->
-  <?php
-    $tz = new DateTimeZone('Europe/Rome');
-    $now = new DateTime('now', $tz);
-    $dayOfWeek = (int)$now->format('w');
-    $timeNum = (int)$now->format('Hi');
-    
-    $isShopOpen = false;
-    if ($dayOfWeek >= 1 && $dayOfWeek <= 5) {
-      if (($timeNum >= 800 && $timeNum < 1230) || ($timeNum >= 1400 && $timeNum < 1900)) {
-        $isShopOpen = true;
-      }
-    } elseif ($dayOfWeek === 6) {
-      if ($timeNum >= 800 && $timeNum < 1200) {
-        $isShopOpen = true;
-      }
-    }
-  ?>
-  <div class="bg-metallic-dark text-white py-3.5 relative z-20 shadow-lg">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold">
-      <div class="flex items-center gap-3">
-        <?php if ($isShopOpen): ?>
-          <span class="relative flex h-3 w-3">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-          </span>
-          <span class="font-display font-black tracking-wider text-emerald-400">OFFICINA APERTA:</span>
-        <?php else: ?>
-          <span class="relative flex h-3 w-3">
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-          </span>
-          <span class="font-display font-black tracking-wider text-red-400">OFFICINA CHIUSA:</span>
-        <?php endif; ?>
-        <span class="text-white/70 font-medium">Villa Landri (BG)</span>
-      </div>
-
-      <div class="hidden md:flex items-center gap-8 text-white/75">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-microchip text-brand"></i>
-          <span>Diagnosi ECU 4.0: <strong class="text-white font-bold">Multimarca</strong></span>
-        </div>
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-          <span>Garanzia Riparazione: <strong class="text-white font-bold">12 Mesi</strong></span>
-        </div>
-      </div>
-
-      <button onclick="openBookingModal()" class="inline-flex items-center gap-2 text-brand hover:text-white font-extrabold transition-colors cursor-pointer">
-        <span>Prenota un check-up rapido</span>
-        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-      </button>
-    </div>
-  </div>
 
   <!-- Brand Logos Marquee Section -->
   <section class="py-12 bg-white overflow-hidden relative">
@@ -553,19 +516,11 @@ require_once __DIR__ . '/includes/header.php';
             <span class="w-8 h-1 bg-brand rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">I NOSTRI SERVIZI</span>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight">
+          <h2 class="font-display font-bold text-ink text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-tight">
             Ogni servizio per la tua auto
 
           </h2>
         </div>
-        <button
-          type="button"
-          onclick="openBookingModal()"
-          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF9F7] hover:bg-ink text-ink hover:text-white border border-ink/10 font-bold text-sm shadow-sm transition-all hover:scale-105 active:scale-95 group cursor-pointer self-start md:self-auto"
-        >
-          <span>Richiedi preventivo</span>
-          <i class="fa-solid fa-arrow-right text-xs text-brand group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-        </button>
       </div>
 
       <?php
@@ -645,8 +600,7 @@ require_once __DIR__ . '/includes/header.php';
 
               <?php foreach ($frameItems as $s): ?>
                 <div
-                  onclick="openBookingModal('<?php echo htmlspecialchars($s['name'], ENT_QUOTES); ?>')"
-                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-[24px] p-3.5 border border-ink/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer"
+                  class="group bg-[#FAF9F7] hover:bg-[#F3F1ED] rounded-[24px] p-3.5 border border-ink/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 flex flex-col"
                 >
                   <!-- Compact Service Photo -->
                   <div class="relative w-full h-44 rounded-[18px] overflow-hidden bg-neutral-100 mb-4">
@@ -664,9 +618,6 @@ require_once __DIR__ . '/includes/header.php';
 
                   <!-- Compact Service Content -->
                   <div class="px-1.5 pb-1.5 flex-1 flex flex-col">
-                    <div class="text-[10px] font-black tracking-[0.18em] uppercase font-display mb-1" style="color: <?php echo $s['hex']; ?>;">
-                      SERVIZIO <?php echo $s['num']; ?>
-                    </div>
                     <h3 class="font-display font-black text-lg text-ink leading-snug tracking-tight mb-3 group-hover:text-brand transition-colors">
                       <?php echo htmlspecialchars($s['name']); ?>
                     </h3>
@@ -731,9 +682,9 @@ require_once __DIR__ . '/includes/header.php';
         <div class="lg:col-span-5">
           <div class="inline-flex items-center gap-2 mb-3">
             <span class="w-8 h-1 bg-brand rounded-full"></span>
-            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CALCOLATORE SERVIZIO</span>
+            <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">PRENOTA IL TUO INTERVENTO</span>
           </div>
-          <h3 class="font-display font-black text-ink text-3xl lg:text-4xl leading-[1.06] tracking-tight mb-3">
+          <h3 class="font-display font-bold text-ink text-2xl lg:text-3xl leading-[1.08] tracking-tight mb-3">
            Il tuo appuntamento in pochi click
           </h3>
           <p class="text-ink/70 text-sm leading-relaxed font-normal">
@@ -746,10 +697,10 @@ require_once __DIR__ . '/includes/header.php';
             <div>
               <label for="estimatorBrand" class="text-[11px] font-black uppercase tracking-[0.16em] text-ink/60 mb-2 block font-display">1. Marca Veicolo</label>
               <div class="relative group">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand text-sm pointer-events-none">
+                <span class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-ink/10 shadow-sm text-brand text-base flex items-center justify-center pointer-events-none">
                   <i class="fa-solid fa-car-side"></i>
                 </span>
-                <select id="estimatorBrand" onchange="updateEstimatorResult()" class="w-full h-14 pl-11 pr-10 rounded-2xl bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 shadow-sm transition-all appearance-none cursor-pointer">
+                <select id="estimatorBrand" onchange="updateEstimatorResult()" class="w-full h-14 pl-[60px] pr-11 rounded-full bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-ink/25 focus:ring-0 shadow-sm transition-all appearance-none cursor-pointer">
                   <option value="Audi">Audi</option>
                   <option value="BMW">BMW</option>
                   <option value="Mercedes">Mercedes-Benz</option>
@@ -758,7 +709,7 @@ require_once __DIR__ . '/includes/header.php';
                   <option value="Porsche">Porsche / Ferrari / Maserati</option>
                   <option value="Altro">Altra Marca Multimarca</option>
                 </select>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
+                <span class="absolute right-5 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
                   <i class="fa-solid fa-chevron-down"></i>
                 </span>
               </div>
@@ -767,17 +718,17 @@ require_once __DIR__ . '/includes/header.php';
             <div>
               <label for="estimatorService" class="text-[11px] font-black uppercase tracking-[0.16em] text-ink/60 mb-2 block font-display">2. Tipo di Intervento</label>
               <div class="relative group">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand text-sm pointer-events-none">
+                <span class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-ink/10 shadow-sm text-brand text-base flex items-center justify-center pointer-events-none">
                   <i class="fa-solid fa-screwdriver-wrench"></i>
                 </span>
-                <select id="estimatorService" onchange="updateEstimatorResult()" class="w-full h-14 pl-11 pr-10 rounded-2xl bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 shadow-sm transition-all appearance-none cursor-pointer">
+                <select id="estimatorService" onchange="updateEstimatorResult()" class="w-full h-14 pl-[60px] pr-11 rounded-full bg-neutral-50 hover:bg-white border border-ink/15 text-ink font-bold text-sm outline-none focus:bg-white focus:border-ink/25 focus:ring-0 shadow-sm transition-all appearance-none cursor-pointer">
                   <option value="tagliando">Tagliando &amp; Cambio Olio</option>
                   <option value="diagnosi">Diagnosi Spia / Centralina ECU</option>
                   <option value="freni">Controllo Freni &amp; Sospensioni</option>
                   <option value="meccanica">Riparazione Meccanica / Motore</option>
                   <option value="clima">Ricarica Clima &amp; Filtri</option>
                 </select>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
+                <span class="absolute right-5 top-1/2 -translate-y-1/2 text-ink/50 group-hover:text-brand text-xs pointer-events-none transition-colors">
                   <i class="fa-solid fa-chevron-down"></i>
                 </span>
               </div>
@@ -791,10 +742,10 @@ require_once __DIR__ . '/includes/header.php';
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
-                <span>STIMA CONSEGNA: <strong id="estimatorTime" class="text-ink">Consegna in 24 ore</strong></span>
+                <span>STIMA CONSEGNA: <strong id="estimatorTime" class="text-ink">Consegna in 48 ore</strong></span>
               </div>
               <div class="text-xs text-ink/65 font-medium">
-                Incluso: <span class="text-ink font-semibold">Diagnosi OBD2 + Garanzia 12 Mesi</span>
+                Incluso: <span class="text-ink font-semibold">Diagnosi OBD2 + Garanzia 6 Mesi</span>
               </div>
             </div>
 
@@ -810,18 +761,9 @@ require_once __DIR__ . '/includes/header.php';
 
   <script>
     function updateEstimatorResult() {
-      const service = document.getElementById('estimatorService').value;
       const timeElem = document.getElementById('estimatorTime');
-      if (service === 'tagliando') {
-        timeElem.textContent = 'Consegna in 24 ore';
-      } else if (service === 'diagnosi') {
-        timeElem.textContent = 'Esito in giornata (30 min)';
-      } else if (service === 'freni') {
-        timeElem.textContent = 'Consegna in 24-48 ore';
-      } else if (service === 'clima') {
-        timeElem.textContent = 'Intervento rapido in 1 ora';
-      } else {
-        timeElem.textContent = 'Consegna in 24-48 ore';
+      if (timeElem) {
+        timeElem.textContent = 'Consegna in 48 ore';
       }
     }
     function triggerEstimatedBooking() {
@@ -844,8 +786,8 @@ require_once __DIR__ . '/includes/header.php';
             <div class="space-y-4" data-speed="0.92" data-lag="0.12">
               <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-ink/10 hk-tilt-card">
                 <img
-                  src="assets/store/workshop-audi-porsche.webp"
-                  alt="Interno officina HK Garage con Audi e Porsche"
+                  src="assets/profile.webp"
+                  alt="Harshit e Karan - HK Garage Villa Landri"
                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   decoding="async"
                 />
@@ -881,7 +823,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="w-8 h-1 bg-brand rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">CHI SIAMO</span>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl lg:text-5xl leading-[1.05] tracking-tight mb-6">
+          <h2 class="font-display font-bold text-ink text-3xl lg:text-[40px] leading-[1.08] tracking-tight mb-6">
             Un'officina fatta da meccanici, per automobilisti
           </h2>
           <p class="text-ink/75 text-base leading-relaxed mb-8 font-normal italic">
@@ -973,12 +915,26 @@ require_once __DIR__ . '/includes/header.php';
           <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">LA NOSTRA OFFICINA</span>
           <span class="w-8 h-1 bg-brand rounded-full"></span>
         </div>
-        <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight max-w-3xl mx-auto">
+        <h2 class="font-display font-bold text-ink text-3xl lg:text-[42px] leading-[1.08] tracking-tight max-w-3xl mx-auto">
            La nostra officina da vicino
         </h2>
       </div>
 
       <?php
+      $priorityGalleryFiles = array_values(array_filter([
+        __DIR__ . '/assets/gallery/new_1.webp',
+        __DIR__ . '/assets/gallery/gallery-24.webp',
+        __DIR__ . '/assets/gallery/gallery-04.webp',
+      ], 'file_exists'));
+
+      $lastFrameGalleryFiles = array_values(array_filter([
+        __DIR__ . '/assets/gallery/new_2.webp',
+        __DIR__ . '/assets/gallery/new_3.webp',
+        __DIR__ . '/assets/gallery/new_4.webp',
+        __DIR__ . '/assets/gallery/new_5.webp',
+        __DIR__ . '/assets/gallery/new_6.webp',
+      ], 'file_exists'));
+
       $featuredGalleryFiles = array_values(array_filter([
         __DIR__ . '/assets/store/workshop-lift-detail.webp',
         __DIR__ . '/assets/store/workshop-porsche-bay.webp',
@@ -990,11 +946,12 @@ require_once __DIR__ . '/includes/header.php';
       $folderGalleryFiles = glob(__DIR__ . '/assets/gallery/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', GLOB_BRACE);
       if ($folderGalleryFiles) {
         sort($folderGalleryFiles);
+        $folderGalleryFiles = array_values(array_diff($folderGalleryFiles, $priorityGalleryFiles, $lastFrameGalleryFiles));
       } else {
         $folderGalleryFiles = [];
       }
 
-      $galleryFiles = array_merge($featuredGalleryFiles, $folderGalleryFiles);
+      $galleryFiles = array_merge($priorityGalleryFiles, $folderGalleryFiles, $featuredGalleryFiles, $lastFrameGalleryFiles);
       $perPage = 8;
       $galleryPages = !empty($galleryFiles) ? array_chunk($galleryFiles, $perPage) : [];
       $totalGalleryPages = count($galleryPages);
@@ -1160,7 +1117,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="w-8 h-1 bg-brand ~rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">RECENSIONI VERIFICATE</span>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl lg:text-6xl leading-[1] tracking-tight">
+          <h2 class="font-display font-bold text-ink text-3xl lg:text-[42px] leading-[1.08] tracking-tight">
           I clienti tornano, e portano anche gli amici
           </h2>
         </div>
@@ -1181,7 +1138,7 @@ require_once __DIR__ . '/includes/header.php';
       <!-- Testimonials JS Ticker (Smooth Left & Right Edge Fade) -->
       <div
         id="reviewsWrapper"
-        class="overflow-hidden w-full py-4"
+        class="overflow-hidden w-full py-10 -my-6"
         style="cursor:default; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);"
         data-lag="0.16"
       >
@@ -1312,7 +1269,7 @@ require_once __DIR__ . '/includes/header.php';
           $loopTestimonials = array_merge($testimonials, $testimonials, $testimonials);
           foreach ($loopTestimonials as $tIdx => $t):
           ?>
-            <div class="w-[300px] sm:w-[390px] flex-shrink-0 p-6 sm:p-7 rounded-[28px] bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
+            <div class="w-[300px] sm:w-[390px] flex-shrink-0 p-6 sm:p-7 rounded-[28px] bg-[#FAF9F7] hover:bg-[#F3F1ED] border border-ink/[0.06] shadow-sm hover:shadow-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-5">
                   <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-ink/10">
@@ -1362,9 +1319,16 @@ require_once __DIR__ . '/includes/header.php';
           href="https://www.google.com/maps/place/HK+Garage/@45.6554684,9.7971691,695m/data=!3m1!1e3!4m8!3m7!1s0x47815b00124fe8af:0xbef1c6b9e3902cb4!8m2!3d45.6554647!4d9.799744!9m1!1b1!16s%2Fg%2F11v_4tctdn?entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D"
           target="_blank"
           rel="noopener noreferrer"
-          class="h-12 px-7 rounded-full bg-ink hover:bg-black text-white font-bold text-sm shadow-lg flex items-center gap-3 transition-all hover:scale-105 active:scale-95 group"
+          class="h-12 pl-2.5 pr-6 rounded-full bg-ink hover:bg-black text-white font-bold text-sm shadow-lg flex items-center gap-3 transition-all hover:scale-105 active:scale-95 group"
         >
-          <i class="fa-brands fa-google text-brand group-hover:scale-110 transition-transform"></i>
+          <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-110">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+          </span>
           <span>Scrivi la tua recensione su Google</span>
           <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/60 group-hover:text-white transition-colors"></i>
         </a>
@@ -1385,7 +1349,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="w-8 h-1 bg-brand rounded-full"></span>
             <span class="text-xs font-extrabold text-brand tracking-[0.2em] uppercase font-display">NEWS &amp; AGGIORNAMENTI</span>
           </div>
-          <h2 class="font-display font-black text-ink text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] tracking-tight">
+          <h2 class="font-display font-bold text-ink text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-tight">
             Notizie dall'officina
           </h2>
         </div>
@@ -1499,6 +1463,7 @@ require_once __DIR__ . '/includes/header.php';
 
     </div>
   </section>
+
 
   <!-- 8. Contact & CTA Section -->
   <?php require_once __DIR__ . '/includes/cta-section.php'; ?>
