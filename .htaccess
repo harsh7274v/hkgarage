@@ -5,8 +5,9 @@ DirectoryIndex index.php index.html index.htm
     RewriteEngine On
     RewriteBase /
 
-    # 1. Force HTTPS
+    # 1. Force HTTPS (respect reverse proxy X-Forwarded-Proto on Render/Railway)
     RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # 2. Strip index.php from browser address bar (e.g. /index.php -> /)
